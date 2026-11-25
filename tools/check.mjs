@@ -5,6 +5,7 @@ import { execFileSync } from 'node:child_process';
 import { resolve, extname, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
+import { archivePath, notePath } from './outlook.mjs';
 import { createHash } from 'node:crypto';
 
 const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
@@ -187,7 +188,7 @@ for (const work of artworks) {
   }
   if (work.sourceLinks !== undefined && (!Array.isArray(work.sourceLinks) || work.sourceLinks.some(link => !link || typeof link.label !== 'string' || !link.label.trim() || typeof link.url !== 'string' || !/^https:\/\//.test(link.url)))) fail(label, 'sourceLinks require labels and HTTPS source URLs');
 }
-const basePages = ['index.html', 'work.html', 'writing.html', 'about.html', 'art.html',
+const basePages = ['index.html', 'work.html', 'writing.html', 'about.html', 'art.html', archivePath, notePath,
   ...articles.map(a => `writing/${a.slug}.html`), ...artworks.map(a => `art/${a.slug}.html`)];
 const pages = basePages.flatMap(file => [file, `zh/${file}`]);
 
@@ -257,6 +258,64 @@ for (const file of pages) {
   if (!doc.tags.some(t => t.name === 'a' && t.attrs.get('href') === artIndex)) fail(file, 'missing art-overview entrance in this interface language');
   const htmlBudget = /(?:^|\/)writing\/[^/]+\.html$/.test(file) ? 192 * 1024 : 96 * 1024;
   if (Buffer.byteLength(doc.html) > htmlBudget) fail(file, `HTML exceeds ${htmlBudget / 1024} KiB page budget`);
+}
+
+// Only the published Census sources and the author's public correction address
+// are allowed off-site inside the research body. Header/footer links are shared.
+const publicReferences = new Set([
+  'https://www.census.gov/newsroom/press-releases/2025/families-and-living-arrangements.html',
+  'https://api.census.gov/data/2024/acs/acs1/groups/B25007.html',
+  'mailto:qinjianxyz@gmail.com?subject=RQS%20household%20formation%20note',
+]);
+for (const prefix of ['', 'zh/']) {
+  const homeFile = `${prefix}index.html`;
+  const home = await document(homeFile);
+  const archiveURL = `/${prefix}${archivePath}`;
+  const noteURL = `/${prefix}${notePath}`;
+  const linksIn = markup => parse(markup).tags.filter(tag => tag.name === 'a').map(tag => tag.attrs.get('href'));
+  for (const className of ['desktop-nav', 'mobile-menu']) {
+    const nav = requireOne(homeFile, classContents(home.html, className), className);
+    if (nav && linksIn(nav.inner)[0] !== archiveURL) fail(homeFile, `${className} should open with the public research archive`);
+  }
+  const hero = requireOne(homeFile, classContents(home.html, 'hero'), 'home hero');
+  if (hero) {
+    const links = linksIn(hero.inner);
+    if (links[0] !== noteURL) fail(homeFile, 'first hero link should open the featured research note');
+    const contact = links[1] && localURL(links[1], homeFile);
+    if (contact?.file !== homeFile || contact.hash !== '#contact') fail(homeFile, 'second hero link should open the home contact section');
+    const board = requireOne(homeFile, classContents(hero.inner, 'memory-board'), 'photo board');
+    if (board) {
+      const photos = parse(board.inner).tags.filter(tag => tag.name === 'button' && tag.attrs.has('data-image'));
+      const targets = new Set(photos.map(tag => tag.attrs.get('data-image')));
+      if (photos.length !== 5 || targets.size !== 5) fail(homeFile, 'photo board needs five distinct openable photos');
+    }
+  }
+  const main = home.html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1] ?? '';
+  const mainLinks = linksIn(main);
+  if (!mainLinks.some(url => /^mailto:qinjianxyz@gmail\.com(?:\?|$)/.test(url))) fail(homeFile, 'home body needs a contact email');
+  if (!mainLinks.includes(`/${prefix}work.html`)) fail(homeFile, 'home body needs a link to engineering work');
+  const featuredArt = new Set(mainLinks.filter(url => url?.startsWith(`/${prefix}art/`)));
+  if (featuredArt.size !== 1 || !featuredArt.has(`/${prefix}art/a-star-within-the-sleeve.html`)) fail(homeFile, 'home should feature A Star Within the Sleeve with its own reading link');
+  for (const [path, className] of [['index.html', 'outlook-intro'], [archivePath, 'outlook-archive'], [notePath, 'outlook-note']]) {
+    const file = prefix + path;
+    const doc = await document(file);
+    const region = requireOne(file, classContents(doc.html, className), className);
+    if (!region) continue;
+    const body = parse(region.inner);
+    const allowedLocalLinks = new Set([`/${prefix}${archivePath}`, `/${prefix}${notePath}`]);
+    for (const tag of body.tags) {
+      for (const attr of ['href','src','srcset','action','data-image']) {
+        const url = tag.attrs.get(attr);
+        if (url && !allowedLocalLinks.has(url) && !publicReferences.has(url)) fail(file, 'unreviewed research reference');
+      }
+    }
+    if (path !== notePath && !body.tags.some(tag => tag.name === 'a' && tag.attrs.get('href') === noteURL)) fail(file, 'public research section needs a direct link to the featured note');
+    if (path === notePath) {
+      for (const url of publicReferences) {
+        if (!body.tags.some(tag => tag.name === 'a' && tag.attrs.get('href') === url)) fail(file, 'missing research source or feedback link');
+      }
+    }
+  }
 }
 
 for (const file of basePages) {
@@ -378,10 +437,10 @@ for (const file of protectedFiles) {
     if (!(await bytes(file)).equals(original)) fail(file, `protected baseline asset changed from ${baseline.slice(0,7)}`);
   } catch { fail(file, 'unable to verify protected baseline file'); }
 }
-for (const file of ['_portfolio/articles.json','_portfolio/projects.json','_portfolio/artworks.json','assets/ray.css','assets/art.css','assets/ray.js','tools/art.mjs']) {
+for (const file of ['_portfolio/articles.json','_portfolio/projects.json','_portfolio/artworks.json','assets/ray.css','assets/art.css','assets/ray.js','tools/art.mjs','assets/outlook.css','tools/outlook.mjs']) {
   try { contentScan(file, (await bytes(file)).toString('utf8')); } catch { fail(file, 'missing implementation file'); }
 }
-for (const [file, limit] of [['assets/ray.css',64 * 1024],['assets/art.css',16 * 1024],['assets/ray.js',16 * 1024]]) {
+for (const [file, limit] of [['assets/ray.css',64 * 1024],['assets/art.css',16 * 1024],['assets/outlook.css',8 * 1024],['assets/ray.js',16 * 1024]]) {
   try {
     const data = await bytes(file);
     console.log(`SIZE ${file}: ${data.length.toLocaleString()} B raw / ${gzipSync(data).length.toLocaleString()} B gzip; budget ${limit / 1024} KiB raw`);

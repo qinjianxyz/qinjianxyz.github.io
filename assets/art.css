@@ -1,9 +1,34 @@
 /* Poetry and art share the portfolio's paper, type and quiet navigation. */
-.art-home {padding-block:110px 105px;border-bottom:1px solid var(--line)}
-.art-home-intro {max-width:350px}
-.art-home-intro .text-link {display:inline-block;margin-top:18px}
+.art-home {
+  padding-block: clamp(56px, 7vw, 96px);
+  border-bottom: 1px solid var(--line);
+}
+.art-home-layout {
+  max-width: 60rem;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 24rem) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(40px, 8vw, 116px);
+}
+.art-home-image {display:block}
+.art-home-image img {width:100%;height:auto}
+.art-home-caption h2 {
+  font-size: clamp(38px, 4.1vw, 62px);
+  line-height: 1.08;
+  margin-top: 16px;
+}
+.art-home-caption blockquote {margin-block:28px;color:var(--muted)}
+.art-home-caption blockquote p:lang(zh-CN) {font:24px/1.7 var(--serif);letter-spacing:.04em}
+.art-home-caption blockquote p:lang(en) {max-width:22rem;font:italic 17px/1.55 var(--serif);margin-top:5px}
+.art-home-links {display:flex;flex-wrap:wrap;align-items:baseline;gap:0 26px}
+.art-home-links a:last-child {font-weight:400;color:var(--muted)}
+@media (max-width: 680px) {
+  .art-home-layout {max-width:26rem;grid-template-columns:minmax(0,1fr);gap:26px}
+  .art-home-caption h2 {margin-top:10px}
+  .art-home-caption blockquote {margin-block:16px 12px}
+}
 .art-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:60px 30px}
-.art-home-grid {grid-template-columns:repeat(5,minmax(0,1fr));gap:24px}
 .art-card {min-width:0}
 .art-card-image {position:relative;display:block;overflow:hidden;background:#e8e5db}
 .art-card-image img {width:100%;height:auto;aspect-ratio:1122/1402;object-fit:contain;transition:transform .4s ease}
@@ -16,9 +41,6 @@
 .art-card h3 a:hover {text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
 .art-secondary-title {font:14px/1.55 var(--serif);color:var(--muted);margin-top:8px}
 .art-card-summary {font-size:14px;line-height:1.8;margin-top:17px;color:var(--muted)}
-.art-home-grid .art-card h3 {font-size:23px}
-.art-home-grid .art-card-summary {font-size:13px;line-height:1.7;margin-top:14px}
-html[lang=en] .art-home-grid .art-card h3 {font-size:20px}
 .art-intro {padding-block:82px 70px;display:grid;grid-template-columns:1.05fr 1fr;gap:60px;align-items:end}
 .art-intro h1 {font-size:clamp(56px,6vw,86px);line-height:1.18;margin-top:22px;letter-spacing:-.035em}
 .art-intro-copy {max-width:480px;padding-bottom:8px}
@@ -64,10 +86,10 @@ html[lang=en] .art-home-grid .art-card h3 {font-size:20px}
 .art-pagination a:last-child {text-align:right}
 .art-pagination span {display:block;font-size:11px;color:var(--muted);margin-bottom:10px}
 .art-pagination strong {font:500 24px/1.4 var(--serif)}
-@media(min-width:1100px){.art-grid:not(.art-home-grid) .art-card:nth-child(2) {padding-top:52px}.art-grid:not(.art-home-grid) .art-card:nth-child(5) {padding-top:42px}}
-@media(max-width:1100px){.art-home-grid {grid-template-columns:repeat(3,minmax(0,1fr));gap:35px 22px}.art-reading,.art-context {gap:45px}.art-intro {gap:40px}.artwork-full {position:static}.art-home-grid .art-card h3 {font-size:25px}}
-@media(max-width:800px){.art-intro {padding-top:52px;grid-template-columns:1fr;gap:32px}.art-intro-copy {max-width:560px}.art-intro h1 br {display:none}.art-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:38px 20px}.art-reading {gap:32px}.poem-original {font-size:20px;letter-spacing:0}.art-title-line {gap:30px}.art-detail-deck {font-size:14px}.art-colophon {gap:30px}.art-home {padding-block:70px}.art-card h3 {font-size:25px}.art-home-grid .art-card:last-child {grid-column:auto}}
-@media(max-width:600px){.art-intro {padding-block:36px 35px;gap:27px}.art-intro h1 {font-size:49px;margin-top:16px}.art-intro-copy .lede {font-size:21px}.art-intro-copy .lede br {display:none}.art-principle {margin-top:19px}.art-collection-label {padding-block:16px 22px}.art-grid {gap:30px 16px}.art-card-meta {font-size:9px;margin:13px 0 9px;gap:4px;flex-wrap:wrap;justify-content:flex-start}.art-card-meta span:first-child {display:none}.art-card h3,.art-home-grid .art-card h3 {font-size:23px}.art-card-summary {font-size:12px;margin-top:12px}.art-secondary-title {font-size:12px;margin-top:6px}.art-home-grid .art-card h3:lang(en),html[lang=en] .art-home-grid .art-card h3 {font-size:19px}.art-home .section-heading {gap:24px}.art-home-intro .text-link {margin-top:12px}.art-home {padding-block:56px}.art-home-grid {grid-template-columns:repeat(2,minmax(0,1fr))}.art-colophon {display:block;padding-block:24px 44px}.art-colophon>a {display:inline-block;margin-top:20px}.art-detail-header {padding-block:25px 28px}.art-title-line {display:block;margin-top:27px}.art-title-line h1 {font-size:42px;margin-top:12px}.art-title-other {font-size:19px}.art-detail-deck {margin-top:20px;max-width:none}.art-reading {grid-template-columns:1fr;gap:35px;padding-bottom:38px}.artwork-full figcaption {font-size:10px}.art-poem {padding-top:0}.art-poem h2 {font-size:22px}.poem-original {font-size:24px;line-height:1.9;margin-top:24px}.poem-translation {font-size:18px}.art-context {grid-template-columns:1fr;gap:32px;padding-block:32px}.art-context h2 {font-size:26px;margin-block:13px 16px}.art-context section>p:last-child {font-size:14px}.art-pagination {padding-block:25px 45px;gap:20px}.art-pagination strong {font-size:21px}.art-sources {padding-bottom:30px}}
-@media(max-width:360px){.art-card h3,.art-home-grid .art-card h3 {font-size:21px}.poem-original {font-size:21px}.art-title-line h1 {font-size:36px}}
+@media(min-width:1100px){.art-grid .art-card:nth-child(2) {padding-top:52px}.art-grid .art-card:nth-child(5) {padding-top:42px}}
+@media(max-width:1100px){.art-reading,.art-context {gap:45px}.art-intro {gap:40px}.artwork-full {position:static}}
+@media(max-width:800px){.art-intro {padding-top:52px;grid-template-columns:1fr;gap:32px}.art-intro-copy {max-width:560px}.art-intro h1 br {display:none}.art-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:38px 20px}.art-reading {gap:32px}.poem-original {font-size:20px;letter-spacing:0}.art-title-line {gap:30px}.art-detail-deck {font-size:14px}.art-colophon {gap:30px}.art-card h3 {font-size:25px}}
+@media(max-width:600px){.art-intro {padding-block:36px 35px;gap:27px}.art-intro h1 {font-size:49px;margin-top:16px}.art-intro-copy .lede {font-size:21px}.art-intro-copy .lede br {display:none}.art-principle {margin-top:19px}.art-collection-label {padding-block:16px 22px}.art-grid {gap:30px 16px}.art-card-meta {font-size:9px;margin:13px 0 9px;gap:4px;flex-wrap:wrap;justify-content:flex-start}.art-card-meta span:first-child {display:none}.art-card h3 {font-size:23px}.art-card-summary {font-size:12px;margin-top:12px}.art-secondary-title {font-size:12px;margin-top:6px}.art-colophon {display:block;padding-block:24px 44px}.art-colophon>a {display:inline-block;margin-top:20px}.art-detail-header {padding-block:25px 28px}.art-title-line {display:block;margin-top:27px}.art-title-line h1 {font-size:42px;margin-top:12px}.art-title-other {font-size:19px}.art-detail-deck {margin-top:20px;max-width:none}.art-reading {grid-template-columns:1fr;gap:35px;padding-bottom:38px}.artwork-full figcaption {font-size:10px}.art-poem {padding-top:0}.art-poem h2 {font-size:22px}.poem-original {font-size:24px;line-height:1.9;margin-top:24px}.poem-translation {font-size:18px}.art-context {grid-template-columns:1fr;gap:32px;padding-block:32px}.art-context h2 {font-size:26px;margin-block:13px 16px}.art-context section>p:last-child {font-size:14px}.art-pagination {padding-block:25px 45px;gap:20px}.art-pagination strong {font-size:21px}.art-sources {padding-bottom:30px}}
+@media(max-width:360px){.art-card h3 {font-size:21px}.poem-original {font-size:21px}.art-title-line h1 {font-size:36px}}
 @media(prefers-reduced-motion:reduce){.art-card-image img,.art-image-link {transition:none}.art-card-image:hover img {transform:none}}
 @media print{.artwork-full {position:static}.art-reading {display:block}.artwork-full {max-width:360px;break-inside:avoid;margin-bottom:30px}.art-context {gap:35px}.art-pagination,.enlarge-label {display:none}}

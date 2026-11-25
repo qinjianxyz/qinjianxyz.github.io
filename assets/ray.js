@@ -61,6 +61,21 @@
     });
     dialog.querySelector(".image-previous").addEventListener("click", () => show(position - 1));
     dialog.querySelector(".image-next").addEventListener("click", () => show(position + 1));
+    let touchStart;
+    image.addEventListener("touchstart", event => {
+      touchStart = event.touches.length === 1 ? event.touches[0] : undefined;
+    }, { passive: true });
+    image.addEventListener("touchcancel", () => { touchStart = undefined; });
+    image.addEventListener("touchend", event => {
+      if (!touchStart || gallery.length < 2) return;
+      const touch = event.changedTouches[0];
+      const dx = touch.clientX - touchStart.clientX;
+      const dy = touch.clientY - touchStart.clientY;
+      touchStart = undefined;
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+        show(position + (dx < 0 ? 1 : -1));
+      }
+    }, { passive: true });
     dialog.addEventListener("keydown", event => {
       if (event.key === "ArrowLeft") { event.preventDefault(); show(position - 1); }
       if (event.key === "ArrowRight") { event.preventDefault(); show(position + 1); }

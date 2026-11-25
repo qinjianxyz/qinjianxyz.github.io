@@ -9,6 +9,7 @@ const projects = JSON.parse(
   await readFile(join(root, "_portfolio/projects.json"), "utf8"),
 );
 import { artHome, artIndex, artDetail } from "./art.mjs";
+import { archivePath, notePath, outlookCopy, outlookHome, outlookArchive, formationNote } from "./outlook.mjs";
 const artworks = JSON.parse(await readFile(join(root, "_portfolio/artworks.json"), "utf8"));
 const origin = "https://qinjianxyz.github.io";
 const esc = (s) =>
@@ -54,6 +55,7 @@ const photos = [
 const routes = [];
 function header(l, page, path) {
   const nav = [
+    [archivePath, "outlook", t(l, "RQS 研究", "RQS Research")],
     ["art.html", "art", t(l, "诗与画", "Art")],
     ["writing.html", "writing", t(l, "文章", "Writing")],
     ["work.html", "work", t(l, "工程与实践", "Work")],
@@ -65,7 +67,18 @@ function footer(l) {
   return `<footer class="site-footer wrap"><div class="footer-line"><a class="wordmark" href="${local(l)}">Ray Qin<span lang="zh-CN">秦剑</span></a><p>${t(l, "保持好奇，也保留改变主意的自由。", "Stay curious. Leave room to change your mind.")}</p><a href="#top" class="back-top">${t(l, "回到顶部", "Back to top")} ↑</a></div><div class="footer-meta"><span>© 2026 Ray Qin</span><div><a href="/resume.html">${t(l, "简历", "Résumé")}</a><a href="https://github.com/qinjianxyz">GitHub ${arrow}</a><a href="https://x.com/rayq_ai">X ${arrow}</a><a href="/pulse/privacy.html">Pulse ${t(l, "隐私政策", "privacy policy")}</a><a href="/life-garden/privacy.html">Life Garden ${t(l, "隐私政策", "privacy policy")}</a></div></div></footer>`;
 }
 function contact(l) {
-  return `<section class="contact-section wrap" id="contact"><div><p class="eyebrow">${t(l, "工程合作与研究交流", "Engineering & research")}</p><h2>${t(l, "有交集，就聊聊。", "Something in common? Let’s talk.")}</h2></div><div class="contact-copy"><p>${t(l, "一个想做的产品、一个还没想明白的问题，或者一种不同的看法。工程合作、研究交流，或只是聊聊，都可以。", "A product you want to build, a question you’re working through, or a different point of view. I’m open to engineering collaborations, research conversations, and a good exchange of ideas.")}</p><a class="email-link" href="mailto:qinjianxyz@gmail.com">qinjianxyz@gmail.com ${arrow}</a><div class="social-links"><a href="https://x.com/rayq_ai">X / @rayq_ai ${arrow}</a><a href="https://t.me/rayq_ai">Telegram ${arrow}</a><a href="https://github.com/qinjianxyz">GitHub ${arrow}</a></div></div></section>`;
+  return `<section class="correspondence" id="contact" aria-labelledby="contact-title">
+    <div class="wrap correspondence-inner">
+      <div>
+        <h2 id="contact-title">${t(l, "你最近在跟踪<br>什么市场问题？", "What are you watching<br>in the markets?")}</h2>
+        <p>${t(l, "如果你也做交易或投资，我很想听听你的观察。", "If you trade or invest, I’d love to compare notes.")}</p>
+      </div>
+      <div class="correspondence-address">
+        <a class="correspondence-email" href="mailto:qinjianxyz@gmail.com">qinjianxyz@gmail.com ${arrow}</a>
+        <div class="correspondence-social"><a href="https://x.com/rayq_ai">X / @rayq_ai</a><a href="https://t.me/rayq_ai">Telegram</a></div>
+      </div>
+    </div>
+  </section>`;
 }
 function shell(l, path, page, title, description, body, article, artwork) {
   const url = origin + local(l, path);
@@ -91,7 +104,7 @@ function shell(l, path, page, title, description, body, article, artwork) {
         url,
         inLanguage: l === "zh" ? "zh-CN" : "en",
       };
-  return `<!doctype html>\n<html lang="${l === "zh" ? "zh-CN" : "en"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)} · Ray Qin</title><meta name="description" content="${esc(description)}"><meta name="theme-color" content="#f7f5ef"><link rel="icon" href="/favicon.ico"><link rel="canonical" href="${url}"><link rel="alternate" hreflang="zh-CN" href="${origin + local("zh", path)}"><link rel="alternate" hreflang="en" href="${origin + local("en", path)}"><link rel="alternate" hreflang="x-default" href="${origin + local("en", path)}"><meta property="og:type" content="${article ? "article" : "website"}"><meta property="og:title" content="${esc(title)} · Ray Qin"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${origin}${artwork ? artwork.image.src : "/media/education/ray-outdoors.jpg"}"><meta property="og:image:alt" content="${esc(artwork ? artwork.alt[l] : t(l, "Ray 在旅途中", "Ray outdoors on a trip"))}"><meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="/assets/ray.css">${page === "art" || page === "home" ? '<link rel="stylesheet" href="/assets/art.css">' : ""}<script src="/assets/ray.js" defer></script><script type="application/ld+json">${JSON.stringify(structured).replaceAll("<", "\\u003c")}</script></head><body id="top" class="page-${page}">${header(l, page, path)}<main id="main">${body}</main>${footer(l)}<dialog class="image-dialog" aria-label="${t(l, "照片与作品大图", "Image viewer")}"><button class="dialog-close" aria-label="${t(l, "关闭大图", "Close image")}">${t(l, "关闭", "Close")} ×</button><img alt=""><p></p><div class="dialog-navigation"><button class="image-previous" aria-label="${t(l,"上一张图片","Previous image")}">← ${t(l,"上一张","Previous")}</button><span class="image-count" role="status" aria-live="polite"></span><button class="image-next" aria-label="${t(l,"下一张图片","Next image")}">${t(l,"下一张","Next")} →</button></div></dialog></body></html>\n`;
+  return `<!doctype html>\n<html lang="${l === "zh" ? "zh-CN" : "en"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)} · Ray Qin</title><meta name="description" content="${esc(description)}"><meta name="theme-color" content="#f7f5ef"><link rel="icon" href="/favicon.ico"><link rel="canonical" href="${url}"><link rel="alternate" hreflang="zh-CN" href="${origin + local("zh", path)}"><link rel="alternate" hreflang="en" href="${origin + local("en", path)}"><link rel="alternate" hreflang="x-default" href="${origin + local("en", path)}"><meta property="og:type" content="${article ? "article" : "website"}"><meta property="og:title" content="${esc(title)} · Ray Qin"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${origin}${artwork ? artwork.image.src : "/media/education/ray-outdoors.jpg"}"><meta property="og:image:alt" content="${esc(artwork ? artwork.alt[l] : t(l, "Ray 在旅途中", "Ray outdoors on a trip"))}"><meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="/assets/ray.css">${page === "art" || page === "home" ? '<link rel="stylesheet" href="/assets/art.css">' : ""}${page === "home" || page === "outlook" ? '<link rel="stylesheet" href="/assets/outlook.css">' : ""}<script src="/assets/ray.js" defer></script><script type="application/ld+json">${JSON.stringify(structured).replaceAll("<", "\\u003c")}</script></head><body id="top" class="page-${page}">${header(l, page, path)}<main id="main">${body}</main>${footer(l)}<dialog class="image-dialog" aria-label="${t(l, "照片与作品大图", "Image viewer")}"><button class="dialog-close" aria-label="${t(l, "关闭大图", "Close image")}">${t(l, "关闭", "Close")} ×</button><img alt=""><p></p><div class="dialog-navigation"><button class="image-previous" aria-label="${t(l,"上一张图片","Previous image")}">← ${t(l,"上一张","Previous")}</button><span class="image-count" role="status" aria-live="polite"></span><button class="image-next" aria-label="${t(l,"下一张图片","Next image")}">${t(l,"下一张","Next")} →</button></div></dialog></body></html>\n`;
 }
 function board(l) {
   return `<div class="memory-board" aria-label="${t(l, "我的工作与生活照片", "A few moments from my work and life")}"><span class="board-label">${t(l, "工作，也生活。", "Work. And a life beyond it.")}</span>${photos.map(([id, cls, zh, en, alt], i) => `<button class="memory memory-${cls}" data-image="/media/education/${id}.jpg" data-caption="${esc(t(l, zh, en))}" aria-label="${t(l, "放大照片：", "Enlarge photo: ") + esc(t(l, zh, en))}"><img src="/media/education/${id}-640.jpg" alt="${esc(t(l, zh, alt))}" width="640" height="640" ${i === 0 ? 'fetchpriority="high"' : 'loading="eager"'}><span class="memory-caption"><span>0${i + 1}</span>${t(l, zh, en)}${arrow}</span></button>`).join("")}<p class="board-note" lang="zh-CN">琴心剑胆<br>静能生慧</p></div>`;
@@ -101,25 +114,26 @@ function articleLink(l, a, i, feature = false) {
   const topics = a.slug === "ai-bitcoin-and-the-right-to-choose" ? t(l,"AI · BITCOIN · 选择","AI · BITCOIN · CHOICE") : a.slug === "rules-without-rulers" ? t(l,"密码学 · 规则","CRYPTOGRAPHY · RULES") : t(l,"制度 · 判断 · 不确定性","INSTITUTIONS · JUDGMENT · UNCERTAINTY");
   return `<a class="writing-row${feature ? " writing-feature" : ""}" href="${local(l, `writing/${a.slug}.html`)}"><span class="writing-index">${String(i+1).padStart(2,"0")}</span><div><div class="article-kicker">${topics}</div><h3 lang="${l === "zh" && a.translations?.zh ? "zh-CN" : "en"}">${esc(title)}</h3>${l === "zh" && a.translations?.zh ? `<p class="article-original-title" lang="en">${esc(a.title)}</p>` : ""}${feature ? `<blockquote lang="${l==='zh'?'zh-CN':'en'}">${t(l,'“人的价值，从来不等同于他的工业价值。”','“Human value was never identical to industrial value.”')}</blockquote>` : ""}<p>${esc(a.summary[l])}</p><span class="article-date"><time datetime="${a.publishedAt}">${a.publishedAt.slice(0, 10).replaceAll("-", " / ")}</time><span>${a.readMinutes} ${t(l, "分钟 · 附英文原文", "min read · English original")}</span></span></div><span class="article-arrow" aria-hidden="true">↗</span></a>`;
 }
-function interests(l) {
-  const items = [
-    {name:'Digital Clone', label:t(l,'个人 AI','PERSONAL AI'), state:t(l,'研究中','Research'), text:t(l,'用自己的文章、记忆与选择，探索个人智能。','Exploring personal intelligence through my writing, memories, and choices.'), href:'about.html#personal-ai'},
-    {name:'Enterprise OS', label:t(l,'AI 开发工具','AI DEVELOPMENT'), state:t(l,'内部工具','Internal tool'), text:t(l,'让长期的 AI 开发项目能接着上次的进度继续做。','Picking up where I left off in long-term work with AI.'), href:'work.html#enterprise-os'},
-    {name:'Anvil Sim', label:t(l,'仿真与工程','SIMULATION'), state:t(l,'研发原型','Research prototype'), text:t(l,'把机械工程、原生软件与模拟放在一起。','Bringing mechanical engineering, native software, and simulation together.'), href:'work.html#anvil-sim'},
-    {name:'Life Garden', label:t(l,'生活记录','LIFE RECORDS'), state:t(l,'开发原型','Prototype'), text:t(l,'日记、习惯与时间，能不能长成一座花园？','Could a journal, habits, and time spent focusing grow into a garden?'), href:'work.html#life-garden'},
-    {name:'Pulse', label:t(l,'贸易与制造','TRADE & MAKING'), state:t(l,'内部测试','Internal testing'), text:t(l,'探索贸易、制造与日常物品之间的联系。','Exploring the connections between trade, manufacturing, and everyday objects.'), href:'work.html#pulse'},
-    {name:t(l,'机器人与控制','Robotics & control'), label:t(l,'软件走进现实','SOFTWARE MEETS HARDWARE'), state:t(l,'过往实践','Past project'), text:t(l,'从自动驾驶小车开始，理解感知如何变成动作。','From an autonomous model car to the question of how perception becomes action.'), href:'work.html#autonomous-vehicle'},
-    {name:t(l,'桌游与博弈','Games & strategy'), label:t(l,'规则与涌现','RULES & EMERGENCE'), state:t(l,'早期探索','Early exploration'), text:t(l,'怎样用简单的规则，让交易、竞争和策略始终有趣？','How can simple rules make trade and competition interesting, game after game?'), href:'about.html#games'},
-    {name:t(l,'能源、自动化与农场','Energy, automation & farming'), label:t(l,'想怎样生活','WAYS TO LIVE'), state:t(l,'长期兴趣','Long-term interest'), text:t(l,'探索能源与自动化技术能怎样用于农场生活。','Exploring how energy and automation could support life on a farm.'), href:'about.html#life-aspiration'}
-  ];
-  return `<section class="interests-section wrap" id="selected-work"><div class="section-heading"><div><p class="eyebrow">03 / ${t(l,'项目与兴趣','PROJECTS & INTERESTS')}</p><h2>${t(l,'最近在琢磨什么。','Things I’m exploring.')}</h2></div><p>${t(l,'有些已有原型，有些还在探索。','Some are working prototypes. Others are ideas I’m still exploring.')}</p></div><div class="interest-grid">${items.map(x=>`<a class="interest-item" href="${local(l,x.href)}"><div class="interest-meta"><span>${esc(x.label)}</span><span>${esc(x.state)}</span></div><h3>${esc(x.name)} ${arrow}</h3><p>${esc(x.text)}</p></a>`).join('')}</div><a class="text-link interests-more" href="${local(l,'work.html')}">${t(l,'查看项目详情','Explore the projects')} →</a></section>`;
-}
 function home(l) {
-  return `<section class="hero wrap"><div class="hero-copy"><p class="eyebrow">${t(l, "工程师 · 教育者 · 农民", "Engineer · Educator · Farmer")}</p><h1>${t(l, "把技术，<br>做进<span>真实的生活。</span>", "Technology,<br>put to work in<br><span>the real world.</span>")}</h1><div class="hero-actions"><a class="button" href="${local(l, "art.html")}">${t(l, "诗与画", "Explore the art")} ${arrow}</a></div></div>${board(l)}</section>
-${artHome(l, artworks)}
-<section class="writing-section"><div class="wrap"><div class="section-heading"><div><p class="eyebrow">02 / ${t(l, "把想法写下来", "Thinking out loud")}</p><h2>${t(l, "AI、Bitcoin 与选择。", "AI, Bitcoin, and the choices we make.")}</h2></div><p>${t(l, "关于能力、所有权与选择。<br>也给自己的判断，留下被反驳的空间。", "On capability, ownership, and choice.<br>Ideas worth writing down—and questioning.")}</p></div>${articles.map((a, i) => articleLink(l, a, i, i === 0)).join("")}<a class="text-link writing-all" href="${local(l, "writing.html")}">${t(l, "文章与思考", "Writing & ideas")} →</a></div></section>
-${interests(l)}
-<section class="life-section wrap"><div class="life-heading"><p class="eyebrow">04 / ${t(l, "生活，是目的", "The life behind the work")}</p><h2>${t(l, "能创造，<br>也有时间生活。", "Room to build.<br>Time to live.")}</h2><a class="text-link" href="${local(l, "about.html")}">${t(l, "认识我", "A little more about me")} →</a></div><div class="life-copy"><blockquote lang="en">“Wisdom, to me, is not about defeating everyone else. It is about whether you actually obtained what you wanted from your limited time in this world.”</blockquote><a class="quote-source" href="${local(l, `writing/${articles[0].slug}.html#p3`)}">Ray Qin · ${t(l, "摘自", "From")} <cite>AI, Bitcoin, and the Right to Choose</cite> ${arrow}</a><p>${t(l, "运动、学习、家人、朋友，以及能够决定自己怎样度过一天的自由，都是我在意的事。", "Exercise, learning, family, friends, and the freedom to choose how I spend my days all matter to me.")}</p></div></section>${contact(l)}`;
+  return `<section class="hero wrap">
+    <div class="hero-copy">
+      <p class="eyebrow hero-byline">Ray Qin / RQS</p>
+      <h1>${t(l, "我是 Ray Qin，<br>一名有工程背景的<br><em>对冲基金经理。</em>", "I’m Ray Qin, a hedge fund manager with an <em>engineering background.</em>")}</h1>
+      <p class="hero-intro">${t(l, "我在 RQS 研究全球经济与市场，也写下哪些证据会让我改变看法。", "At RQS, I study the global economy and markets. I write about the evidence that changes my mind.")}</p>
+      <div class="hero-actions">
+        <a class="button" href="${local(l, notePath)}">${t(l, "读 RQS 研究", "Read my research")} <span aria-hidden="true">→</span></a>
+        <a class="text-link" href="#contact">${t(l, "聊聊市场", "Compare notes")}</a>
+      </div>
+    </div>
+    ${board(l)}
+  </section>
+  ${outlookHome(l, local)}
+  ${artHome(l, artworks)}
+  <nav class="author-index wrap" id="selected-work" aria-label="${t(l, "更多作品", "More by Ray")}">
+    <a id="projects" href="${local(l, "work.html")}"><h2>${t(l, "工程经历", "Engineering projects")}</h2><p>${t(l, "机械工程、软件与应用 AI", "Mechanical engineering, software and applied AI")}</p><span aria-hidden="true">→</span></a>
+    <a href="${local(l, "writing.html")}"><h2>${t(l, "随笔", "Selected essays")}</h2><p>${t(l, "关于技术、Bitcoin 与选择", "On technology, Bitcoin and choice")}</p><span aria-hidden="true">→</span></a>
+  </nav>
+  ${contact(l)}`;
 }
 const imageDimensions = {
   "anvil-sim": [1000, 562],
@@ -132,7 +146,7 @@ function imageButton(l, p) {
   return `<figure class="case-image case-image-${p.id}"><button class="image-button" data-image="${p.image.src}" data-caption="${esc(p.image.caption[l])}" aria-label="${t(l, "放大", "Enlarge ") + p.name}"><img src="${p.image.src}" alt="${esc(p.image.alt[l])}" width="${imageDimensions[p.id][0]}" height="${imageDimensions[p.id][1]}" loading="lazy"><span class="enlarge-label">${t(l, "查看大图", "View full image")} ${arrow}</span></button><figcaption>${esc(p.image.caption[l])}</figcaption></figure>`;
 }
 function work(l) {
-  return `<section class="page-intro wrap"><p class="eyebrow">${t(l, "工程与实践", "Engineering & projects")}</p><h1>${t(l, "项目与实验", "Projects & experiments")}</h1><div class="intro-split"><p class="lede">${t(l, "机械工程与数学–计算机科学的背景，让我习惯在软件、硬件和现实约束之间来回思考。", "My background in mechanical engineering and mathematics–computer science keeps me moving between software, hardware, and the constraints of the real world.")}</p><p>${t(l, "我曾在 ZipRecruiter 担任高级软件工程师。这里收录了我的独立产品、研发原型和过往项目，包括具体工作、设计取舍与目前的进展。", "I previously worked as a Senior Software Engineer at ZipRecruiter. Here are my independent products, research prototypes, and past engineering projects, with notes on the work, design decisions, and current status.")}</p></div><a class="text-link" href="/resume.html">${t(l, "查看完整简历", "Read my résumé")} ${arrow}</a></section><section class="professional-work wrap"><div class="professional-heading"><p class="eyebrow">${t(l, "职业经历 / ZipRecruiter", "Professional work / ZipRecruiter")}</p><h2>${t(l, "在 ZipRecruiter 的工程工作", "Engineering at ZipRecruiter")}</h2></div><div class="professional-columns"><article><h3>${t(l, "认证系统", "Authentication systems")}</h3><p>${t(l, "参与注册与认证系统的重构，开发共享的 React/Next.js 与 Go/gRPC 服务，支持验证码和自动登录，并推动多个产品团队采用。", "Worked on rebuilding registration and authentication with shared React/Next.js and Go/gRPC services for one-time codes and automatic login across product teams.")}</p></article><article><h3>${t(l, "推荐与检索", "Recommendations & retrieval")}</h3><p>${t(l, "为职位与候选人推荐构建基于嵌入向量的检索流程，把相似度搜索、混合检索和过滤接入具体产品功能。", "Built embedding-based retrieval for job and candidate recommendations, bringing similarity search, hybrid retrieval, and filtering into product features.")}</p></article></div></section><nav class="project-nav wrap" aria-label="${t(l, "跳到项目", "Jump to project")}">${projects.map((p) => `<a href="#${p.id}">${p.name}</a>`).join("")}</nav><div class="work-cases wrap">${projects.map((p, i) => `<article class="work-case${p.image ? "" : " text-case"}" id="${p.id}"><div class="case-top"><p class="case-number">0${i + 1} / ${esc(p.eyebrow[l])}</p><span class="status">${esc(p.status[l])}</span></div><div class="case-grid"><div class="case-heading"><h2>${esc(p.name)}</h2><h3>${esc(p.title[l])}</h3><p class="case-summary">${esc(p.summary[l])}</p></div>${imageButton(l, p)}<div class="case-content"><div class="case-detail"><h4>${t(l, "我的工作", "The work")}</h4><p>${esc(p.contribution[l])}</p><h4>${t(l, "设计取舍", "Design decision")}</h4><p>${esc(p.decision[l])}</p></div><p class="case-boundary"><span>${t(l, "目前进展与限制", "Status & scope")}</span>${esc(p.boundary[l])}</p><ul class="skill-list" aria-label="${t(l, "相关技术", "Related technologies")}">${p.skills.map((s) => `<li>${esc(s)}</li>`).join("")}</ul></div></div></article>`).join("")}</div><section class="work-note wrap"><p class="eyebrow">${t(l, "合作，从问题本身开始", "Collaboration starts with the problem")}</p><h2>${t(l, "把复杂的事，做得可理解、可验证。", "Make complex things understandable—and testable.")}</h2><p>${t(l, "如果你的项目需要把工程想法变成可运行的原型，或者把已有产品的交互与可靠性往前推进，欢迎带着具体的问题来聊。", "If your project needs a working prototype, or a clearer and more reliable product experience, I’d be glad to talk through the problem.")}</p><a class="button" href="mailto:qinjianxyz@gmail.com">${t(l, "写信给我", "Get in touch")} ${arrow}</a></section>`;
+  return `<section class="page-intro wrap"><p class="eyebrow">${t(l, "工程与实践", "Engineering & projects")}</p><h1>${t(l, "项目与实验", "Projects & experiments")}</h1><div class="intro-split"><p class="lede">${t(l, "机械工程与数学–计算机科学的背景，让我习惯在软件、硬件和现实约束之间来回思考。", "My background in mechanical engineering and mathematics–computer science keeps me moving between software, hardware, and the constraints of the real world.")}</p><p>${t(l, "我曾在 ZipRecruiter 担任高级软件工程师。以下是我过去的工程项目，所列阶段和限制对应当时的版本。", "I previously worked as a senior software engineer at ZipRecruiter. These notes document earlier projects, their design decisions and the limits of the versions shown.")}</p></div><a class="text-link" href="/resume.html">${t(l, "查看完整简历", "Read my résumé")} ${arrow}</a></section><section class="professional-work wrap"><div class="professional-heading"><p class="eyebrow">${t(l, "职业经历 / ZipRecruiter", "Professional work / ZipRecruiter")}</p><h2>${t(l, "在 ZipRecruiter 的工程工作", "Engineering at ZipRecruiter")}</h2></div><div class="professional-columns"><article><h3>${t(l, "认证系统", "Authentication systems")}</h3><p>${t(l, "参与注册与认证系统的重构，开发共享的 React/Next.js 与 Go/gRPC 服务，支持验证码和自动登录，并推动多个产品团队采用。", "Worked on rebuilding registration and authentication with shared React/Next.js and Go/gRPC services for one-time codes and automatic login across product teams.")}</p></article><article><h3>${t(l, "推荐与检索", "Recommendations & retrieval")}</h3><p>${t(l, "为职位与候选人推荐构建基于嵌入向量的检索流程，把相似度搜索、混合检索和过滤接入具体产品功能。", "Built embedding-based retrieval for job and candidate recommendations, bringing similarity search, hybrid retrieval, and filtering into product features.")}</p></article></div></section><nav class="project-nav wrap" aria-label="${t(l, "跳到项目", "Jump to project")}">${projects.map((p) => `<a href="#${p.id}">${p.name}</a>`).join("")}</nav><div class="work-cases wrap">${projects.map((p, i) => `<article class="work-case${p.image ? "" : " text-case"}" id="${p.id}"><div class="case-top"><p class="case-number">0${i + 1} / ${esc(p.eyebrow[l])}</p><span class="status">${esc(p.status[l])}</span></div><div class="case-grid"><div class="case-heading"><h2>${esc(p.name)}</h2><h3>${esc(p.title[l])}</h3><p class="case-summary">${esc(p.summary[l])}</p></div>${imageButton(l, p)}<div class="case-content"><div class="case-detail"><h4>${t(l, "我的工作", "The work")}</h4><p>${esc(p.contribution[l])}</p><h4>${t(l, "设计取舍", "Design decision")}</h4><p>${esc(p.decision[l])}</p></div><p class="case-boundary"><span>${t(l, "当时的验证范围", "Scope of this version")}</span>${esc(p.boundary[l])}</p><ul class="skill-list" aria-label="${t(l, "相关技术", "Related technologies")}">${p.skills.map((s) => `<li>${esc(s)}</li>`).join("")}</ul></div></div></article>`).join("")}</div>${contact(l)}`;
 }
 function writing(l) {
   return `<section class="page-intro writing-intro wrap"><p class="eyebrow">${t(l, "文章与思考", "Writing & ideas")}</p><h1>${t(l, "精选文章", "Selected essays")}</h1><p class="lede">${t(l, "我写技术、Bitcoin 和制度，也关心它们怎样影响一个人的生活与选择。写作帮我理清思路，公开讨论让我检验自己的判断。", "I write about technology, Bitcoin, and institutions, and how they shape our lives and choices. Writing helps me clarify an idea; discussing it in public helps me test it.")}</p><div class="writing-topics"><span>${t(l,"技术","Technology")}</span><span>Bitcoin</span><span>${t(l, "制度与自主性", "Institutions & autonomy")}</span><span>${t(l, "真实生活", "Everyday life")}</span></div></section><section class="writing-list wrap" aria-label="${t(l, "精选文章", "Selected essays")}">${articles.map((a, i) => articleLink(l, a, i, i === 0)).join("")}</section><section class="writing-footnote wrap"><p>${t(l, "这里是精选文章。日常想法、讨论和还没想明白的问题，我会继续发在 X 上。", "These are selected essays. I share shorter observations, conversations, and open questions on X.")}</p><a class="text-link" href="https://x.com/rayq_ai">@rayq_ai ${arrow}</a></section>${contact(l)}`;
@@ -170,7 +184,29 @@ function gaming(l) {
   return `<section class="gaming-section wrap" id="games"><div><p class="eyebrow">${t(l,"策略游戏与桌游设计","STRATEGY & GAME DESIGN")}</p><h2>${t(l,"重新开局，<br>经验留下。","Building Up,<br>Starting Over")}</h2></div><div class="gaming-copy">${(l==='zh'?zh:en).map(p=>`<p>${esc(p)}</p>`).join('')}</div></section>`;
 }
 function about(l) {
-  return `<section class="about-hero wrap"><div><p class="eyebrow">${t(l, "关于我", "About me")}</p><h1>${t(l, "秦剑", "Ray Qin")}</h1><p class="lede">${t(l, "工程师 · 教育者 · 农民", "Engineer · Educator · Farmer")}</p><p>${t(l, "我在北京长大，后来在美国求学、工作。我做软件、开发自己的产品，也带学员动手做项目。中美两地的生活，影响着我对教育、技术和机会的看法。", "I grew up in Beijing, then studied and worked in the US. I build software, develop my own products, and teach through hands-on projects. Living in both countries has shaped how I think about education, technology, and opportunity.")}</p></div><figure><img src="/media/education/ray-outdoors.jpg" alt="${t(l, "Ray 在旅途中", "Ray outdoors on a trip")}" width="900" height="1200"><figcaption>${t(l, "旅途中。", "On a trip.")}</figcaption></figure></section><section class="about-story wrap"><div><p class="eyebrow">${t(l, "一路走来", "A little background")}</p><h2>${t(l, "教育与职业经历", "Education & experience")}</h2></div><div class="timeline"><article><h3>ZipRecruiter</h3><p class="timeline-role">Senior Software Engineer</p><p>${t(l, "曾从事全栈开发与 AI 项目。职业经历之外，也持续做自己的软件与硬件实验。", "I worked on full-stack development and AI projects, alongside software and hardware experiments of my own.")}</p></article><article><h3>UC San Diego</h3><p class="timeline-role">Dual B.S. · Cum Laude</p><p>${t(l, "机械工程与数学–计算机科学双学位。从物理系统，到计算与软件。", "Dual bachelor’s degrees in Mechanical Engineering and Mathematics–Computer Science. From physical systems to computation and software.")}</p></article><article><h3>San Domenico School</h3><p class="timeline-role">Veritas Award</p><p>${t(l, "学校授予毕业生的最高荣誉。", "The school’s highest honor for a graduating senior.")}</p></article><a class="text-link" href="/resume.html">${t(l, "完整简历", "Full résumé")} ${arrow}</a></div></section><section class="aspiration wrap"><p class="eyebrow">${t(l, "我想持续投入的事", "What I want to keep working on")}</p><div class="aspiration-grid"><article id="personal-ai"><span>01</span><h2>${t(l, "个人 AI", "Personal AI")}</h2><p>${t(l, "个人 AI 吸引我的地方，是它有可能理解一个人长期的表达、选择与改变。Digital Clone 是我正在研究的方向。", "Personal AI interests me because it might make sense of a person’s writing, choices, and changes over time. Digital Clone is a direction I’m exploring.")}</p></article><article><span>02</span><h2>${t(l, "Bitcoin 与自主性", "Bitcoin & autonomy")}</h2><p>${t(l, "作为 Bitcoiner，我在意的远不止价格。所有权、共同规则和拒绝的权利，是我愿意持续思考的问题。", "As a Bitcoiner, I care about more than price. Ownership, shared rules, and the right to say no are questions I want to keep thinking about.")}</p><a class="text-link" href="${local(l, `writing/${articles[0].slug}.html`)}">${t(l, "读我的思考", "Read the essay")} →</a></article><article id="life-aspiration"><span>03</span><h2>${t(l, "能源、自动化与农场", "Energy, automation & farming")}</h2><p>${t(l, "我想留出时间学习、运动，陪伴家人与朋友。我也对能源、自动化和农场感兴趣，想探索它们怎样让我更自主地生活。", "I want time to learn, exercise, and be with family and friends. I’m also interested in energy, automation, and farming—and how they might give me more freedom in everyday life.")}</p></article></div></section>${gaming(l)}${contact(l)}`;
+  return `<section class="about-hero wrap"><div>
+    <p class="eyebrow">${t(l, "关于我", "About me")}</p>
+    <h1>Ray Qin <span lang="zh-CN">秦剑</span></h1>
+    <p class="lede">${t(l, "我全职做对冲基金管理，也做咨询。", "I work full time as a hedge fund manager and also do consulting work.")}</p>
+    <p>${t(l, "我在北京长大，后来在美国求学、工作。工程训练给我留下一个习惯：看到一个数字，先弄清它量了什么，再决定给它多大分量。", "I grew up in Beijing and later studied and worked in the US. Engineering left me with a habit I still rely on in markets. Before I trust a number, I want to know exactly what it measures.")}</p>
+    <a class="text-link" href="${local(l, archivePath)}">${t(l, "我的 RQS 研究", "My RQS research")} →</a>
+  </div><figure><img src="/media/education/ray-outdoors.jpg" alt="${t(l, "Ray 在旅途中", "Ray outdoors on a trip")}" width="1400" height="1400"><figcaption>${t(l, "旅途中。", "On a trip.")}</figcaption></figure></section>
+  <section class="about-story wrap"><div><h2>${t(l, "求学与工作", "Education & work")}</h2><a class="text-link" href="/resume.html">${t(l, "完整工程简历", "Engineering résumé")} →</a></div>
+    <div class="timeline">
+      <article><h3>San Domenico School</h3><p>${t(l, "在这里读高中，毕业时获 Veritas Award。", "I attended high school here and received the Veritas Award at graduation.")}</p></article>
+      <article><h3>UC San Diego</h3><p>${t(l, "取得机械工程和数学–计算机科学双学士学位，以优等成绩毕业。", "I graduated cum laude with bachelor’s degrees in mechanical engineering and mathematics–computer science.")}</p></article>
+      <article><h3>ZipRecruiter</h3><p>${t(l, "作为高级软件工程师，我参与了推荐检索和用户认证系统的开发。", "As a senior software engineer, I worked on recommendation retrieval and authentication.")}</p><a class="text-link" href="${local(l, "work.html")}">${t(l, "工程经历与项目", "Engineering projects")} →</a></article>
+    </div>
+  </section>
+  <section class="about-outside wrap"><h2>${t(l, "工作之外", "Outside work")}</h2><div>
+    <p>${t(l, "我以「秦剑」署名写诗、作画。", "I write poetry and make art under the name Jian Qin.")} <a class="text-link" href="${local(l, "art.html")}">${t(l,"诗与画","Poetry & art")} →</a></p>
+    <details class="earlier-interests"><summary>${t(l,"早期兴趣笔记","Earlier interests")}</summary>
+      <p id="personal-ai">${t(l, "我曾探索个人 AI 如何帮助人回看自己的文字与选择。", "I explored how personal AI might help someone revisit their writing and the choices they made.")}</p>
+      <p id="life-aspiration">${t(l, "学习、运动、和家人朋友相处的时间，也让我对能源、自动化与农场生活感到好奇。", "A desire for time to learn, exercise and be with family and friends drew me to energy, automation and life on a farm.")}</p>
+      ${gaming(l)}
+    </details>
+  </div></section>
+  ${contact(l)}`;
 }
 async function save(l, path, page, title, description, body, article, artwork) {
   const target = join(root, l === "zh" ? "zh" : "", path || "index.html");
@@ -186,11 +222,11 @@ for (const l of ["en", "zh"]) {
     l,
     "",
     "home",
-    t(l, "把技术，做进真实的生活", "Technology, put to work in the real world"),
+    t(l, "投资管理与 RQS 研究", "Hedge fund management & RQS research"),
     t(
       l,
-      "Ray Qin 的工程实践、文章与生活。软件、个人 AI、Bitcoin，以及选择怎样生活的自由。",
-      "Ray Qin’s engineering work, writing, and life. Software, personal AI, Bitcoin, and the freedom to choose.",
+      "Ray Qin 的全球经济与投资研究、工程经历、随笔及署名秦剑的诗画。",
+      "Global economic and investment research by Ray Qin, a hedge fund manager with an engineering background. Also featuring essays, poetry and art.",
     ),
     home(l),
   );
@@ -201,7 +237,7 @@ for (const l of ["en", "zh"]) {
     t(l, "工程与实践", "Engineering & projects"),
     t(
       l,
-      "Anvil Sim、自动驾驶、Life Garden、Enterprise OS 与 Pulse：具体工作、工程取舍和目前进展与限制。",
+      "Anvil Sim、自动驾驶、Life Garden、Enterprise OS 与 Pulse：具体工作、工程取舍和已记录的验证范围。",
       "Selected engineering work: Anvil Sim, autonomous driving, Life Garden, Enterprise OS, and Pulse.",
     ),
     work(l),
@@ -225,11 +261,14 @@ for (const l of ["en", "zh"]) {
     t(l, "关于秦剑", "About Ray"),
     t(
       l,
-      "工程师、教育者、农民。秦剑的经历、兴趣与项目。",
-      "Engineer, educator, farmer. Ray Qin’s background, interests, and projects.",
+      "Ray Qin 的投资管理、咨询、软件工程和求学经历，以及署名秦剑的诗画作品。",
+      "Ray Qin’s work in investment management, consulting and engineering, and the poetry and art he signs as Jian Qin.",
     ),
     about(l),
   );
+  const outlook = outlookCopy(l);
+  await save(l, archivePath, "outlook", outlook.title, outlook.intro, outlookArchive(l, local));
+  await save(l, notePath, "outlook", outlook.note, outlook.summary, formationNote(l, local));
   await save(l, "art.html", "art", t(l,"诗与画","Poetry & art"), t(l,"秦剑的五件诗词与视觉艺术作品：四首古诗的当代演绎，以及原创《袖中星》。","Five works by Jian Qin: Chinese poetry in contemporary visual art, including the original poem and painting A Star Within the Sleeve."), artIndex(l, artworks));
   for (const [i, a] of artworks.entries()) await save(l, `art/${a.slug}.html`, "art", a.title[l], a.summary[l], artDetail(l,a,i,artworks), undefined, a);
   for (const a of articles)

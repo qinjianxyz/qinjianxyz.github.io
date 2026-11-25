@@ -11,7 +11,26 @@ export function artCard(l, a, i) {
 }
 
 export function artHome(l, artworks) {
-  return `<section class="art-home wrap" id="art"><div class="section-heading"><div><p class="eyebrow">01 / ${t(l,'诗与画','Poetry & art')}</p><h2>${t(l,'读到的诗，<br>想看见的世界。','Poems I return to.<br>Worlds I want to see.')}</h2></div><div class="art-home-intro"><p>${t(l,'四首古诗，一首自己的诗。<br>画出诗句在心里留下的景象。','Four classical poems and one of my own.<br>The images they bring to mind.')}</p><a class="text-link" href="${local(l,'art.html')}">${t(l,'查看全部作品','View the collection')} ${arrow}</a></div></div><div class="art-grid art-home-grid">${artworks.map((a,i)=>artCard(l,a,i)).join('')}</div></section>`;
+  const work = artworks.find(artwork => artwork.slug === 'a-star-within-the-sleeve');
+  const detail = local(l, path(work));
+  return `<section class="art-home wrap" id="art" aria-labelledby="home-art-title">
+    <div class="art-home-layout">
+      <a class="art-home-image" href="${detail}" aria-label="${esc(t(l, '阅读《' + work.title.zh + '》', 'Read ' + work.title.en))}">
+        <img src="${esc(work.image.thumb)}" alt="${esc(work.alt[l])}" width="640" height="800" loading="lazy">
+      </a>
+      <div class="art-home-caption">
+        <p class="eyebrow">${t(l, '秦剑 · 诗与画', 'Jian Qin · Poetry & art')}</p>
+        <h2 id="home-art-title">${esc(work.title[l])}</h2>
+        <blockquote cite="${detail}">
+          <p lang="zh-CN">${esc(work.poemLines[1])}</p>${l === 'en' ? `<p lang="en">${esc(work.translationLines[1])}</p>` : ''}
+        </blockquote>
+        <div class="art-home-links">
+          <a class="text-link" href="${detail}">${t(l, '读全诗', 'Read the poem')} <span aria-hidden="true">→</span></a>
+          <a class="text-link" href="${local(l, 'art.html')}">${t(l, '全部诗画', 'All poetry & art')}</a>
+        </div>
+      </div>
+    </div>
+  </section>`;
 }
 
 export function artIndex(l, artworks) {

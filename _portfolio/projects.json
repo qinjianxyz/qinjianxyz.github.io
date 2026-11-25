@@ -19,8 +19,8 @@
       "en": "A Mac app that brings geometry, assumptions, simulation results, and review materials together to help compare early design options."
     },
     "contribution": {
-      "zh": "我想把机械工程中遇到的问题做成原生软件工具。目前的工作包括 Swift 与 Metal 界面、Rust 求解流程，以及输入和结果的追溯。",
-      "en": "I started Anvil to build native software for mechanical engineering problems. My work includes Swift and Metal interfaces, Rust simulation workflows, and tracing results back to their inputs."
+      "zh": "我想把机械工程中遇到的问题做成原生软件工具。我当时的工作包括 Swift 与 Metal 界面、Rust 求解流程，以及输入和结果的追溯。",
+      "en": "I started Anvil to build native software for mechanical engineering problems. My work included Swift and Metal interfaces, Rust simulation workflows, and tracing results back to their inputs."
     },
     "decision": {
       "zh": "把计算设置和适用限制与结果放在一起，方便审阅。AI 可以协助准备与检查，工程判断仍由人作出。",
@@ -126,15 +126,15 @@
     },
     "contribution": {
       "zh": "我想尝试另一种记录生活的方式：既能翻看某一天的细节，也能看见日积月累的变化。",
-      "en": "I’m exploring a way to record everyday life that lets you revisit individual days and see a longer record take shape."
+      "en": "I explored a way to record everyday life that lets you revisit individual days and see a longer record take shape."
     },
     "decision": {
       "zh": "时间线保留每天的细节，花园呈现长期的积累，让记录值得经常回看。",
       "en": "Keep the daily details in a timeline and reflect their accumulation in the garden, giving people a reason to return to their records."
     },
     "boundary": {
-      "zh": "仍处于原型开发阶段，尚未公开发布。预览中的记录为虚构示例。",
-      "en": "A prototype in development, not yet publicly released. The preview uses fictional sample entries."
+      "zh": "图中为开发原型，记录为虚构示例。",
+      "en": "The development preview uses fictional sample entries."
     },
     "image": {
       "src": "/media/work/life-garden.png",
@@ -177,15 +177,15 @@
       "en": "A lightweight tool for recording project state, preserving changes with Git, and keeping verification results, so AI-assisted work is easier to resume, review, and roll back."
     },
     "contribution": {
-      "zh": "我用它探索怎样与 AI 持续协作，让项目进度、代码改动和验证结果能够互相对应。",
-      "en": "I use it to explore longer-running work with AI, keeping project state connected to the corresponding code changes and verification results."
+      "zh": "我用这件工具探索过怎样与 AI 持续协作，让项目进度、代码改动和验证结果能够互相对应。",
+      "en": "I used it to explore longer-running work with AI, keeping project state connected to the corresponding code changes and verification results."
     },
     "decision": {
       "zh": "简化任务编排，保留恢复项目进度、保护改动和执行必要检查的功能。",
       "en": "Simplify task orchestration around three needs: resuming work, preserving changes, and running the relevant checks."
     },
     "boundary": {
-      "zh": "目前仅作为内部工具使用，尚未证明能提高模型准确率，或普遍适用于不同团队。",
+      "zh": "记录所对应的版本仅供内部使用，尚未证明能提高模型准确率，或普遍适用于不同团队。",
       "en": "An internal tool. It has not been shown to improve model accuracy or to suit a wide range of teams."
     },
     "image": null,
@@ -221,7 +221,7 @@
     },
     "contribution": {
       "zh": "我把公开数据与制造知识整理进原生 iOS 应用，让用户可以从地图上的贸易关系继续查看具体商品与生产过程。",
-      "en": "I’m building a native iOS app that brings together public data and manufacturing knowledge, linking trade maps to individual goods and how they are made."
+      "en": "I built an internal iOS prototype that brought together public data and manufacturing knowledge, linking trade maps to individual goods and how they are made."
     },
     "decision": {
       "zh": "保留数据的来源与时间，并让地图上的贸易关系连接到相关材料与工艺。",
