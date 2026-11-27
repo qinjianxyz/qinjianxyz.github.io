@@ -63,12 +63,11 @@
 .artwork-full img {width:100%;height:auto;object-fit:contain}
 .artwork-full figcaption {font-size:11px;color:var(--muted);padding-top:14px;line-height:1.7}
 .art-copyright {display:block;font-size:10px;margin-top:3px}
-.art-poem {padding-top:9px}
+.art-poem {padding-top:9px;container-type:inline-size;scroll-margin-top:24px}
 .art-poem h2 {font:500 22px/1.5 var(--serif);letter-spacing:0;margin-top:13px}
 .poem-author {font-size:12px;color:var(--muted);margin-top:8px}
 .poem-original {font:24px/1.95 var(--serif);letter-spacing:.045em;margin:30px 0 32px;color:#25332a}
-.poem-original p:nth-child(2n) {margin-bottom:10px}
-.poem-original p:last-child {margin-bottom:0}
+.poem-pair + .poem-pair {margin-block-start:.42em}
 .poem-translation-disclosure {border-top:1px solid var(--line);padding-top:18px}
 .poem-translation-disclosure summary {font-size:12px;color:var(--green);cursor:pointer;list-style-position:inside}
 .translation-note {font:11px/1.7 var(--sans);color:var(--muted);margin:15px 0}
@@ -91,5 +90,17 @@
 @media(max-width:800px){.art-intro {padding-top:52px;grid-template-columns:1fr;gap:32px}.art-intro-copy {max-width:560px}.art-intro h1 br {display:none}.art-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:38px 20px}.art-reading {gap:32px}.poem-original {font-size:20px;letter-spacing:0}.art-title-line {gap:30px}.art-detail-deck {font-size:14px}.art-colophon {gap:30px}.art-card h3 {font-size:25px}}
 @media(max-width:600px){.art-intro {padding-block:36px 35px;gap:27px}.art-intro h1 {font-size:49px;margin-top:16px}.art-intro-copy .lede {font-size:21px}.art-intro-copy .lede br {display:none}.art-principle {margin-top:19px}.art-collection-label {padding-block:16px 22px}.art-grid {gap:30px 16px}.art-card-meta {font-size:9px;margin:13px 0 9px;gap:4px;flex-wrap:wrap;justify-content:flex-start}.art-card-meta span:first-child {display:none}.art-card h3 {font-size:23px}.art-card-summary {font-size:12px;margin-top:12px}.art-secondary-title {font-size:12px;margin-top:6px}.art-colophon {display:block;padding-block:24px 44px}.art-colophon>a {display:inline-block;margin-top:20px}.art-detail-header {padding-block:25px 28px}.art-title-line {display:block;margin-top:27px}.art-title-line h1 {font-size:42px;margin-top:12px}.art-title-other {font-size:19px}.art-detail-deck {margin-top:20px;max-width:none}.art-reading {grid-template-columns:1fr;gap:35px;padding-bottom:38px}.artwork-full figcaption {font-size:10px}.art-poem {padding-top:0}.art-poem h2 {font-size:22px}.poem-original {font-size:24px;line-height:1.9;margin-top:24px}.poem-translation {font-size:18px}.art-context {grid-template-columns:1fr;gap:32px;padding-block:32px}.art-context h2 {font-size:26px;margin-block:13px 16px}.art-context section>p:last-child {font-size:14px}.art-pagination {padding-block:25px 45px;gap:20px}.art-pagination strong {font-size:21px}.art-sources {padding-bottom:30px}}
 @media(max-width:360px){.art-card h3 {font-size:21px}.poem-original {font-size:21px}.art-title-line h1 {font-size:36px}}
+@media screen {
+  @container (min-width: 20rem) {
+    .poem-original {
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      inline-size: max-content;
+      block-size: max-content;
+      line-height: 1.45;
+    }
+    .poem-original p {white-space: nowrap}
+  }
+}
 @media(prefers-reduced-motion:reduce){.art-card-image img,.art-image-link {transition:none}.art-card-image:hover img {transform:none}}
 @media print{.artwork-full {position:static}.art-reading {display:block}.artwork-full {max-width:360px;break-inside:avoid;margin-bottom:30px}.art-context {gap:35px}.art-pagination,.enlarge-label {display:none}}

@@ -1,6 +1,6 @@
 # Ray Qin — RQS research, engineering, and poetry
 
-Ray Qin’s bilingual personal site introduces his work in hedge fund management and his public economic research at RQS. The first screen pairs a five-photo viewer with a link to the housing research note and an invitation for traders and investors to compare observations.
+Ray Qin’s bilingual personal site introduces his work in hedge fund management and his public economic research at RQS. The first screen pairs a five-photo viewer with a primary Follow on X button and a Telegram contact button.
 
 Below the first screen, a short introduction links to five open research questions. The bilingual research index links to a housing note with two Census files, the calculation and an invitation for corrections. The homepage also features one poem by Jian Qin and links to the full art collection, engineering projects, and essays. The local review viewer opens the English homepage at desktop and phone sizes.
 
@@ -20,7 +20,7 @@ The website is static. Its small generator and checks use Node.js standard-libra
 | `assets/ray.css` | Shared typography, layout, responsive styles, and reduced-motion behavior |
 | `assets/art.css` | Artwork grids, uncropped detail images, and poem layouts |
 | `assets/ray.js` | Photo viewer, copy-link action, and reading progress |
-| `media/` | Reviewed public photographs, development previews, résumé downloads, and existing assets |
+| `media/` | Reviewed public photographs, development previews and existing assets |
 
 Edit the source and regenerate; do not maintain separate hand-edited versions of the generated pages. Commit the generated HTML alongside its source because GitHub Pages serves the checked-in files. The generator also updates the legacy English URL redirects and `sitemap.xml`.
 
@@ -42,7 +42,7 @@ English is the default at the root. The Chinese link is always visible in the he
 
 Each artwork detail preserves the Chinese poem, identifies its author and source separately from the visual work, and labels its English reading translation. Both languages retain access to the complete original PNG. The five artworks are `snow-upon-the-bow-and-blade`, `a-star-within-the-sleeve`, `when-the-world-turns-white`, `ninety-thousand-li`, and `three-blessings-one-peach-tree`. The artwork inventory records SHA-256 hashes and pixel dimensions for the originals; small JPEG derivatives serve the overview. These are user-supplied works, so an X post is not required as their source.
 
-The 13 old `/en/` core URLs redirect to the matching English root pages, preserving queries and anchors. Chinese pages have canonical `/zh/` URLs. Old root article links with a `t` translation anchor resolve to the corresponding English `p` paragraph; switching to Chinese restores the translated paragraph. `x-default` points to English. Retained résumé and product privacy/support pages are legacy documents outside the generated bilingual core; this revision does not claim to translate them.
+The 13 old `/en/` core URLs redirect to the matching English root pages, preserving queries and anchors. Chinese pages have canonical `/zh/` URLs. Old root article links with a `t` translation anchor resolve to the corresponding English `p` paragraph; switching to Chinese restores the translated paragraph. `x-default` points to English. Product privacy/support pages are legacy documents outside the generated bilingual core; this revision does not claim to translate them.
 
 ## Build, check, and preview
 
@@ -97,7 +97,7 @@ The redesign starts from deployed commit `101471de6c7355a376334e61f578c31a627193
 Keep these baseline files unchanged during this revision:
 
 - The five original personal/project photographs listed above.
-- `resume.html`, `media/Ray_Qin_Resume.pdf`, `media/Ray_Qin_Resume.docx`, and `media/Ray_Resume.pdf`.
+- Archived résumé files `media/Ray_Qin_Resume.pdf`, `media/Ray_Qin_Resume.docx`, and `media/Ray_Resume.pdf`.
 - `pulse/privacy.html`, `pulse/support.html`, `life-garden/privacy.html`, and `life-garden/support.html`.
 
 Develop on the review branch, regenerate, run the static gate, and inspect the desktop and phone previews. Ray reviews the actual result before merging to `main`; merging publishes the change. Recheck remote `main` before release, preserve intervening work, and verify the resulting live site after deployment. Record release and QA evidence separately.

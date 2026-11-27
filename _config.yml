@@ -17,6 +17,10 @@ exclude:
   - playwright-report
   - resume/content.json
   - resume/generate.py
+  - media/Ray_Qin_Resume.pdf
+  - media/Ray_Qin_Resume.docx
+  - media/Ray_Resume.pdf
+  - media/resume-preview.png
   - tools
   - _portfolio
   - design-qa.md

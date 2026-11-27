@@ -7,7 +7,7 @@ export const notePath = "outlook/2026-11-18-household-formation.html";
 
 const fieldGuide = "https://api.census.gov/data/2025/acs/acs1/groups/B25007.html";
 const livingSource = "https://www.census.gov/newsroom/press-releases/2025/families-and-living-arrangements.html";
-const email = "mailto:qinjianxyz@gmail.com?subject=RQS%20household%20formation%20note";
+const feedbackUrl = "https://t.me/rayq_ai";
 const formatCount = new Intl.NumberFormat("en-US");
 const households = row => row.renters + row.owners;
 const percentRenting = row => 100 * row.renters / households(row);
@@ -52,7 +52,7 @@ const labels = {
     second: "In longitudinal data, follow the same renters and count who becomes an owner a year later. Keep continuing renters in the denominator and report loss to follow-up. To identify a first purchase, verify the person bought the home and has not previously owned one.",
     falsifier: "If the 2024–25 renter share is flat or falls after holding age and geography constant, I would drop the idea that comparable households shifted toward renting. If renter-to-owner transitions then hold steady while headship declines, I would investigate household formation first.",
     contact: "If you track housing and know a source that follows renters through a first purchase, or spot a problem in my calculation, I’d welcome the reference.",
-    write: "Email Ray", period: "Data through survey year 2025",
+    write: "Message me on Telegram", period: "Data through survey year 2025",
   },
   zh: {
     title: "离开父母家，到买下第一套房，中间隔了多久？",
@@ -85,7 +85,7 @@ const labels = {
     second: "用纵向数据跟踪同一批租客，统计一年后成为业主的比例。把仍租房的人保留在分母里，另报失访情况。要识别首次购房，还要核实房子由本人购买，且此前没有拥有过住房。",
     falsifier: "如果固定年龄和地区构成后，2024 至 2025 年的租住比例持平或下降，我会收回「条件相近的家庭转向租住」这一解释。若之后租客一年内成为业主的比例保持稳定，而户主率下降，我会优先研究独立成户。",
     contact: "如果你在跟踪住房市场，知道哪份资料能一路追踪租客到首次购房，或发现计算有误，欢迎把出处发给我。",
-    write: "给我写信", period: "数据截至 2025 调查年",
+    write: "在 Telegram 联系我", period: "数据截至 2025 调查年",
   },
 };
 
@@ -141,5 +141,5 @@ export function housingNote(lang, local) {
         <p>${t.falsifier}</p></div></section>
     </div>
     <footer class="note-footer"><p class="note-revision">${t.period}</p><div class="note-invitation"><p>${t.contact}</p>
-      <a class="outlook-link" href="${email}">${t.write}<span aria-hidden="true">↗</span></a></div></footer></article>`;
+      <a class="outlook-link" href="${feedbackUrl}">${t.write}<span aria-hidden="true">↗</span></a></div></footer></article>`;
 }

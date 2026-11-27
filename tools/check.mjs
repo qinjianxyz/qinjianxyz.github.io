@@ -229,6 +229,13 @@ for (const file of pages) {
     const expected = origin + route((language === 'zh-CN' ? 'zh/' : '') + bare);
     if (link?.attrs.get('href') !== expected) fail(file, `incorrect hreflang ${language} target`);
   }
+  const profileLinks = doc.tags.filter(tag => tag.name === 'a').map(tag => tag.attrs.get('href') || '');
+  if (profileLinks.some(url => /(?:^|\/)resume\.html(?:[?#]|$)|^https?:\/\/(?:www\.)?github\.com\/qinjianxyz\/?(?:$|[?#])/i.test(url))) fail(file, 'retired profile link is still visible');
+  const siteFooter = requireOne(file, [...doc.html.matchAll(/<footer id="contact">([\s\S]*?)<\/footer>/g)], 'site contact footer');
+  if (siteFooter) {
+    const footerLinks = parse(siteFooter[1]).tags.filter(tag => tag.name === 'a').map(tag => tag.attrs.get('href'));
+    if (footerLinks.filter(url => url === 'https://x.com/rayq_ai').length !== 1 || footerLinks.filter(url => url === 'https://t.me/rayq_ai').length !== 1) fail(file, 'footer needs both public contact channels');
+  }
   const linkedData = [...head.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
   if (!linkedData.length) fail(file, 'missing JSON-LD');
   const records = [];
@@ -279,7 +286,7 @@ const housingReferences = new Set([
   ...[2024, 2025].map(year => `https://www2.census.gov/programs-surveys/acs/summary_file/${year}/table-based-SF/data/1YRData/acsdt1y${year}-b25007.dat`),
   ...housingReleaseDates.keys(),
   'https://api.census.gov/data/2025/acs/acs1/groups/B25007.html',
-  'mailto:qinjianxyz@gmail.com?subject=RQS%20household%20formation%20note',
+  'https://t.me/rayq_ai',
 ]);
 // These are reference links. This static checker never contacts their hosts.
 const publicSourceHosts = new Set([
@@ -326,9 +333,7 @@ for (const prefix of ['', 'zh/']) {
   const hero = requireOne(homeFile, classContents(home.html, 'hero'), 'home hero');
   if (hero) {
     const links = linksIn(hero.inner);
-    if (links[0] !== noteURL) fail(homeFile, 'original hero link should still open the housing note');
-    const contact = links[1] && localURL(links[1], homeFile);
-    if (contact?.file !== homeFile || contact.hash !== '#contact') fail(homeFile, 'second hero link should open the home contact section');
+    if (links.length !== 2 || links[0] !== 'https://x.com/rayq_ai' || links[1] !== 'https://t.me/rayq_ai') fail(homeFile, 'home hero must lead with X and offer Telegram');
     const board = requireOne(homeFile, classContents(hero.inner, 'memory-board'), 'photo board');
     if (board) {
       const photos = parse(board.inner).tags.filter(tag => tag.name === 'button' && tag.attrs.has('data-image'));
@@ -338,9 +343,8 @@ for (const prefix of ['', 'zh/']) {
   }
   const main = home.html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1] ?? '';
   const mainLinks = linksIn(main);
-  if (!mainLinks.some(url => /^mailto:qinjianxyz@gmail\.com(?:\?|$)/.test(url))) fail(homeFile, 'home body needs a contact email');
   if (!mainLinks.includes(`/${prefix}work.html`)) fail(homeFile, 'home body needs a link to engineering work');
-  const featuredArt = new Set(mainLinks.filter(url => url?.startsWith(`/${prefix}art/`)));
+  const featuredArt = new Set(mainLinks.filter(url => url?.startsWith(`/${prefix}art/`)).map(url => url.split('#')[0]));
   if (featuredArt.size !== 1 || !featuredArt.has(`/${prefix}art/a-star-within-the-sleeve.html`)) fail(homeFile, 'home should feature A Star Within the Sleeve with its own reading link');
   for (const [path, className] of [['index.html', 'outlook-intro'], [archivePath, 'outlook-archive'], [notePath, 'outlook-note']]) {
     const file = prefix + path;
@@ -493,12 +497,13 @@ try {
   const sitemap = (await bytes('sitemap.xml')).toString('utf8');
   const listed = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => decode(m[1]));
   for (const page of pages) if (!listed.includes(origin + route(page))) fail('sitemap.xml', `missing generated route: ${route(page)}`);
+  if (listed.includes(origin + '/resume.html')) fail('sitemap.xml', 'retired résumé in sitemap');
   if (new Set(listed).size !== listed.length) fail('sitemap.xml', 'duplicate route entries');
 } catch { fail('sitemap.xml', 'missing or unreadable sitemap'); }
 
 const protectedFiles = [
   ...['ray-speaking','autonomous-car','trail-running','ray-outdoors','strength'].map(name => `media/education/${name}.jpg`),
-  'resume.html', 'media/Ray_Qin_Resume.pdf', 'media/Ray_Qin_Resume.docx', 'media/Ray_Resume.pdf',
+  'media/Ray_Qin_Resume.pdf', 'media/Ray_Qin_Resume.docx', 'media/Ray_Resume.pdf',
   'pulse/privacy.html', 'pulse/support.html', 'life-garden/privacy.html', 'life-garden/support.html',
 ];
 for (const file of protectedFiles) {

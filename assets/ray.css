@@ -2904,24 +2904,39 @@ html[lang="en"] .hero h1 em { font-size: .94em; }
   line-height: 1.12;
 }
 .correspondence p { margin-top: 20px; color: #d3e0d4; font-size: 15px; }
-.correspondence-email {
+.profile-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.hero .profile-actions, .site-footer .profile-actions { margin-top: 24px; }
+.profile-action {
   display: inline-flex;
   align-items: center;
-  gap: 22px;
-  font: 400 clamp(20px,2vw,29px)/1.5 var(--serif);
-  padding: 8px 0;
-  border-bottom: 1px solid #afc3ab;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 54px;
+  padding: 12px 20px;
+  color: var(--green);
+  border: 1px solid #87978a;
+  border-radius: 4px;
+  font: 600 16px/1.25 var(--sans);
+  text-decoration: none;
 }
-.correspondence-email span { color: #e2c9a0; font: 20px var(--sans); }
-.correspondence-social { display: flex; gap: 21px; }
-.correspondence-social a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: #d3e0d4;
-  font-size: 12px;
+.profile-action > span { font-size: 17px; font-weight: 400; }
+.profile-follow { color: var(--paper); background: var(--green); border-color: var(--green); }
+.profile-follow:hover { background: #17372c; }
+.profile-message:hover { background: var(--surface); border-color: var(--green); }
+.correspondence .profile-actions { flex-shrink: 0; }
+.correspondence .profile-follow { color: #17372c; background: #faf7ee; border-color: #faf7ee; }
+.correspondence .profile-follow:hover { background: #e1e7d9; }
+.correspondence .profile-message { color: #faf7ee; border-color: #9baea2; }
+.correspondence .profile-message:hover { background: #315346; }
+@media (max-width: 600px) {
+  .hero .profile-actions { margin-top: 19px; }
+  .profile-action { padding-inline: 14px; gap: 10px; min-height: 52px; font-size: 15px; }
 }
-.correspondence a:hover { color: #ffe5b9; }
 .correspondence :focus-visible { outline-color: #edc587; }
 .about-hero h1 span { color: var(--accent); font-size: .66em; }
 .about-hero .lede + p { margin-block: 20px 9px; color: var(--muted); max-width: 38em; }
