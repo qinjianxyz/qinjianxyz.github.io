@@ -340,7 +340,10 @@ for (const prefix of ['', 'zh/']) {
   }
   const hero = requireOne(homeFile, classContents(home.html, 'hero'), 'home hero');
   if (hero) {
-    const links = linksIn(hero.inner);
+    const intro = requireOne(homeFile, classContents(hero.inner, 'hero-intro'), 'hero introduction');
+    if (!linksIn(intro?.inner ?? '').includes('#outlook')) fail(homeFile, 'the hero should link to the theses on this homepage');
+    const actions = requireOne(homeFile, classContents(hero.inner, 'profile-actions'), 'social actions');
+    const links = linksIn(actions?.inner ?? '');
     if (links.length !== 2 || links[0] !== 'https://x.com/rayq_ai' || links[1] !== 'https://t.me/rayq_ai') fail(homeFile, 'home hero must lead with X and offer Telegram');
     const board = requireOne(homeFile, classContents(hero.inner, 'memory-board'), 'photo board');
     if (board) {
@@ -378,6 +381,15 @@ for (const prefix of ['', 'zh/']) {
     if (path === 'index.html') {
       const index = requireOne(file, classContents(region.inner, 'thesis-home-list'), 'homepage thesis list');
       if (!index || linksIn(index.inner).join() !== thesisURLs.join() || !links.includes(archiveURL)) fail(file, 'link each visible thesis to its localized archive topic');
+      const entries = classContents(index?.inner ?? '', 'thesis-home-entry');
+      if (entries.length !== topicAnchors.length) fail(file, 'every home thesis needs an entry');
+      for (const entry of entries) {
+        const reading = requireOne(file, classContents(entry.inner, 'thesis-home-reading'), 'homepage thesis explanation');
+        const text = normalizedText(reading?.inner ?? '');
+        if (!text || homepageClaims.includes(text) || /<(?:details|dialog|template)\b|\shidden\b/.test(entry.inner)) {
+          fail(file, 'each homepage thesis needs its own visible reasoning beyond its headline');
+        }
+      }
     }
     if (path === archivePath) {
       if (!links.includes(noteURL)) fail(file, 'research index needs a link to the housing evidence');

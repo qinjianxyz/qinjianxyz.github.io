@@ -8,12 +8,18 @@
   color: var(--ink); font: 500 clamp(29px, 3vw, 41px)/1.12 var(--serif); letter-spacing: -.035em;
 }
 .thesis-index-home {
-  display: grid; grid-template-columns: minmax(180px, .78fr) minmax(0, 2.3fr);
-  gap: clamp(28px, 5vw, 76px); align-items: start;
   padding-block: clamp(28px, 3.8vw, 54px);
 }
-.thesis-index-home .research-heading { border-top: 2px solid var(--green); padding-top: 16px; }
-.thesis-index-home h2 { margin: 12px 0 9px; max-width: 12ch; }
+html:has(.thesis-index-home:target) { scroll-padding-top: 0; }
+.thesis-index-home .research-heading {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) auto;
+  align-items: center; gap: 8px clamp(20px, 3vw, 48px);
+  padding-block: 18px; border-top: 2px solid var(--green);
+}
+.thesis-index-home h2 { margin-top: 8px; }
+.thesis-home-intro, .thesis-home-reading { max-width: 62ch; font: 400 16px/1.55 var(--sans); }
+.thesis-home-intro { color: var(--muted); }
+.hero-intro a[href="#outlook"] { color: var(--green); text-decoration: underline; text-underline-offset: .2em; }
 .outlook-link, .thesis-content a, .sample-invite a {
   color: var(--green); text-decoration: underline; text-underline-offset: .24em; text-decoration-thickness: 1px;
 }
@@ -21,16 +27,20 @@
   display: inline-flex; gap: 8px; align-items: center; min-height: 44px;
   font: 550 15px/1.4 var(--sans);
 }
-.thesis-home-list { margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--green); }
+.thesis-home-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
 .thesis-home-list li, .rqs-thesis { border-bottom: 1px solid #c8cfc4; }
+.thesis-home-entry {
+  display: grid; grid-template-columns: minmax(7.5rem, .38fr) minmax(0, 1fr) minmax(0, min(62ch, 59%));
+  gap: 0 clamp(20px, 3vw, 48px); align-items: baseline; padding-block: 17px;
+}
+.thesis-home-heading { min-width: 0; font: inherit; }
 .thesis-home-link {
-  display: grid; grid-template-columns: minmax(7.2rem, .29fr) minmax(0, 1fr) auto;
-  align-items: baseline; column-gap: clamp(14px, 2vw, 28px); padding: 16px 2px;
+  display: inline-flex; max-width: 100%; min-height: 44px; align-items: baseline; gap: 10px;
 }
 .thesis-home-topic, .thesis-topic { color: var(--green); }
 .thesis-home-claim { font: 500 clamp(18px, 1.55vw, 22px)/1.33 var(--serif); letter-spacing: -.012em; }
 .thesis-home-link::after {
-  content: ''; width: 7px; height: 7px; align-self: center; margin-inline: 3px;
+  content: ''; flex: 0 0 7px; height: 7px; margin-inline-end: 3px;
   border-top: 1.4px solid var(--green); border-right: 1.4px solid var(--green); transform: rotate(45deg);
 }
 .research-masthead, .outlook-archive { --wrap: 1080px; }
@@ -89,12 +99,27 @@
 .sample-table tbody th { font-weight: 400; }
 .sample-table :is(th,td):last-child { text-align: end; }
 :lang(zh-CN) :is(.thesis-claim, .thesis-home-claim) { letter-spacing: 0; line-height: 1.45; }
+@media (max-width: 960px) {
+  .thesis-index-home .research-heading, .thesis-home-entry { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
+  .thesis-index-home .research-heading > div, .thesis-home-reading { grid-row: 1 / 3; }
+  .thesis-index-home .research-heading { row-gap: 0; }
+  .thesis-home-reading { grid-column: 2; }
+  .thesis-home-entry { grid-template-rows: min-content 1fr; align-items: start; }
+  .thesis-home-topic { margin-bottom: 4px; }
+}
 @media (max-width: 780px) {
-  .thesis-index-home { grid-template-columns: 1fr; gap: 12px; }
-  .thesis-index-home .research-heading { border: 0; padding: 0; }
-  .thesis-index-home h2 { max-width: none; margin: 5px 0 0; }
   .thesis-title { grid-template-columns: 7rem minmax(0, 1fr); }
   .thesis-content { margin-left: 0; }
+}
+@media (max-width: 640px) {
+  .thesis-index-home .research-heading, .thesis-home-entry { display: block; }
+  .thesis-home-intro { margin-top: 10px; }
+  .thesis-index-home .research-heading { padding-block: 14px 5px; }
+  .thesis-home-intro, .thesis-home-reading { font-size: 15px; }
+  .thesis-home-entry { padding-block: 14px; }
+  .thesis-home-topic { margin-bottom: 2px; }
+  .thesis-home-link { align-items: center; }
+  .thesis-home-reading { margin-top: 3px; }
 }
 @media (max-width: 580px) {
   .research-masthead { padding-block: 20px 15px; }
@@ -104,9 +129,6 @@
   .research-masthead h1 { margin: 9px 0 5px; }
   .thesis-summary { min-height: 0; padding: 11px 1px; gap: 10px; }
   .thesis-summary::after { flex-basis: 21px; height: 21px; }
-  .thesis-home-link { grid-template-columns: minmax(0,1fr) auto; gap: 3px 10px; padding: 11px 1px; }
-  .thesis-home-claim { grid-column: 1; }
-  .thesis-home-link::after { grid-column: 2; grid-row: 1 / 3; }
   .thesis-title { display: grid; grid-template-columns: 1fr; gap: 3px; }
   .thesis-topic, .thesis-home-topic { font-size: 12px; }
   .thesis-claim, .thesis-home-claim { font-size: 18px; }

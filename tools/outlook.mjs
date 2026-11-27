@@ -20,6 +20,7 @@ const topics = [
     en: {
       name: "Young adults", question: "When can a young adult afford to move out?",
       headline: "Rent and student debt can keep working graduates at home",
+      homeReading: "For US graduates, I compare regular take-home pay with student loan payments and local rent. When fewer hours of work cover a similar apartment, do more young adults move out? I track that first move separately from a first home purchase.",
       view: "I think the gap between what an education costs and what a first job pays can keep a young worker at home.",
       chain: "In the US, I put inflation-adjusted starting pay, hours a worker can count on, student loan payments and local rent in one budget. In China, I also ask what kind of job a graduate can get and how much help the family provides. Moving out, continuing to rent and buying a first home each tell me something different about housing demand.",
       indicators: ["Regular hours of take-home pay needed for a month’s rent on an available home of comparable quality, after allowing for student loan payments. I compare people of similar age and education within each area.", "The share of young adults initially living with parents who then form their first independent household. I follow renting duration and the first purchase separately."],
@@ -30,6 +31,7 @@ const topics = [
     zh: {
       name: "年轻人", question: "年轻人何时有条件独立生活？",
       headline: "房租和学贷可能让有工作的毕业生也搬不出去",
+      homeReading: "看美国毕业生，我把稳定工时挣来的税后工资、学贷月供和当地房租放在一起算。如果租下同样的房子需要的工时少了，有没有更多人搬出父母家？我把第一次搬出去和第一次买房分开看。",
       view: "我认为，读书花了多少钱，与第一份工作能挣回多少钱之间的落差，可能让有工作的年轻人也搬不出去。",
       chain: "在美国，我把扣除物价影响的起薪、能稳定排到的工时、学贷月供和当地房租放进同一份预算。在中国，我还看毕业后能找到什么岗位、家里能帮多少。搬出父母家、成户后继续租住、买下第一套房，各自反映不同的住房需求。",
       indicators: ["付过学贷后，同地一套能租到、居住条件相近的房子，一个月房租需要多少常规工时的税后工资。按年龄、学历和地区分别比较。", "原先与父母同住的年轻人中，后来首次独立成户的比例。成户后的租住时长和首购另行跟踪。"],
@@ -43,6 +45,7 @@ const topics = [
     en: {
       name: "Retirement and care", question: "How much care can a retirement income actually buy?",
       headline: "Pensions can keep up with prices while the wait for care grows",
+      homeReading: "When care is covered but nobody nearby can take a new patient, a family member may have to give up paid work. I’d call access better if people with similar needs waited less and paid a smaller share of retirement income out of pocket.",
       view: "I think a pension can hold its purchasing power on paper while the care a family can actually get becomes harder to find.",
       chain: "I start with pension income, insurance payments, bills paid out of pocket and medical debt. Then I ask who can provide the care locally, whether a bed is available and how many paid hours a relative gives up while waiting. That shows where the bill lands across retirees, families, employers, insurers and government.",
       indicators: ["Time from an assessed need to receiving care of comparable quality, within the same area and at a similar level of need.", "Premiums and health or care bills actually paid by the household as a share of retirement income. I record unpaid debt and relatives’ lost working hours separately."],
@@ -53,6 +56,7 @@ const topics = [
     zh: {
       name: "退休与照护", question: "退休收入能换来多少真正可获得的照护？",
       headline: "养老金跟得上物价，等照护的时间仍可能变长",
+      homeReading: "即使医保能报销，当地找不到护理人员，子女还是可能要请假照顾父母。如果病情相近的老人能更早得到同等照护，家里自付的费用占退休收入的比例也降了，我会认为情况在改善。",
       view: "我担心，养老金的购买力在账面上保住了，家里需要的照护却更难找。",
       chain: "我先查退休收入、医保支付、实际自付和医疗债务。再问当地有没有护理人员、床位何时能排上、等候期间家人要少上多少班。这样才看得清老人、子女、雇主、保险人和财政各自付出了什么。",
       indicators: ["同地区、病情和照护需求相近的老人，从确认需要照护到实际获得同等质量服务，要等多久。", "家庭实付的保费、医疗和照护费用占退休收入多少。未偿医疗债务和家人放弃的工作时间分别记录。"],
@@ -66,6 +70,7 @@ const topics = [
     en: {
       name: "Sovereign debt", question: "Who gets the extra interest a government pays?",
       headline: "Bondholders may spend more as higher rates squeeze borrowers",
+      homeReading: "When governments refinance cheap debt at higher rates, some bondholders receive more cash. I track what domestic recipients spend. If they save the extra interest, or tax increases and spending cuts offset it, I’d expect little lift to demand.",
       view: "I think the interest income some bondholders receive can cushion part of the spending squeeze from higher rates.",
       chain: "An existing fixed-rate bond can lose value when yields rise. Extra cash reaches holders as cheap government debt matures and is refinanced at higher rates. I compare maturities, domestic and foreign creditors, and how the US, China, European issuers and Japan fund the bill. A household spending its interest has a different effect from a foreign holder saving it.",
       indicators: ["The extra annual interest on debt already refinanced, relative to recurring government revenue, with the remaining maturity schedule alongside it.", "How much additional consumption domestic interest recipients show relative to comparable households. I track savings, asset purchases and payments abroad separately."],
@@ -76,6 +81,7 @@ const topics = [
     zh: {
       name: "主权债务", question: "政府多付的利息去了哪里？",
       headline: "持债人多收的利息，可能缓和加息对消费的挤压",
+      homeReading: "政府以更高利率续借旧债，有些持债人就会多收利息。我关心这笔钱有多少变成了国内消费。如果收息的人把钱存起来，或者增税和削支抵消了这部分开支，这笔利息对需求的支撑就比我原先估计的小。",
       view: "我认为，高利率压低借款人的开支时，部分持债者多收到的利息，也可能托住一部分需求。",
       chain: "收益率上升时，存量固定利率债券可能先跌价。等低息旧债到期、以高息续借，持债者才陆续收到更多现金。我比较美国、中国、欧洲各发行国和日本的到期安排、国内外债权人和财政筹资方式。本国家庭把利息花掉，与海外持有人把它存起来，影响不同。",
       indicators: ["已完成再融资的旧债每年新增多少利息，占经常财政收入多少，同时看剩余债务何时到期。", "国内收息群体相对可比家庭新增了多少消费。储蓄、买资产和流向海外的利息分别记录。"],
@@ -89,6 +95,7 @@ const topics = [
     en: {
       name: "Energy and food", question: "When does an energy shock reach the dinner table?",
       headline: "Costlier fuel and fertilizer can still reach farms on time",
+      homeReading: "I follow crude oil into diesel and freight, and natural gas into nitrogen fertilizer. When Russian exports are rerouted or shipping through Hormuz is disrupted, I compare the days of stock left locally with the time until replacement supplies arrive.",
       view: "I take the risk to food supply more seriously when deliveries fall short and inventories run down before a replacement can arrive.",
       chain: "For Russia, I check whether sanctions have cut production or sent the same cargo to a different buyer. For Iran, I separate domestic production from the freight and insurance costs of crossing Hormuz. I follow crude through refining to diesel and freight, and natural gas through ammonia and nitrogen fertilizer to farm costs and food supply.",
       indicators: ["Physical quantities delivered on time to the affected destination, including rerouted shipments and substitutes, for the same product and period.", "Days of usable inventory at the local rate of consumption, compared with the lead time for a replacement shipment."],
@@ -99,6 +106,7 @@ const topics = [
     zh: {
       name: "能源与食物", question: "能源冲击何时会走到餐桌？",
       headline: "运费涨了，农户要的柴油和氮肥仍可能按时到货",
+      homeReading: "我跟踪原油价格如何传到柴油和运费，也看天然气如何影响氮肥成本。俄罗斯出口改道，或霍尔木兹海峡运输受阻时，我会看当地柴油和氮肥的库存各能撑几天，替代货源能不能在用完前送到。",
       view: "当到货量不足、当地库存又撑不到替代货源抵达时，我才会更担心粮食供应。",
       chain: "看俄罗斯，我先查制裁之后是实际减产，还是同一批货换了买家。看伊朗，我把本国产量和穿越霍尔木兹海峡的运费、保险费分开。原油沿炼化、柴油和货运追，天然气沿合成氨、氮肥、农户成本和粮食供给追。",
       indicators: ["同一产品、同一期间，受影响地区按时收到了多少实物，包括改道和替代货源。", "按当地消耗速度，可用库存能撑多少天，与下一批替代货物的到港时间相比是否够用。"],
@@ -112,6 +120,7 @@ const topics = [
     en: {
       name: "AI and capital", question: "Who keeps the value AI creates?",
       headline: "AI can cut costs even if a data center never pays for itself",
+      homeReading: "I compare the cost and quality of the same task using an open-weight model from China on a Mac and a paid cloud service. I’d worry less about overbuilding if cash returns per dollar invested, after operating costs and hardware replacement, held up as data centers expanded.",
       view: "I believe in AI as a technology. I also think investors may be paying too much for some of the infrastructure being built today.",
       chain: "When the same task gets cheaper, I ask whether workers earn more per hour, firms keep the saving or customers pay less. I compare cloud inference with local inference on Apple silicon, including open-source projects and open-weight models from China and elsewhere. Quality, latency and privacy have to match. I then follow the money from the people financing the equipment to the firms collecting the payments.",
       indicators: ["The full cost per acceptable result on a matched task, including labor and compute. I follow the saving into wages, margins or the customer’s price.", "Cash collected from independent customers after operating costs, including power, and hardware replacement, relative to capital invested. Utilization and changes in paid volume help explain that return."],
@@ -122,6 +131,7 @@ const topics = [
     zh: {
       name: "AI 与资本", question: "AI 创造的价值会留给谁？",
       headline: "AI 可以替用户省钱，数据中心却未必回得了本",
+      homeReading: "我把同一个任务交给 Mac 上运行的中国开放权重模型和付费云服务，比较效果与成本。机房扩建后，如果客户实付的钱扣掉运营和设备更新开支，每一元投入资本仍能留下相当的现金回报，我就会减轻对过度投资的担忧。",
       view: "我看好 AI 技术，也担心投资者为今天建设的部分基础设施付得太多。",
       chain: "同样的任务变便宜后，我想知道劳动者每小时挣得更多了，企业留下了利润，还是消费者买得更便宜。我把中国和全球的开源项目、开放权重模型放到实际任务里，在同等质量、延迟和隐私要求下比较云端与 Apple 芯片上的本地推理。再看谁出钱买设备、谁收到了客户实付的现金。",
       indicators: ["同样的任务每完成一个合格结果需要的完整成本，包括人工和算力。再跟踪节省的成本去了工资、利润还是终端价格。", "独立客户实付的现金，扣除含电费在内的运营成本和硬件更新开支后，相对投入资本能留下多少。结合利用率和付费用量理解这项回报。"],
@@ -136,6 +146,7 @@ const labels = {
   en: {
     series: "RQS / Global Economic Outlook", title: "Five theses I’m testing",
     intro: "My working views on housing, retirement, government debt, energy and AI, with primary sources and the evidence that would change my mind.",
+    homeIntro: "When I look at an investment, I ask who pays, who keeps the cash, and how much of that outcome the price already assumes.",
     enter: "Read the full outlook", housing: "Read the US housing note",
     mechanism: "How I trace it", indicators: "Two things I track", fact: "What the evidence establishes", unknown: "What I still need to know", counter: "What would change my mind", sources: "Primary sources",
     asof: "27 November 2026", archive: "Five research theses",
@@ -144,6 +155,7 @@ const labels = {
   zh: {
     series: "RQS / 全球经济展望", title: "我在检验的五个判断",
     intro: "我对住房、退休、主权债务、能源与 AI 的判断，各自有哪些一手依据，什么新证据会让我改判。",
+    homeIntro: "看一笔投资，我先问谁付了钱、谁最后留下现金，再问眼前的价格已经算进了多少。",
     enter: "读完整研究展望", housing: "读美国住房札记",
     mechanism: "我怎么追", indicators: "我跟踪的两个指标", fact: "已有证据", unknown: "我还缺什么证据", counter: "什么会让我改判", sources: "一手资料",
     asof: "2026 年 11 月 27 日", archive: "五条研究判断",
@@ -157,11 +169,14 @@ export function outlookHome(lang, local) {
   const c = labels[lang];
   const archive = local(lang, archivePath);
   return `<section class="thesis-index-home outlook-intro wrap" id="outlook" aria-labelledby="outlook-title">
-    <header class="research-heading"><p class="outlook-meta">${c.series}</p>
-      <h2 id="outlook-title">${c.title}</h2><a class="outlook-link" href="${archive}">${c.enter} <span aria-hidden="true">→</span></a></header>
+    <header class="research-heading"><div><p class="outlook-meta">${c.series}</p>
+      <h2 id="outlook-title">${c.title}</h2></div><p class="thesis-home-intro">${c.homeIntro}</p>
+      <a class="outlook-link" href="${archive}">${c.enter} <span aria-hidden="true">→</span></a></header>
     <ol class="thesis-home-list">${topics.map(topic => {
       const v = topic[lang];
-      return `<li><a class="thesis-home-link" href="${archive}#${topic.id}"><span class="thesis-home-topic">${v.name}</span> <span class="thesis-home-claim">${v.headline}</span></a></li>`;
+      return `<li class="thesis-home-entry"><p class="thesis-home-topic">${v.name}</p>
+        <h3 class="thesis-home-heading"><a class="thesis-home-link" href="${archive}#${topic.id}"><span class="thesis-home-claim">${v.headline}</span></a></h3>
+        <p class="thesis-home-reading">${v.homeReading}</p></li>`;
     }).join("")}</ol>
   </section>`;
 }

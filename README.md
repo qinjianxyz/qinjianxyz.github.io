@@ -2,7 +2,7 @@
 
 Ray Qin’s bilingual personal site introduces his work in hedge fund management and his public economic research at RQS. The first screen pairs a five-photo viewer with a primary Follow on X button and a Telegram contact button.
 
-Below the first screen, five working theses link to their respective passages in the bilingual research index. Each opens to Ray’s reasoning, a test that could change his mind, and primary sources. A US housing note follows the five theses. Engineering projects, essays, and Jian Qin’s poetry and art collection have separate links on the homepage. The local review viewer opens the English homepage at desktop and phone sizes.
+The English and Chinese homepages present five working theses in Ray’s voice. A short paragraph under each headline explains the reasoning and what he watches. The headline links to the corresponding research passage for the full argument, what would change his mind, and primary sources. A US housing note follows the five theses. Engineering projects, essays, and Jian Qin’s poetry and art collection have separate links on the homepage. The local review viewer opens the English homepage at desktop and phone sizes.
 
 The website is static. Its small generator and checks use Node.js standard-library modules; the local preview uses Python 3. No npm installation, framework, API, database, analytics service, or recurring job is required.
 

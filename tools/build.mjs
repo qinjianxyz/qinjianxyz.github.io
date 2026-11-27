@@ -132,7 +132,7 @@ function home(l) {
     <div class="hero-copy">
       <p class="eyebrow hero-byline">Ray Qin / RQS</p>
       <h1>${t(l, "我是 Ray Qin，<br>一名有工程背景的<br><em>对冲基金经理。</em>", "I’m Ray Qin, a hedge fund manager with an <em>engineering background.</em>")}</h1>
-      <p class="hero-intro">${t(l, "我在 RQS 研究全球经济与市场，也写下哪些证据会让我改变看法。", "At RQS, I study the global economy and markets. I write about the evidence that changes my mind.")}</p>
+      <p class="hero-intro">${t(l, '我在 RQS 长期追踪年轻人、退休照护、主权债务、能源与 AI。下面是<a href="#outlook">我正在检验的五个判断</a>。', 'At RQS, I’m testing <a href="#outlook">five theses</a> on young adults, retirement, sovereign debt, energy and AI.')}</p>
       ${socialActions(l)}
     </div>
     ${board(l)}
