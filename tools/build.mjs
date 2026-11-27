@@ -8,8 +8,9 @@ const articles = JSON.parse(
 const projects = JSON.parse(
   await readFile(join(root, "_portfolio/projects.json"), "utf8"),
 );
+import { housingNote, housingMeta, housingSources } from "./housing-note.mjs";
 import { artHome, artIndex, artDetail } from "./art.mjs";
-import { archivePath, notePath, outlookCopy, outlookHome, outlookArchive, formationNote } from "./outlook.mjs";
+import { archivePath, notePath, outlookCopy, outlookHome, outlookArchive } from "./outlook.mjs";
 const artworks = JSON.parse(await readFile(join(root, "_portfolio/artworks.json"), "utf8"));
 const origin = "https://qinjianxyz.github.io";
 const esc = (s) =>
@@ -88,6 +89,7 @@ function shell(l, path, page, title, description, body, article, artwork) {
         "@type": "BlogPosting",
         headline: l === "zh" ? article.translations?.zh?.title || article.title : article.title,
         datePublished: article.publishedAt,
+        dateModified: article.modifiedAt,
         author: {
           "@type": "Person",
           name: "Ray Qin",
@@ -268,7 +270,13 @@ for (const l of ["en", "zh"]) {
   );
   const outlook = outlookCopy(l);
   await save(l, archivePath, "outlook", outlook.title, outlook.intro, outlookArchive(l, local));
-  await save(l, notePath, "outlook", outlook.note, outlook.summary, formationNote(l, local));
+  const housing = housingMeta(l);
+  await save(l, notePath, "outlook", housing.title, housing.summary, housingNote(l, local), {
+    title: housing.title,
+    translations: { zh: { title: housingMeta("zh").title } },
+    modifiedAt: "2026-11-27",
+    sourceUrl: housingSources,
+  });
   await save(l, "art.html", "art", t(l,"诗与画","Poetry & art"), t(l,"秦剑的五件诗词与视觉艺术作品：四首古诗的当代演绎，以及原创《袖中星》。","Five works by Jian Qin: Chinese poetry in contemporary visual art, including the original poem and painting A Star Within the Sleeve."), artIndex(l, artworks));
   for (const [i, a] of artworks.entries()) await save(l, `art/${a.slug}.html`, "art", a.title[l], a.summary[l], artDetail(l,a,i,artworks), undefined, a);
   for (const a of articles)

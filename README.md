@@ -1,8 +1,8 @@
 # Ray Qin — RQS research, engineering, and poetry
 
-Ray Qin’s bilingual personal site introduces his work in hedge fund management and his public economic research at RQS. The homepage pairs a five-photo viewer with a direct link to the featured research note and an invitation for traders and investors to compare observations.
+Ray Qin’s bilingual personal site introduces his work in hedge fund management and his public economic research at RQS. The first screen pairs a five-photo viewer with a link to the housing research note and an invitation for traders and investors to compare observations.
 
-A sourced housing figure leads into the research note. Detailed methods open on demand. The homepage also features one poem by Jian Qin and links to the full art collection, engineering projects, and essays. The local review viewer opens the Chinese homepage at desktop and phone sizes.
+Below the first screen, a short introduction links to five open research questions. The bilingual research index links to a housing note with two Census files, the calculation and an invitation for corrections. The homepage also features one poem by Jian Qin and links to the full art collection, engineering projects, and essays. The local review viewer opens the English homepage at desktop and phone sizes.
 
 The website is static. Its small generator and checks use Node.js standard-library modules; the local preview uses Python 3. No npm installation, framework, API, database, analytics service, or recurring job is required.
 
@@ -11,7 +11,8 @@ The website is static. Its small generator and checks use Node.js standard-libra
 | Edit here | Responsibility |
 | --- | --- |
 | `tools/build.mjs` | Page templates, shared navigation/footer, bilingual interface copy, metadata, routes, and sitemap |
-| `tools/outlook.mjs`, `assets/outlook.css` | Public research copy, Census source links, and the layout for the outlook archive and notes |
+| `tools/outlook.mjs`, `assets/outlook.css` | Bilingual public research theses, homepage introduction, primary sources and research layout |
+| `tools/housing-note.mjs` | Bilingual housing note, national Census estimates, table definitions and calculation |
 | `tools/art.mjs` | Bilingual art overview, homepage selection, and artwork detail templates |
 | `_portfolio/articles.json` | Original article paragraphs, publication timestamps, source links, bilingual summaries, and separately labeled Chinese reading translations |
 | `_portfolio/projects.json` | Project descriptions, contributions, status, limits, and image captions |
@@ -54,7 +55,7 @@ node tools/review.mjs
 python3 tools/preview.py --port 8769
 ```
 
-Open `http://127.0.0.1:8769/artifacts/relaunch-review/` for the interactive desktop/phone review, or `/` and `/zh/` for standalone pages. The review generator creates a frame viewer with page and language selectors. Its page selector includes the RQS archive and household note. The two frames open the Chinese note directly at `/artifacts/relaunch-review/?page=outlook/2026-11-18-household-formation.html&lang=zh`. For the English archive use `/artifacts/relaunch-review/?page=outlook.html&lang=en`. Separately captured browser screenshots belong in the ignored review directory. The preview binds to loopback. Press Ctrl-C when finished; no preview service should remain running as a background maintenance task.
+Open `http://127.0.0.1:8769/artifacts/relaunch-review/` for the interactive review. Both frames open the English homepage. The page and content-language selectors update both frames and the standalone link. The address bar retains the selection so you can reopen it. For the English research index, use `?page=outlook.html`. For the Chinese housing note, use `?page=outlook/2026-11-18-household-formation.html&lang=zh`. Explicit `lang=en` links still work. Standalone sites start at `/` for English and `/zh/` for Chinese. Browser screenshots belong in the ignored review directory. The preview binds to loopback. Press Ctrl-C when finished.
 
 `tools/check.mjs` is a read-only static gate. It checks every generated core page for local links and anchors, duplicate IDs, a single H1, head metadata, reciprocal language links, English default metadata, legacy URL redirects, sitemap entries, and an entrance to the art overview in the current language. It compares rendered article originals and Chinese translations with their separate JSON paragraphs, requires translation labeling and retained originals, and checks original X links and publication dates.
 

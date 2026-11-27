@@ -1,165 +1,175 @@
-// Editorial copy and sources for the public research archive.
+import { housingMeta } from "./housing-note.mjs";
+
 export const archivePath = "outlook.html";
 export const notePath = "outlook/2026-11-18-household-formation.html";
-export const issueDate = "2026-11-18";
 
-const livingSource = "https://www.census.gov/newsroom/press-releases/2025/families-and-living-arrangements.html";
-const tenureSource = "https://api.census.gov/data/2024/acs/acs1/groups/B25007.html";
-const email = "mailto:qinjianxyz@gmail.com?subject=RQS%20household%20formation%20note";
-const parentHomeEstimates = [
-  { group: "18–24", share: 58 },
-  { group: "25–34", share: 16 },
+const sources = {
+  fed: ["https://www.federalreserve.gov/publications/2026-economic-well-being-of-us-households-in-2025-executive-summary.htm", "美联储 · 美国家庭经济状况调查", "Federal Reserve · Household well-being survey"],
+  cms: ["https://www.cms.gov/data-research/research/medicare-current-beneficiary-survey", "CMS · Medicare 受益人调查", "CMS · Medicare Current Beneficiary Survey"],
+  bis: ["https://www.bis.org/publications/aer-2026/high-public-debt-shifting-financial-markets", "国际清算银行 · 高债务与利率传导", "BIS · High public debt and monetary transmission"],
+  eia: ["https://www.eia.gov/international/analysis/special-topics/World_Oil_Transit_Chokepoints", "美国能源信息署 · 石油运输要道", "U.S. EIA · Oil transit chokepoints"],
+  russia: ["https://www.eia.gov/international/content/analysis/countries_long/Russia/pdf/Russia%20CAB_2025.pdf", "美国能源信息署 · 俄罗斯出口与贸易改道", "U.S. EIA · Russian exports and trade routes"],
+  ammonia: ["https://iea.blob.core.windows.net/assets/6ee41bb9-8e81-4b64-8701-2acc064ff6e4/AmmoniaTechnologyRoadmap.pdf#page=29", "国际能源署 · 从原料到氮肥（PDF）", "IEA · From feedstocks to nitrogen fertilizer (PDF)"],
+  qwen: ["https://huggingface.co/Qwen/Qwen3-8B", "Qwen · 原始模型卡与开放权重", "Qwen · Model card and released weights"],
+  apple: ["https://machinelearning.apple.com/research/exploring-llms-mlx-m5", "Apple · MacBook Pro 本地推理实测", "Apple · Local inference on a MacBook Pro"],
+};
+
+const topics = [
+  {
+    id: "young-adults", sources: ["fed"],
+    en: {
+      name: "Young adults", question: "When can a young adult afford to move out?",
+      view: "I think the gap between what an education costs and what a first job pays can keep a young worker at home.",
+      chain: "In the US, I put inflation-adjusted starting pay, hours a worker can count on, student loan payments and local rent in one budget. In China, I also ask what kind of job a graduate can get and how much help the family provides. Moving out, continuing to rent and buying a first home each tell me something different about housing demand.",
+      indicators: ["Regular hours of take-home pay needed for a month’s rent on an available home of comparable quality, after allowing for student loan payments. I compare people of similar age and education within each area.", "The share of young adults initially living with parents who then form their first independent household. I follow renting duration and the first purchase separately."],
+      fact: "The US Federal Reserve asks households about employment, housing and student loans. The accompanying Census note counts homes by the age of their householder.",
+      unknown: "A snapshot misses help with a deposit and the sequence of moves. Linking that budget to a particular move or birth requires following people over time. The US figures do not measure outcomes in China.",
+      counter: "If regular take-home pay buys more housing for comparable young adults in the same area and more of them consistently form their first household, I would put less weight on this constraint.",
+    },
+    zh: {
+      name: "年轻人", question: "年轻人何时有条件独立生活？",
+      view: "我认为，读书花了多少钱，与第一份工作能挣回多少钱之间的落差，可能让有工作的年轻人也搬不出去。",
+      chain: "在美国，我把扣除物价影响的起薪、能稳定排到的工时、学贷月供和当地房租放进同一份预算。在中国，我还看毕业后能找到什么岗位、家里能帮多少。搬出父母家、成户后继续租住、买下第一套房，各自反映不同的住房需求。",
+      indicators: ["付过学贷后，同地一套能租到、居住条件相近的房子，一个月房租需要多少常规工时的税后工资。按年龄、学历和地区分别比较。", "原先与父母同住的年轻人中，后来首次独立成户的比例。成户后的租住时长和首购另行跟踪。"],
+      fact: "美联储的家庭调查询问就业、住房和学生贷款。随附的住房札记用人口普查局原表，按户主年龄统计住房。",
+      unknown: "一次调查很难看清谁帮付了首付、每次搬家是什么时候。判断一笔开支是否推迟搬家或生育，需要跟踪同一批人。中国的情况还要用中国的资料核验。",
+      counter: "如果同龄、同地区、条件相近的年轻人用常规工时的税后工资能买到更多住房，首次独立成户的比例也持续上升，我会下调对这项压力的判断。",
+    },
+  },
+  {
+    id: "retirement", sources: ["cms"],
+    en: {
+      name: "Retirement and care", question: "How much care can a retirement income actually buy?",
+      view: "I think a pension can hold its purchasing power on paper while the care a family can actually get becomes harder to find.",
+      chain: "I start with pension income, insurance payments, bills paid out of pocket and medical debt. Then I ask who can provide the care locally, whether a bed is available and how many paid hours a relative gives up while waiting. That shows where the bill lands across retirees, families, employers, insurers and government.",
+      indicators: ["Time from an assessed need to receiving care of comparable quality, within the same area and at a similar level of need.", "Premiums and health or care bills actually paid by the household as a share of retirement income. I record unpaid debt and relatives’ lost working hours separately."],
+      fact: "The US Medicare Current Beneficiary Survey records service use, costs and who paid. A reimbursement rate alone leaves waiting time and unfilled care needs open.",
+      unknown: "A paid claim says little about the appointment a family gave up on. I need local service records and family time-use evidence to see that part of the burden.",
+      counter: "If both the wait for comparable care and the family’s out-of-pocket burden fall, I would count that as better access, even if total medical spending rises.",
+    },
+    zh: {
+      name: "退休与照护", question: "退休收入能换来多少真正可获得的照护？",
+      view: "我担心，养老金的购买力在账面上保住了，家里需要的照护却更难找。",
+      chain: "我先查退休收入、医保支付、实际自付和医疗债务。再问当地有没有护理人员、床位何时能排上、等候期间家人要少上多少班。这样才看得清老人、子女、雇主、保险人和财政各自付出了什么。",
+      indicators: ["同地区、病情和照护需求相近的老人，从确认需要照护到实际获得同等质量服务，要等多久。", "家庭实付的保费、医疗和照护费用占退休收入多少。未偿医疗债务和家人放弃的工作时间分别记录。"],
+      fact: "美国 Medicare 受益人调查分别记录服务使用、费用和付款方。单看报销比例，仍不知道要等多久、多少需求落空。",
+      unknown: "一笔报销记录看不到一家人放弃了哪次预约。这部分负担需要当地服务记录和家庭时间调查来核对。",
+      counter: "如果同等质量照护的等候时间和家庭自付负担一起下降，即使医疗总支出上升，我也会认可照护变得更容易获得。",
+    },
+  },
+  {
+    id: "sovereign-debt", sources: ["bis"],
+    en: {
+      name: "Sovereign debt", question: "Who gets the extra interest a government pays?",
+      view: "I think the interest income some bondholders receive can cushion part of the spending squeeze from higher rates.",
+      chain: "An existing fixed-rate bond can lose value when yields rise. Extra cash reaches holders as cheap government debt matures and is refinanced at higher rates. I compare maturities, domestic and foreign creditors, and how the US, China, European issuers and Japan fund the bill. A household spending its interest has a different effect from a foreign holder saving it.",
+      indicators: ["The extra annual interest on debt already refinanced, relative to recurring government revenue, with the remaining maturity schedule alongside it.", "How much additional consumption domestic interest recipients show relative to comparable households. I track savings, asset purchases and payments abroad separately."],
+      fact: "The BIS distinguishes bond valuation losses from interest income that changes as debt rolls over. I keep government interest payments, central bank bond purchases and changes in the money supply in separate accounts.",
+      unknown: "A government interest bill does not reveal how the recipients spent it. I need evidence on taxes, spending cuts and private credit before drawing an inflation conclusion.",
+      counter: "If most extra interest stays in savings, or taxes, spending cuts and tighter credit offset the extra spending, I would lower my estimate of this channel’s contribution to inflation.",
+    },
+    zh: {
+      name: "主权债务", question: "政府多付的利息去了哪里？",
+      view: "我认为，高利率压低借款人的开支时，部分持债者多收到的利息，也可能托住一部分需求。",
+      chain: "收益率上升时，存量固定利率债券可能先跌价。等低息旧债到期、以高息续借，持债者才陆续收到更多现金。我比较美国、中国、欧洲各发行国和日本的到期安排、国内外债权人和财政筹资方式。本国家庭把利息花掉，与海外持有人把它存起来，影响不同。",
+      indicators: ["已完成再融资的旧债每年新增多少利息，占经常财政收入多少，同时看剩余债务何时到期。", "国内收息群体相对可比家庭新增了多少消费。储蓄、买资产和流向海外的利息分别记录。"],
+      fact: "国际清算银行把债券估值损失和债务逐步再融资带来的利息收入分开分析。我也将财政付息、央行购债和货币供应变化分开核算。",
+      unknown: "财政付息总额看不出谁把钱花了。判断物价影响之前，还需要增税、削支和私人信贷的证据。",
+      counter: "如果新增利息主要留在储蓄里，或增加的开支被加税、削支和信贷收缩抵消，我会调低对持债者利息收入渠道推高通胀的估计。",
+    },
+  },
+  {
+    id: "energy", sources: ["russia", "eia", "ammonia"],
+    en: {
+      name: "Energy and food", question: "When does an energy shock reach the dinner table?",
+      view: "I take the risk to food supply more seriously when deliveries fall short and inventories run down before a replacement can arrive.",
+      chain: "For Russia, I check whether sanctions have cut production or sent the same cargo to a different buyer. For Iran, I separate domestic production from the freight and insurance costs of crossing Hormuz. I follow crude through refining to diesel and freight, and natural gas through ammonia and nitrogen fertilizer to farm costs and food supply.",
+      indicators: ["Physical quantities delivered on time to the affected destination, including rerouted shipments and substitutes, for the same product and period.", "Days of usable inventory at the local rate of consumption, compared with the lead time for a replacement shipment."],
+      fact: "The EIA documents export routes and shipping chokepoints. The IEA describes how gas supplies feedstock and energy for ammonia, which is used to make nitrogen fertilizer.",
+      unknown: "A price quoted today can include insurance against a disruption that never happens. I still need local volumes and buyers’ costs to see what a farm or food shopper absorbs.",
+      counter: "If rerouted cargo, inventories and replacement supplies keep deliveries on schedule, I would narrow the shortage claim to the places that actually ran short.",
+    },
+    zh: {
+      name: "能源与食物", question: "能源冲击何时会走到餐桌？",
+      view: "当到货量不足、当地库存又撑不到替代货源抵达时，我才会更担心粮食供应。",
+      chain: "看俄罗斯，我先查制裁之后是实际减产，还是同一批货换了买家。看伊朗，我把本国产量和穿越霍尔木兹海峡的运费、保险费分开。原油沿炼化、柴油和货运追，天然气沿合成氨、氮肥、农户成本和粮食供给追。",
+      indicators: ["同一产品、同一期间，受影响地区按时收到了多少实物，包括改道和替代货源。", "按当地消耗速度，可用库存能撑多少天，与下一批替代货物的到港时间相比是否够用。"],
+      fact: "美国能源信息署记录了出口路线和海运要道。国际能源署说明了天然气如何为合成氨提供原料和能源，氨又用于制造氮肥。",
+      unknown: "今天的报价里可能包含对未来中断的担心。农户和消费者最后多付了多少，还要查当地物量和采购成本。",
+      counter: "如果绕行、库存和替代供应保住了按时交货，我会把短缺判断收窄到真正断供的地区。",
+    },
+  },
+  {
+    id: "ai", sources: ["apple", "qwen"],
+    en: {
+      name: "AI and capital", question: "Who keeps the value AI creates?",
+      view: "I believe in AI as a technology. I also think investors may be paying too much for some of the infrastructure being built today.",
+      chain: "When the same task gets cheaper, I ask whether workers earn more per hour, firms keep the saving or customers pay less. I compare cloud inference with local inference on Apple silicon, including open-source projects and open-weight models from China and elsewhere. Quality, latency and privacy have to match. I then follow the money from the people financing the equipment to the firms collecting the payments.",
+      indicators: ["The full cost per acceptable result on a matched task, including labor and compute. I follow the saving into wages, margins or the customer’s price.", "Cash collected from independent customers after operating costs, including power, and hardware replacement, relative to capital invested. Utilization and changes in paid volume help explain that return."],
+      fact: "Apple has demonstrated local inference on a MacBook Pro. Qwen publishes model weights. These sources establish that a particular task can run locally. They leave the cost and quality of a buyer’s actual workload to be tested.",
+      unknown: "A benchmark cannot tell me how much production work will move off the cloud or who will keep the savings. Cheaper digital tasks alone do not establish economy-wide deflation.",
+      counter: "If paid demand and cash returns after hardware replacement consistently keep pace with new capacity, I would be less concerned about overinvestment in that infrastructure.",
+    },
+    zh: {
+      name: "AI 与资本", question: "AI 创造的价值会留给谁？",
+      view: "我看好 AI 技术，也担心投资者为今天建设的部分基础设施付得太多。",
+      chain: "同样的任务变便宜后，我想知道劳动者每小时挣得更多了，企业留下了利润，还是消费者买得更便宜。我把中国和全球的开源项目、开放权重模型放到实际任务里，在同等质量、延迟和隐私要求下比较云端与 Apple 芯片上的本地推理。再看谁出钱买设备、谁收到了客户实付的现金。",
+      indicators: ["同样的任务每完成一个合格结果需要的完整成本，包括人工和算力。再跟踪节省的成本去了工资、利润还是终端价格。", "独立客户实付的现金，扣除含电费在内的运营成本和硬件更新开支后，相对投入资本能留下多少。结合利用率和付费用量理解这项回报。"],
+      fact: "Apple 在 MacBook Pro 上演示过本地推理，Qwen 公开了模型权重。这说明特定任务可以在本地运行，真实工作负载的质量与成本还要实测。",
+      unknown: "模型跑分看不出多少生产任务会迁离云端，也看不出谁能留下节省的钱。部分数字任务降本，还不足以推断总体通缩。",
+      counter: "如果付费需求和扣除硬件更新后的现金回报持续赶上扩产，我会减轻对这部分基础设施过度投资的担忧。",
+    },
+  },
 ];
 
 const labels = {
   en: {
-    title: "Global Economic Outlook",
-    intro: "I follow what changes for a household when the cost of borrowing, working, retiring or keeping the lights on shifts.",
-    notes: "Research notes",
-    topic: "U.S. housing",
-    date: "18 November 2026",
-    note: "How long from leaving home to buying a first home?",
-    summary: "Two Census surveys tell us where young adults live and which households rent. Measuring the wait to buy takes a different kind of evidence.",
-    read: "Read the note",
-    back: "All research notes",
-    chartTitle: "Living in a parent’s home",
-    chartContext: "United States · 2025",
-    age: group => `Ages ${group}`,
-    chartSource: "U.S. Census Bureau · CPS ASEC",
-    chartUnit: "Share of each age group",
-    firstHeading: "What the two percentages measure",
-    first: "Each bar counts people in a different age group in 2025. The gap tells us how living arrangements differed that year. To learn when people moved out, we would need to follow them over time.",
-    firstDetail: "Survey and source",
-    firstMethod: "The estimates come from the Annual Social and Economic Supplement to the U.S. Current Population Survey. The denominator for each percentage is everyone in that age group.",
-    source1: "U.S. Census Bureau · Release of 2 December 2025",
-    secondHeading: "When two renters count as one",
-    second: "The 2024 American Community Survey counts occupied homes by the age of the designated householder. Two partners sharing a rental count as one renter-occupied home. Either partner could have moved out of a parental home.",
-    secondDetail: "Rental share, headship and their denominators",
-    rentalMethod: "For homes with a householder aged 25–34, divide renter-occupied units (B25007_014E) by the sum of those units and owner-occupied units (B25007_004E). This gives the renter share of occupied homes in that group.",
-    headshipMethod: "Headship asks a different question. Divide the number of designated householders aged 25–34 by the population of that age, stating whether the population includes people in group quarters. A partner or roommate can leave home without becoming the householder. Marriage and childbirth each need their own event histories.",
-    source2: "U.S. Census Bureau · 2024 ACS one-year table B25007",
-    testHeading: "What would settle the question?",
-    test: "Follow a comparable group from leaving a parental home through a first rental and a first purchase. Keep people who are still renting in the analysis. Check whether changes in age mix or moves back home explain an apparent shift.",
-    outcomes: [
-      ["Stable household starts, longer wait to buy", "Evidence against the idea that fewer households are forming."],
-      ["Fewer household starts, stable time renting", "Evidence against the idea that a longer rental spell explains the change."],
-    ],
-    verdict: "Neither survey follows that sequence. The length of the wait remains open.",
-    feedback: "If you trade or invest and you’re watching the housing market, I’d like to hear what you’re seeing.",
-    write: "Email Ray",
-    revision: "Initial version. Figures refer to the releases cited above.",
-    revisionLabel: "Revision",
+    series: "RQS / Global Economic Outlook", title: "Five questions I follow about the world economy",
+    intro: "How can an economy grow richer while a young adult finds it harder to move out? And why might a data center never pay for itself even as AI gets more useful? I start with what people need, where the resources are and who pays. Then I ask who keeps the cash and how much of the story markets have already priced in.",
+    home: "Five questions I follow about the world economy", enter: "Read the five questions", sample: "Research note · US housing",
+    mechanism: "How I trace it", indicators: "Two things I track", fact: "What the evidence establishes", unknown: "What I still need to know", counter: "What would change my mind", details: "Evidence, indicators and open questions", sources: "Primary sources", asof: "27 November 2026", archive: "The five questions", jumps: "Go to a question",
+    horizon: "I’m Ray Qin. I’ll follow these questions for five to ten years. Here’s what I’m watching over the next six to eighteen months that could change my mind.",
   },
   zh: {
-    title: "全球经济展望",
-    intro: "政府借钱、年轻人安家、老人看病、货车加油，成本变化最后落到谁身上？我从家庭的日常账目追踪这些问题。",
-    notes: "研究札记",
-    topic: "美国住房",
-    date: "2026 年 11 月 18 日",
-    note: "离开父母家，到买下第一套房，中间隔了多久？",
-    summary: "两项美国人口调查能说明年轻人住在哪里、哪些家庭租房。要知道他们等了多久才买房，还需要另一种证据。",
-    read: "读这篇札记",
-    back: "全部研究札记",
-    chartTitle: "与父母同住的年轻人",
-    chartContext: "美国 · 2025 年",
-    age: group => `${group} 岁`,
-    chartSource: "美国人口普查局 · CPS ASEC",
-    chartUnit: "占各自年龄组人数的比例",
-    firstHeading: "两个百分比各自说明什么",
-    first: "图中两组人都在 2025 年接受调查。两个百分比的差距描绘了当年不同年龄段的居住状况。要知道人们是在什么时候搬出去的，还得跟踪同一批人的居住经历。",
-    firstDetail: "调查与数据来源",
-    firstMethod: "数据来自美国当期人口调查的年度社会与经济补充调查（CPS ASEC）。每个百分比都以各自年龄组的总人数为分母。",
-    source1: "美国人口普查局 · 2025 年 12 月 2 日发布",
-    secondHeading: "两个人租房，为什么只算一户？",
-    second: "2024 年美国社区调查看的是有人居住的住房，按登记户主的年龄分组。一对伴侣合租一套房，在表里只算一户，两个人都可能有过搬出父母家的经历。",
-    secondDetail: "租住比例、户主率与各自的分母",
-    rentalMethod: "对户主为 25 至 34 岁的住房，用租住房屋数（B25007_014E）除以租住房屋数与自住房屋数（B25007_004E）之和，即得这组有人居住房屋的租住比例。",
-    headshipMethod: "算户主率则要按人头来算。先界定是否纳入集体宿舍等集体居住人口，再用 25 至 34 岁登记户主的人数，除以同口径的同龄总人数。与伴侣或室友同住的人可能已经离开父母家，而登记的户主是另一人。何时结婚、何时生育，也各自需要相应的事件记录。",
-    source2: "美国人口普查局 · 2024 年 ACS 单年表 B25007",
-    testHeading: "什么证据能回答这个问题？",
-    test: "跟踪条件相近的一批人，记录他们搬离父母家、首次租房和首次买房的时间。仍在租房的人也要留在样本里，还要检验年龄构成变化或搬回父母家能否解释观察到的变化。",
-    outcomes: [
-      ["独立成户的发生率稳定，买房等待时间拉长", "「成户变少」的解释就会减弱。"],
-      ["独立成户的发生率下降，租房时长稳定", "「租得更久」的解释就会减弱。"],
-    ],
-    verdict: "这两项截面调查都没有记录这段历程。等待时间有多长，仍是一个待回答的问题。",
-    feedback: "如果你也做交易或投资，正关注住房市场，我很想听听你观察到了什么。",
-    write: "给我写信",
-    revision: "初版。文中估计采用上述发布版本。",
-    revisionLabel: "修订记录",
+    series: "RQS / 全球经济展望", title: "Ray Qin 长期追踪的五个世界经济问题",
+    intro: "我想知道，为什么一个经济体可以更富，一个年轻人却可能更难搬出父母家？为什么 AI 可以更有用，建机房的人却未必赚到钱？我从人需要什么、资源在哪里、谁付账开始，再看最后谁留下了现金，以及市场价格已经反映了多少。",
+    home: "我长期追踪的五个世界经济问题", enter: "读这五个问题", sample: "研究札记 · 美国住房",
+    mechanism: "我怎么追", indicators: "我跟踪的两个指标", fact: "已有证据", unknown: "我还缺什么证据", counter: "什么会让我改判", details: "看依据、指标和未知", sources: "一手资料", asof: "2026 年 11 月 27 日", archive: "五个研究问题", jumps: "跳到主题",
+    horizon: "我是 Ray Qin。这五个问题，我愿意连续研究五到十年。未来六到十八个月里，我会留意哪些新证据足以让我改判。",
   },
 };
 
-export function outlookCopy(language) {
-  return labels[language];
+export const outlookCopy = lang => labels[lang];
+
+export function outlookHome(lang, local) {
+  const c = labels[lang];
+  return `<section class="outlook-intro wrap" id="outlook" aria-labelledby="outlook-title"><div class="rqs-introduction">
+    <div><p class="outlook-meta">${c.series}</p><h2 id="outlook-title">${c.home}</h2></div>
+    <div><p>${c.intro}</p><a class="outlook-link" href="${local(lang, archivePath)}">${c.enter} <span aria-hidden="true">→</span></a></div>
+  </div></section>`;
 }
 
-function issueStamp(copy) {
-  return `<time datetime="${issueDate}">${copy.date}</time>`;
-}
-
-function livingChart(copy) {
-  return `<figure class="living-chart">
-    <figcaption>
-      <span class="outlook-meta">${copy.chartContext}</span>
-      <strong>${copy.chartTitle}</strong>
-      <span class="living-unit">${copy.chartUnit}</span>
-    </figcaption>
-    <dl class="living-rows">${parentHomeEstimates.map(({ group, share }) => `<div class="living-row">
-      <dt>${copy.age(group)}</dt>
-      <dd><span class="living-track" aria-hidden="true"><i style="width:${share}%"></i></span><span class="living-value">${share}<small>%</small></span></dd>
-    </div>`).join("")}</dl>
-    <p class="living-source">${copy.chartSource}</p>
-  </figure>`;
-}
-
-export function outlookHome(language, local) {
-  const copy = labels[language];
-  return `<section class="outlook-intro wrap" id="outlook" aria-labelledby="outlook-title">
-    <div class="outlook-feature">
-      <div class="outlook-feature-copy"><p class="outlook-meta">RQS · ${copy.notes}<span>${issueStamp(copy)}</span></p>
-        <h2 id="outlook-title">${copy.note}</h2>
-        <a class="outlook-link" href="${local(language, notePath)}">${copy.read}<span aria-hidden="true">→</span></a>
-      </div>
-      ${livingChart(copy)}
-    </div></section>`;
-}
-
-export function outlookArchive(language, local) {
-  const copy = labels[language];
-  return `<header class="outlook-heading wrap"><p class="outlook-meta">RQS / Ray Qin</p>
-    <h1>${copy.title}</h1><p class="outlook-deck">${copy.intro}</p></header>
-    <section class="outlook-archive wrap" aria-labelledby="notes-title"><h2 id="notes-title">${copy.notes}</h2>
-      <article class="outlook-entry"><div class="entry-date">${issueStamp(copy)}</div>
-        <div class="entry-copy"><p class="outlook-meta">${copy.topic}</p>
-          <h3><a href="${local(language, notePath)}">${copy.note}<span aria-hidden="true"> ↗</span></a></h3>
-          <p>${copy.summary}</p>
-        </div>
-      </article>
-    </section>`;
-}
-
-export function formationNote(language, local) {
-  const copy = labels[language];
-  return `<article class="outlook-note wrap">
-    <header class="outlook-note-header"><a class="note-back" href="${local(language, archivePath)}">← ${copy.back}</a>
-      <div class="note-opening"><div class="note-heading"><p class="outlook-meta">RQS / Ray Qin<span>${issueStamp(copy)}</span></p>
-        <h1>${copy.note}</h1><p class="outlook-deck">${copy.summary}</p></div>
-        ${livingChart(copy)}
-      </div>
-    </header>
-    <div class="note-body">
-      <section class="note-section"><h2>${copy.firstHeading}</h2><div class="note-reading"><p>${copy.first}</p>
-        <details class="note-detail"><summary>${copy.firstDetail}</summary><div><p>${copy.firstMethod}</p>
-          <a href="${livingSource}">${copy.source1} ↗</a></div></details></div></section>
-      <section class="note-section"><h2>${copy.secondHeading}</h2><div class="note-reading"><p>${copy.second}</p>
-        <details class="note-detail"><summary>${copy.secondDetail}</summary><div><p>${copy.rentalMethod}</p><p>${copy.headshipMethod}</p>
-          <a href="${tenureSource}">${copy.source2} ↗</a></div></details></div></section>
-      <section class="note-section" id="evidence"><h2>${copy.testHeading}</h2><div class="note-reading"><p>${copy.test}</p>
-        <dl class="note-outcomes">${copy.outcomes.map(([observation, meaning]) => `<div><dt>${observation}</dt><dd>${meaning}</dd></div>`).join("")}</dl>
-        <p class="note-verdict">${copy.verdict}</p></div></section>
-    </div>
-    <footer class="note-footer"><p class="note-revision"><strong>${copy.revisionLabel}</strong> · ${issueStamp(copy)}<br>${copy.revision}</p>
-      <div class="note-invitation"><p>${copy.feedback}</p><a class="outlook-link" href="${email}">${copy.write}<span aria-hidden="true">↗</span></a></div>
-    </footer></article>`;
+export function outlookArchive(lang, local) {
+  const c = labels[lang];
+  const sample = housingMeta(lang);
+  const sourceLink = key => {
+    const [url, zh, en] = sources[key];
+    return `<a href="${url}">${lang === "zh" ? zh : en}</a>`;
+  };
+  const sampleLink = `<aside class="rqs-sample"><p class="outlook-meta">${c.sample}</p>
+    <a href="${local(lang, notePath)}">${sample.title} <span aria-hidden="true">→</span></a><p>${sample.summary}</p></aside>`;
+  return `<header class="outlook-heading wrap"><p class="outlook-meta">${c.series}<span><time datetime="2026-11-27">${c.asof}</time></span></p>
+    <h1>${c.title}</h1><p class="outlook-deck">${c.horizon}</p>
+    <nav class="thesis-jumps" aria-label="${c.jumps}">${topics.map(topic => `<a href="#${topic.id}">${topic[lang].name}</a>`).join("")}</nav></header>
+    <section class="outlook-archive wrap" aria-label="${c.archive}">
+    ${topics.map(topic => {
+      const v = topic[lang];
+      return `<article class="rqs-thesis" id="${topic.id}"><div><p class="outlook-meta">${v.name}</p><h2>${v.question}</h2></div><div>
+        <p class="thesis-view">${v.view}</p>
+        <p class="thesis-counter"><strong>${c.counter}</strong>${v.counter}</p>
+        <details class="note-detail"><summary>${c.details}</summary><div>
+          <p class="thesis-chain"><strong>${c.mechanism}</strong>${v.chain}</p><p class="thesis-fact"><strong>${c.fact}</strong>${v.fact}</p><p class="indicator-title">${c.indicators}</p><ol class="thesis-indicators">${v.indicators.map(i => `<li>${i}</li>`).join("")}</ol>
+          <p class="thesis-unknown"><strong>${c.unknown}</strong>${v.unknown}</p><p class="research-sources"><strong>${c.sources}</strong>${topic.sources.map(sourceLink).join(" · ")}</p>
+        </div></details></div></article>${topic.id === "young-adults" ? sampleLink : ""}`;
+    }).join("")}</section>`;
 }

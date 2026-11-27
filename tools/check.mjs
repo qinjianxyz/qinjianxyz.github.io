@@ -231,7 +231,17 @@ for (const file of pages) {
   }
   const linkedData = [...head.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
   if (!linkedData.length) fail(file, 'missing JSON-LD');
-  for (const block of linkedData) try { JSON.parse(block[1]); } catch { fail(file, 'invalid JSON-LD'); }
+  const records = [];
+  for (const block of linkedData) try { records.push(JSON.parse(block[1])); } catch { fail(file, 'invalid JSON-LD'); }
+  if (file.replace(/^zh\//, '') === notePath) {
+    const article = requireOne(file, records.filter(record => ['Article', 'BlogPosting'].includes(record?.['@type'])), 'research article in JSON-LD');
+    if (headTags.find(tag => tag.name === 'meta' && tag.attrs.get('property') === 'og:type')?.attrs.get('content') !== 'article') fail(file, 'housing note requires article sharing metadata');
+    if (article) {
+      const title = normalizedText(doc.html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1] ?? '');
+      if (article.headline !== title || article.inLanguage !== expectedLanguage || article.author?.name !== 'Ray Qin' || article.mainEntityOfPage !== origin + route(file)) fail(file, 'housing metadata should identify the visible article, author and language');
+      if (!doc.tags.some(tag => tag.name === 'time' && tag.attrs.get('datetime') === article.dateModified)) fail(file, 'housing revision date differs from the visible note');
+    }
+  }
   for (const tag of doc.tags) {
     for (const key of ['href','src','data-image']) if (tag.attrs.has(key)) await reference(tag.attrs.get(key), file);
     if (tag.attrs.has('srcset')) for (const entry of tag.attrs.get('srcset').split(',')) await reference(entry.trim().split(/\s+/)[0], file);
@@ -260,13 +270,49 @@ for (const file of pages) {
   if (Buffer.byteLength(doc.html) > htmlBudget) fail(file, `HTML exceeds ${htmlBudget / 1024} KiB page budget`);
 }
 
-// Only the published Census sources and the author's public correction address
-// are allowed off-site inside the research body. Header/footer links are shared.
-const publicReferences = new Set([
-  'https://www.census.gov/newsroom/press-releases/2025/families-and-living-arrangements.html',
-  'https://api.census.gov/data/2024/acs/acs1/groups/B25007.html',
+const housingReleaseDates = new Map([
+  ['https://www.census.gov/programs-surveys/acs/news/data-releases/2024/release.html', '2025-09-11'],
+  ['https://www.census.gov/programs-surveys/acs/news/data-releases/2025/release.html', '2026-10-29'],
+  ['https://www.census.gov/newsroom/press-releases/2025/families-and-living-arrangements.html', '2025-12-02'],
+]);
+const housingReferences = new Set([
+  ...[2024, 2025].map(year => `https://www2.census.gov/programs-surveys/acs/summary_file/${year}/table-based-SF/data/1YRData/acsdt1y${year}-b25007.dat`),
+  ...housingReleaseDates.keys(),
+  'https://api.census.gov/data/2025/acs/acs1/groups/B25007.html',
   'mailto:qinjianxyz@gmail.com?subject=RQS%20household%20formation%20note',
 ]);
+// These are reference links. This static checker never contacts their hosts.
+const publicSourceHosts = new Set([
+  'www.census.gov', 'www2.census.gov', 'data.census.gov', 'api.census.gov',
+  'www.federalreserve.gov', 'www.cms.gov', 'www.bis.org', 'www.eia.gov', 'machinelearning.apple.com',
+]);
+const ieaRoadmap = 'https://iea.blob.core.windows.net/assets/6ee41bb9-8e81-4b64-8701-2acc064ff6e4/AmmoniaTechnologyRoadmap.pdf#page=29';
+function isPublicSource(value) {
+  if (!URL.canParse(value)) return false;
+  const url = new URL(value);
+  if (url.protocol !== 'https:' || url.port || url.username || url.password) return false;
+  return url.href === ieaRoadmap || publicSourceHosts.has(url.hostname) ||
+    (url.hostname === 'huggingface.co' && /^\/Qwen\/Qwen3-8B(?:\/|$)/.test(url.pathname));
+}
+
+function checkTheses(file, html) {
+  const theses = classContents(html, 'rqs-thesis');
+  if (theses.length !== 5) fail(file, 'expected five research theses');
+  const titles = new Set();
+  for (const thesis of theses) {
+    const title = normalizedText(thesis.inner.match(/<h[23]\b[^>]*>([\s\S]*?)<\/h[23]>/i)?.[1] ?? '');
+    if (!title || titles.has(title)) fail(file, 'each thesis needs a distinct heading');
+    titles.add(title);
+    for (const name of ['thesis-view', 'thesis-chain', 'thesis-fact', 'thesis-unknown', 'thesis-counter']) {
+      const region = requireOne(file, classContents(thesis.inner, name), `${name} per thesis`);
+      if (region && !normalizedText(region.inner.replace(/<strong\b[^>]*>[\s\S]*?<\/strong>/gi, ''))) fail(file, `empty ${name}`);
+    }
+    const indicators = requireOne(file, classContents(thesis.inner, 'thesis-indicators'), 'indicator list per thesis');
+    const rows = [...(indicators?.inner ?? '').matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/gi)].map(row => normalizedText(row[1]));
+    if (rows.length !== 2 || !rows.every(Boolean) || rows[0] === rows[1]) fail(file, 'each thesis needs two distinct, nonempty indicators');
+    if (!parse(thesis.inner).tags.some(tag => tag.name === 'a' && isPublicSource(tag.attrs.get('href') ?? ''))) fail(file, 'thesis lacks a public primary source');
+  }
+}
 for (const prefix of ['', 'zh/']) {
   const homeFile = `${prefix}index.html`;
   const home = await document(homeFile);
@@ -280,7 +326,7 @@ for (const prefix of ['', 'zh/']) {
   const hero = requireOne(homeFile, classContents(home.html, 'hero'), 'home hero');
   if (hero) {
     const links = linksIn(hero.inner);
-    if (links[0] !== noteURL) fail(homeFile, 'first hero link should open the featured research note');
+    if (links[0] !== noteURL) fail(homeFile, 'original hero link should still open the housing note');
     const contact = links[1] && localURL(links[1], homeFile);
     if (contact?.file !== homeFile || contact.hash !== '#contact') fail(homeFile, 'second hero link should open the home contact section');
     const board = requireOne(homeFile, classContents(hero.inner, 'memory-board'), 'photo board');
@@ -302,17 +348,41 @@ for (const prefix of ['', 'zh/']) {
     const region = requireOne(file, classContents(doc.html, className), className);
     if (!region) continue;
     const body = parse(region.inner);
-    const allowedLocalLinks = new Set([`/${prefix}${archivePath}`, `/${prefix}${notePath}`]);
+    const allowedLocalLinks = new Set([archiveURL, noteURL]);
     for (const tag of body.tags) {
-      for (const attr of ['href','src','srcset','action','data-image']) {
+      for (const attr of ['href','src','srcset','action','data-image','poster','data','formaction']) {
         const url = tag.attrs.get(attr);
-        if (url && !allowedLocalLinks.has(url) && !publicReferences.has(url)) fail(file, 'unreviewed research reference');
+        if (!url) continue;
+        const referenceLink = tag.name === 'a' && attr === 'href';
+        const approved = referenceLink && (allowedLocalLinks.has(url) || url.startsWith('#') ||
+          (path === archivePath && isPublicSource(url)) || (path === notePath && housingReferences.has(url)));
+        if (!approved) fail(file, 'unreviewed research reference or embedded resource');
       }
     }
-    if (path !== notePath && !body.tags.some(tag => tag.name === 'a' && tag.attrs.get('href') === noteURL)) fail(file, 'public research section needs a direct link to the featured note');
+    const links = linksIn(region.inner);
+    if (path === 'index.html' && (links.length !== 1 || links[0] !== archiveURL)) fail(file, 'homepage research section needs a single link to the index');
+    if (path === archivePath) {
+      if (!links.includes(noteURL)) fail(file, 'research index needs a link to the housing evidence');
+      checkTheses(file, region.inner);
+    }
     if (path === notePath) {
-      for (const url of publicReferences) {
-        if (!body.tags.some(tag => tag.name === 'a' && tag.attrs.get('href') === url)) fail(file, 'missing research source or feedback link');
+      if (!links.includes(archiveURL)) fail(file, 'housing note needs a return link to the research index');
+      for (const url of housingReferences) if (!links.includes(url)) fail(file, 'missing housing source or correction address');
+      const sourceLinks = [...region.inner.matchAll(/(<a\b[^>]*>)([\s\S]*?)<\/a>/gi)];
+      for (const [url, date] of housingReleaseDates) {
+        const anchor = sourceLinks.find(match => attributes(match[1]).get('href') === url);
+        if (!anchor || !normalizedText(anchor[2]).includes(date) ||
+          !parse(anchor[2]).tags.some(tag => tag.name === 'time' && tag.attrs.get('datetime') === date)) {
+          fail(file, `housing source must show the verified release date ${date} for ${url}`);
+        }
+      }
+      const table = requireOne(file, [...region.inner.matchAll(/<table\b[^>]*>([\s\S]*?)<\/table>/gi)], 'housing evidence table');
+      if (table) {
+        const columns = [...table[1].matchAll(/<th\b[^>]*scope="col"[^>]*>([\s\S]*?)<\/th>/gi)].map(cell => normalizedText(cell[1]));
+        const rows = [...table[1].matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)].map(row =>
+          [...row[1].matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/gi)].map(cell => normalizedText(cell[1]).replaceAll(',', '')).join('|'));
+        const expected = ['12011485|12210955', '8151235|7896773', '20162720|20107728', '59.57%|60.73%'];
+        if (columns.slice(-2).join('|') !== '2024|2025' || !expected.every(pair => rows.includes(pair))) fail(file, 'housing table differs from the reviewed national Census counts and renter shares');
       }
     }
   }
@@ -437,7 +507,7 @@ for (const file of protectedFiles) {
     if (!(await bytes(file)).equals(original)) fail(file, `protected baseline asset changed from ${baseline.slice(0,7)}`);
   } catch { fail(file, 'unable to verify protected baseline file'); }
 }
-for (const file of ['_portfolio/articles.json','_portfolio/projects.json','_portfolio/artworks.json','assets/ray.css','assets/art.css','assets/ray.js','tools/art.mjs','assets/outlook.css','tools/outlook.mjs']) {
+for (const file of ['_portfolio/articles.json','_portfolio/projects.json','_portfolio/artworks.json','assets/ray.css','assets/art.css','assets/ray.js','tools/art.mjs','assets/outlook.css','tools/outlook.mjs','tools/housing-note.mjs']) {
   try { contentScan(file, (await bytes(file)).toString('utf8')); } catch { fail(file, 'missing implementation file'); }
 }
 for (const [file, limit] of [['assets/ray.css',64 * 1024],['assets/art.css',16 * 1024],['assets/outlook.css',8 * 1024],['assets/ray.js',16 * 1024]]) {
