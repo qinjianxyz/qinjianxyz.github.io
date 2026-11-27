@@ -302,11 +302,19 @@ function isPublicSource(value) {
     (url.hostname === 'huggingface.co' && /^\/Qwen\/Qwen3-8B(?:\/|$)/.test(url.pathname));
 }
 
-function checkTheses(file, html) {
+const topicAnchors = ['young-adults', 'retirement', 'sovereign-debt', 'energy', 'ai'];
+
+function checkTheses(file, html, homepageClaims) {
   const theses = classContents(html, 'rqs-thesis');
   if (theses.length !== 5) fail(file, 'expected five research theses');
   const titles = new Set();
-  for (const thesis of theses) {
+  for (const [index, thesis] of theses.entries()) {
+    if (thesis.attrs.get('id') !== topicAnchors[index]) fail(file, 'five stable thesis anchors must retain their order');
+    const detail = requireOne(file, classContents(thesis.inner, 'thesis-detail'), 'native thesis disclosure');
+    if (detail?.name !== 'details' || detail.attrs.has('open')) fail(file, 'show all five summaries on first arrival');
+    const summary = requireOne(file, classContents(detail?.inner ?? '', 'thesis-summary'), 'thesis summary');
+    const claim = normalizedText(classContents(summary?.inner ?? '', 'thesis-claim')[0]?.inner ?? '');
+    if (summary?.name !== 'summary' || !claim || claim !== homepageClaims[index]) fail(file, 'visible thesis must match its home link');
     const title = normalizedText(thesis.inner.match(/<h[23]\b[^>]*>([\s\S]*?)<\/h[23]>/i)?.[1] ?? '');
     if (!title || titles.has(title)) fail(file, 'each thesis needs a distinct heading');
     titles.add(title);
@@ -344,15 +352,18 @@ for (const prefix of ['', 'zh/']) {
   const main = home.html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1] ?? '';
   const mainLinks = linksIn(main);
   if (!mainLinks.includes(`/${prefix}work.html`)) fail(homeFile, 'home body needs a link to engineering work');
-  const featuredArt = new Set(mainLinks.filter(url => url?.startsWith(`/${prefix}art/`)).map(url => url.split('#')[0]));
-  if (featuredArt.size !== 1 || !featuredArt.has(`/${prefix}art/a-star-within-the-sleeve.html`)) fail(homeFile, 'home should feature A Star Within the Sleeve with its own reading link');
+  const art = requireOne(homeFile, classContents(main, 'art-home'), 'compact poetry and art link');
+  if (art && (linksIn(art.inner).join() !== `/${prefix}art.html` || /<(?:img|figure|blockquote)\b/.test(art.inner))) fail(homeFile, 'link the collection without a featured artwork');
+  if (main.indexOf('id="art"') < main.indexOf('id="projects"')) fail(homeFile, 'place the poetry link after the main research and project links');
+  const thesisURLs = topicAnchors.map(id => archiveURL + '#' + id);
+  const homepageClaims = classContents(main, 'thesis-home-claim').map(claim => normalizedText(claim.inner));
   for (const [path, className] of [['index.html', 'outlook-intro'], [archivePath, 'outlook-archive'], [notePath, 'outlook-note']]) {
     const file = prefix + path;
     const doc = await document(file);
     const region = requireOne(file, classContents(doc.html, className), className);
     if (!region) continue;
     const body = parse(region.inner);
-    const allowedLocalLinks = new Set([archiveURL, noteURL]);
+    const allowedLocalLinks = new Set([archiveURL, noteURL, ...thesisURLs]);
     for (const tag of body.tags) {
       for (const attr of ['href','src','srcset','action','data-image','poster','data','formaction']) {
         const url = tag.attrs.get(attr);
@@ -364,10 +375,15 @@ for (const prefix of ['', 'zh/']) {
       }
     }
     const links = linksIn(region.inner);
-    if (path === 'index.html' && (links.length !== 1 || links[0] !== archiveURL)) fail(file, 'homepage research section needs a single link to the index');
+    if (path === 'index.html') {
+      const index = requireOne(file, classContents(region.inner, 'thesis-home-list'), 'homepage thesis list');
+      if (!index || linksIn(index.inner).join() !== thesisURLs.join() || !links.includes(archiveURL)) fail(file, 'link each visible thesis to its localized archive topic');
+    }
     if (path === archivePath) {
       if (!links.includes(noteURL)) fail(file, 'research index needs a link to the housing evidence');
-      checkTheses(file, region.inner);
+      checkTheses(file, region.inner, homepageClaims);
+      const mainBody = doc.html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1] ?? '';
+      if (/<(?:img|figure|picture)\b/.test(mainBody) || mainBody.indexOf('class="rqs-sample"') < mainBody.indexOf('id="ai"')) fail(file, 'keep the five theses together before the field note');
     }
     if (path === notePath) {
       if (!links.includes(archiveURL)) fail(file, 'housing note needs a return link to the research index');
@@ -512,10 +528,10 @@ for (const file of protectedFiles) {
     if (!(await bytes(file)).equals(original)) fail(file, `protected baseline asset changed from ${baseline.slice(0,7)}`);
   } catch { fail(file, 'unable to verify protected baseline file'); }
 }
-for (const file of ['_portfolio/articles.json','_portfolio/projects.json','_portfolio/artworks.json','assets/ray.css','assets/art.css','assets/ray.js','tools/art.mjs','assets/outlook.css','tools/outlook.mjs','tools/housing-note.mjs']) {
+for (const file of ['_portfolio/articles.json','_portfolio/projects.json','_portfolio/artworks.json','assets/ray.css','assets/art.css','assets/ray.js','tools/art.mjs','assets/theses.css','assets/theses.js','assets/outlook.css','tools/outlook.mjs','tools/housing-note.mjs']) {
   try { contentScan(file, (await bytes(file)).toString('utf8')); } catch { fail(file, 'missing implementation file'); }
 }
-for (const [file, limit] of [['assets/ray.css',64 * 1024],['assets/art.css',16 * 1024],['assets/outlook.css',8 * 1024],['assets/ray.js',16 * 1024]]) {
+for (const [file, limit] of [['assets/ray.css',64 * 1024],['assets/art.css',16 * 1024],['assets/outlook.css',8 * 1024],['assets/theses.css',8 * 1024],['assets/theses.js',4 * 1024],['assets/ray.js',16 * 1024]]) {
   try {
     const data = await bytes(file);
     console.log(`SIZE ${file}: ${data.length.toLocaleString()} B raw / ${gzipSync(data).length.toLocaleString()} B gzip; budget ${limit / 1024} KiB raw`);
@@ -523,7 +539,7 @@ for (const [file, limit] of [['assets/ray.css',64 * 1024],['assets/art.css',16 *
     if (extname(file) === '.css') for (const m of data.toString('utf8').matchAll(/url\(\s*['"]?([^)'"\s]+)['"]?\s*\)/gi)) await reference(m[1], file);
   } catch { fail(file, 'unable to check asset size'); }
 }
-for (const file of ['assets/ray.js', 'tools/build.mjs', 'tools/art.mjs']) {
+for (const file of ['assets/ray.js', 'assets/theses.js', 'tools/build.mjs', 'tools/art.mjs']) {
   try { execFileSync(process.execPath, ['--check', resolve(root,file)], {stdio:['ignore','pipe','pipe']}); }
   catch { fail(file, 'JavaScript syntax check failed'); }
 }

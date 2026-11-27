@@ -12,7 +12,6 @@ import { housingNote, housingMeta, housingSources } from "./housing-note.mjs";
 import { artHome, artIndex, artDetail } from "./art.mjs";
 import { archivePath, notePath, outlookCopy, outlookHome, outlookArchive } from "./outlook.mjs";
 const artworks = JSON.parse(await readFile(join(root, "_portfolio/artworks.json"), "utf8"));
-const researchArtwork = artworks.find(artwork => artwork.slug === "a-star-within-the-sleeve");
 const origin = "https://qinjianxyz.github.io";
 const esc = (s) =>
   String(s)
@@ -112,7 +111,13 @@ function shell(l, path, page, title, description, body, article, artwork) {
         url,
         inLanguage: l === "zh" ? "zh-CN" : "en",
       };
-  return `<!doctype html>\n<html lang="${l === "zh" ? "zh-CN" : "en"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)} · Ray Qin</title><meta name="description" content="${esc(description)}"><meta name="theme-color" content="#f7f5ef"><link rel="icon" href="/favicon.ico"><link rel="canonical" href="${url}"><link rel="alternate" hreflang="zh-CN" href="${origin + local("zh", path)}"><link rel="alternate" hreflang="en" href="${origin + local("en", path)}"><link rel="alternate" hreflang="x-default" href="${origin + local("en", path)}"><meta property="og:type" content="${article ? "article" : "website"}"><meta property="og:title" content="${esc(title)} · Ray Qin"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${origin}${artwork ? artwork.image.src : "/media/education/ray-outdoors.jpg"}"><meta property="og:image:alt" content="${esc(artwork ? artwork.alt[l] : t(l, "Ray 在旅途中", "Ray outdoors on a trip"))}"><meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="/assets/ray.css">${page === "art" || page === "home" ? '<link rel="stylesheet" href="/assets/art.css">' : ""}${page === "home" || page === "outlook" ? '<link rel="stylesheet" href="/assets/outlook.css">' : ""}<script src="/assets/ray.js" defer></script><script type="application/ld+json">${JSON.stringify(structured).replaceAll("<", "\\u003c")}</script></head><body id="top" class="page-${page}">${header(l, page, path)}<main id="main">${body}</main>${footer(l, path)}<dialog class="image-dialog" aria-label="${t(l, "照片与作品大图", "Image viewer")}"><button class="dialog-close" aria-label="${t(l, "关闭大图", "Close image")}">${t(l, "关闭", "Close")} ×</button><img alt=""><p></p><div class="dialog-navigation"><button class="image-previous" aria-label="${t(l,"上一张图片","Previous image")}">← ${t(l,"上一张","Previous")}</button><span class="image-count" role="status" aria-live="polite"></span><button class="image-next" aria-label="${t(l,"下一张图片","Next image")}">${t(l,"下一张","Next")} →</button></div></dialog></body></html>\n`;
+  const styles = ["/assets/ray.css"];
+  if (page === "art" || page === "home") styles.push("/assets/art.css");
+  if (page === "home" || path === archivePath) styles.push("/assets/theses.css");
+  if (path === notePath) styles.push("/assets/outlook.css");
+  const styleLinks = styles.map(href => `<link rel="stylesheet" href="${href}">`).join("");
+  const archiveScript = path === archivePath ? '<script src="/assets/theses.js" defer></script>' : "";
+  return `<!doctype html>\n<html lang="${l === "zh" ? "zh-CN" : "en"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)} · Ray Qin</title><meta name="description" content="${esc(description)}"><meta name="theme-color" content="#f7f5ef"><link rel="icon" href="/favicon.ico"><link rel="canonical" href="${url}"><link rel="alternate" hreflang="zh-CN" href="${origin + local("zh", path)}"><link rel="alternate" hreflang="en" href="${origin + local("en", path)}"><link rel="alternate" hreflang="x-default" href="${origin + local("en", path)}"><meta property="og:type" content="${article ? "article" : "website"}"><meta property="og:title" content="${esc(title)} · Ray Qin"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${origin}${artwork ? artwork.image.src : "/media/education/ray-outdoors.jpg"}"><meta property="og:image:alt" content="${esc(artwork ? artwork.alt[l] : t(l, "Ray 在旅途中", "Ray outdoors on a trip"))}"><meta name="twitter:card" content="summary_large_image">${styleLinks}<script src="/assets/ray.js" defer></script>${archiveScript}<script type="application/ld+json">${JSON.stringify(structured).replaceAll("<", "\\u003c")}</script></head><body id="top" class="page-${page}">${header(l, page, path)}<main id="main">${body}</main>${footer(l, path)}<dialog class="image-dialog" aria-label="${t(l, "照片与作品大图", "Image viewer")}"><button class="dialog-close" aria-label="${t(l, "关闭大图", "Close image")}">${t(l, "关闭", "Close")} ×</button><img alt=""><p></p><div class="dialog-navigation"><button class="image-previous" aria-label="${t(l,"上一张图片","Previous image")}">← ${t(l,"上一张","Previous")}</button><span class="image-count" role="status" aria-live="polite"></span><button class="image-next" aria-label="${t(l,"下一张图片","Next image")}">${t(l,"下一张","Next")} →</button></div></dialog></body></html>\n`;
 }
 function board(l) {
   return `<div class="memory-board" aria-label="${t(l, "我的工作与生活照片", "A few moments from my work and life")}"><span class="board-label">${t(l, "工作，也生活。", "Work. And a life beyond it.")}</span>${photos.map(([id, cls, zh, en, alt], i) => `<button class="memory memory-${cls}" data-image="/media/education/${id}.jpg" data-caption="${esc(t(l, zh, en))}" aria-label="${t(l, "放大照片：", "Enlarge photo: ") + esc(t(l, zh, en))}"><img src="/media/education/${id}-640.jpg" alt="${esc(t(l, zh, alt))}" width="640" height="640" ${i === 0 ? 'fetchpriority="high"' : 'loading="eager"'}><span class="memory-caption"><span>0${i + 1}</span>${t(l, zh, en)}${arrow}</span></button>`).join("")}<p class="board-note" lang="zh-CN">琴心剑胆<br>静能生慧</p></div>`;
@@ -133,10 +138,10 @@ function home(l) {
     ${board(l)}
   </section>
   ${outlookHome(l, local)}
-  ${artHome(l, artworks)}
   <nav class="author-index wrap" id="selected-work" aria-label="${t(l, "更多作品", "More by Ray")}">
     <a id="projects" href="${local(l, "work.html")}"><h2>${t(l, "工程经历", "Engineering projects")}</h2><p>${t(l, "机械工程、软件与应用 AI", "Mechanical engineering, software and applied AI")}</p><span aria-hidden="true">→</span></a>
     <a href="${local(l, "writing.html")}"><h2>${t(l, "随笔", "Selected essays")}</h2><p>${t(l, "关于技术、Bitcoin 与选择", "On technology, Bitcoin and choice")}</p><span aria-hidden="true">→</span></a>
+    ${artHome(l)}
   </nav>`;
 }
 const imageDimensions = {
@@ -270,7 +275,7 @@ for (const l of ["en", "zh"]) {
     about(l),
   );
   const outlook = outlookCopy(l);
-  await save(l, archivePath, "outlook", outlook.title, outlook.intro, outlookArchive(l, local, researchArtwork));
+  await save(l, archivePath, "outlook", outlook.title, outlook.intro, outlookArchive(l, local));
   const housing = housingMeta(l);
   await save(l, notePath, "outlook", housing.title, housing.summary, housingNote(l, local), {
     title: housing.title,

@@ -1,7 +1,7 @@
-import { housingSample } from "./housing-note.mjs";
+import { housingSample, notePath } from "./housing-note.mjs";
 
 export const archivePath = "outlook.html";
-export { notePath } from "./housing-note.mjs";
+export { notePath };
 
 const sources = {
   fed: ["https://www.federalreserve.gov/publications/2026-economic-well-being-of-us-households-in-2025-executive-summary.htm", "美联储 · 美国家庭经济状况调查", "Federal Reserve · Household well-being survey"],
@@ -19,6 +19,7 @@ const topics = [
     id: "young-adults", sources: ["fed"],
     en: {
       name: "Young adults", question: "When can a young adult afford to move out?",
+      headline: "Rent and student debt can keep working graduates at home",
       view: "I think the gap between what an education costs and what a first job pays can keep a young worker at home.",
       chain: "In the US, I put inflation-adjusted starting pay, hours a worker can count on, student loan payments and local rent in one budget. In China, I also ask what kind of job a graduate can get and how much help the family provides. Moving out, continuing to rent and buying a first home each tell me something different about housing demand.",
       indicators: ["Regular hours of take-home pay needed for a month’s rent on an available home of comparable quality, after allowing for student loan payments. I compare people of similar age and education within each area.", "The share of young adults initially living with parents who then form their first independent household. I follow renting duration and the first purchase separately."],
@@ -28,6 +29,7 @@ const topics = [
     },
     zh: {
       name: "年轻人", question: "年轻人何时有条件独立生活？",
+      headline: "房租和学贷可能让有工作的毕业生也搬不出去",
       view: "我认为，读书花了多少钱，与第一份工作能挣回多少钱之间的落差，可能让有工作的年轻人也搬不出去。",
       chain: "在美国，我把扣除物价影响的起薪、能稳定排到的工时、学贷月供和当地房租放进同一份预算。在中国，我还看毕业后能找到什么岗位、家里能帮多少。搬出父母家、成户后继续租住、买下第一套房，各自反映不同的住房需求。",
       indicators: ["付过学贷后，同地一套能租到、居住条件相近的房子，一个月房租需要多少常规工时的税后工资。按年龄、学历和地区分别比较。", "原先与父母同住的年轻人中，后来首次独立成户的比例。成户后的租住时长和首购另行跟踪。"],
@@ -40,6 +42,7 @@ const topics = [
     id: "retirement", sources: ["cms"],
     en: {
       name: "Retirement and care", question: "How much care can a retirement income actually buy?",
+      headline: "Pensions can keep up with prices while the wait for care grows",
       view: "I think a pension can hold its purchasing power on paper while the care a family can actually get becomes harder to find.",
       chain: "I start with pension income, insurance payments, bills paid out of pocket and medical debt. Then I ask who can provide the care locally, whether a bed is available and how many paid hours a relative gives up while waiting. That shows where the bill lands across retirees, families, employers, insurers and government.",
       indicators: ["Time from an assessed need to receiving care of comparable quality, within the same area and at a similar level of need.", "Premiums and health or care bills actually paid by the household as a share of retirement income. I record unpaid debt and relatives’ lost working hours separately."],
@@ -49,6 +52,7 @@ const topics = [
     },
     zh: {
       name: "退休与照护", question: "退休收入能换来多少真正可获得的照护？",
+      headline: "养老金跟得上物价，等照护的时间仍可能变长",
       view: "我担心，养老金的购买力在账面上保住了，家里需要的照护却更难找。",
       chain: "我先查退休收入、医保支付、实际自付和医疗债务。再问当地有没有护理人员、床位何时能排上、等候期间家人要少上多少班。这样才看得清老人、子女、雇主、保险人和财政各自付出了什么。",
       indicators: ["同地区、病情和照护需求相近的老人，从确认需要照护到实际获得同等质量服务，要等多久。", "家庭实付的保费、医疗和照护费用占退休收入多少。未偿医疗债务和家人放弃的工作时间分别记录。"],
@@ -61,6 +65,7 @@ const topics = [
     id: "sovereign-debt", sources: ["bis"],
     en: {
       name: "Sovereign debt", question: "Who gets the extra interest a government pays?",
+      headline: "Bondholders may spend more as higher rates squeeze borrowers",
       view: "I think the interest income some bondholders receive can cushion part of the spending squeeze from higher rates.",
       chain: "An existing fixed-rate bond can lose value when yields rise. Extra cash reaches holders as cheap government debt matures and is refinanced at higher rates. I compare maturities, domestic and foreign creditors, and how the US, China, European issuers and Japan fund the bill. A household spending its interest has a different effect from a foreign holder saving it.",
       indicators: ["The extra annual interest on debt already refinanced, relative to recurring government revenue, with the remaining maturity schedule alongside it.", "How much additional consumption domestic interest recipients show relative to comparable households. I track savings, asset purchases and payments abroad separately."],
@@ -70,6 +75,7 @@ const topics = [
     },
     zh: {
       name: "主权债务", question: "政府多付的利息去了哪里？",
+      headline: "持债人多收的利息，可能缓和加息对消费的挤压",
       view: "我认为，高利率压低借款人的开支时，部分持债者多收到的利息，也可能托住一部分需求。",
       chain: "收益率上升时，存量固定利率债券可能先跌价。等低息旧债到期、以高息续借，持债者才陆续收到更多现金。我比较美国、中国、欧洲各发行国和日本的到期安排、国内外债权人和财政筹资方式。本国家庭把利息花掉，与海外持有人把它存起来，影响不同。",
       indicators: ["已完成再融资的旧债每年新增多少利息，占经常财政收入多少，同时看剩余债务何时到期。", "国内收息群体相对可比家庭新增了多少消费。储蓄、买资产和流向海外的利息分别记录。"],
@@ -82,6 +88,7 @@ const topics = [
     id: "energy", sources: ["russia", "eia", "ammonia"],
     en: {
       name: "Energy and food", question: "When does an energy shock reach the dinner table?",
+      headline: "Costlier fuel and fertilizer can still reach farms on time",
       view: "I take the risk to food supply more seriously when deliveries fall short and inventories run down before a replacement can arrive.",
       chain: "For Russia, I check whether sanctions have cut production or sent the same cargo to a different buyer. For Iran, I separate domestic production from the freight and insurance costs of crossing Hormuz. I follow crude through refining to diesel and freight, and natural gas through ammonia and nitrogen fertilizer to farm costs and food supply.",
       indicators: ["Physical quantities delivered on time to the affected destination, including rerouted shipments and substitutes, for the same product and period.", "Days of usable inventory at the local rate of consumption, compared with the lead time for a replacement shipment."],
@@ -91,6 +98,7 @@ const topics = [
     },
     zh: {
       name: "能源与食物", question: "能源冲击何时会走到餐桌？",
+      headline: "运费涨了，农户要的柴油和氮肥仍可能按时到货",
       view: "当到货量不足、当地库存又撑不到替代货源抵达时，我才会更担心粮食供应。",
       chain: "看俄罗斯，我先查制裁之后是实际减产，还是同一批货换了买家。看伊朗，我把本国产量和穿越霍尔木兹海峡的运费、保险费分开。原油沿炼化、柴油和货运追，天然气沿合成氨、氮肥、农户成本和粮食供给追。",
       indicators: ["同一产品、同一期间，受影响地区按时收到了多少实物，包括改道和替代货源。", "按当地消耗速度，可用库存能撑多少天，与下一批替代货物的到港时间相比是否够用。"],
@@ -103,6 +111,7 @@ const topics = [
     id: "ai", sources: ["apple", "qwen"],
     en: {
       name: "AI and capital", question: "Who keeps the value AI creates?",
+      headline: "AI can cut costs even if a data center never pays for itself",
       view: "I believe in AI as a technology. I also think investors may be paying too much for some of the infrastructure being built today.",
       chain: "When the same task gets cheaper, I ask whether workers earn more per hour, firms keep the saving or customers pay less. I compare cloud inference with local inference on Apple silicon, including open-source projects and open-weight models from China and elsewhere. Quality, latency and privacy have to match. I then follow the money from the people financing the equipment to the firms collecting the payments.",
       indicators: ["The full cost per acceptable result on a matched task, including labor and compute. I follow the saving into wages, margins or the customer’s price.", "Cash collected from independent customers after operating costs, including power, and hardware replacement, relative to capital invested. Utilization and changes in paid volume help explain that return."],
@@ -112,6 +121,7 @@ const topics = [
     },
     zh: {
       name: "AI 与资本", question: "AI 创造的价值会留给谁？",
+      headline: "AI 可以替用户省钱，数据中心却未必回得了本",
       view: "我看好 AI 技术，也担心投资者为今天建设的部分基础设施付得太多。",
       chain: "同样的任务变便宜后，我想知道劳动者每小时挣得更多了，企业留下了利润，还是消费者买得更便宜。我把中国和全球的开源项目、开放权重模型放到实际任务里，在同等质量、延迟和隐私要求下比较云端与 Apple 芯片上的本地推理。再看谁出钱买设备、谁收到了客户实付的现金。",
       indicators: ["同样的任务每完成一个合格结果需要的完整成本，包括人工和算力。再跟踪节省的成本去了工资、利润还是终端价格。", "独立客户实付的现金，扣除含电费在内的运营成本和硬件更新开支后，相对投入资本能留下多少。结合利用率和付费用量理解这项回报。"],
@@ -124,18 +134,20 @@ const topics = [
 
 const labels = {
   en: {
-    series: "RQS / Global Economic Outlook", title: "Five questions I follow about the world economy",
-    intro: "How can an economy grow richer while a young adult finds it harder to move out? And why might a data center never pay for itself even as AI gets more useful? I start with what people need, where the resources are and who pays. Then I ask who keeps the cash and how much of the story markets have already priced in.",
-    home: "Five questions I follow about the world economy", enter: "Read the five questions",
-    mechanism: "How I trace it", indicators: "Two things I track", fact: "What the evidence establishes", unknown: "What I still need to know", counter: "What would change my mind", details: "Evidence, indicators and open questions", sources: "Primary sources", asof: "27 November 2026", archive: "The five questions", jumps: "Go to a question",
-    horizon: "I’m Ray Qin. I’ll follow these questions for five to ten years. Here’s what I’m watching over the next six to eighteen months that could change my mind.",
+    series: "RQS / Global Economic Outlook", title: "Five theses I’m testing",
+    intro: "My working views on housing, retirement, government debt, energy and AI, with primary sources and the evidence that would change my mind.",
+    enter: "Read the full outlook", housing: "Read the US housing note",
+    mechanism: "How I trace it", indicators: "Two things I track", fact: "What the evidence establishes", unknown: "What I still need to know", counter: "What would change my mind", sources: "Primary sources",
+    asof: "27 November 2026", archive: "Five research theses",
+    horizon: "I look 5–10 years ahead. Each thesis has a test that could change my view in the next 6–18 months.",
   },
   zh: {
-    series: "RQS / 全球经济展望", title: "Ray Qin 长期追踪的五个世界经济问题",
-    intro: "我想知道，为什么一个经济体可以更富，一个年轻人却可能更难搬出父母家？为什么 AI 可以更有用，建机房的人却未必赚到钱？我从人需要什么、资源在哪里、谁付账开始，再看最后谁留下了现金，以及市场价格已经反映了多少。",
-    home: "我长期追踪的五个世界经济问题", enter: "读这五个问题",
-    mechanism: "我怎么追", indicators: "我跟踪的两个指标", fact: "已有证据", unknown: "我还缺什么证据", counter: "什么会让我改判", details: "看依据、指标和未知", sources: "一手资料", asof: "2026 年 11 月 27 日", archive: "五个研究问题", jumps: "跳到主题",
-    horizon: "我是 Ray Qin。这五个问题，我愿意连续研究五到十年。未来六到十八个月里，我会留意哪些新证据足以让我改判。",
+    series: "RQS / 全球经济展望", title: "我在检验的五个判断",
+    intro: "我对住房、退休、主权债务、能源与 AI 的判断，各自有哪些一手依据，什么新证据会让我改判。",
+    enter: "读完整研究展望", housing: "读美国住房札记",
+    mechanism: "我怎么追", indicators: "我跟踪的两个指标", fact: "已有证据", unknown: "我还缺什么证据", counter: "什么会让我改判", sources: "一手资料",
+    asof: "2026 年 11 月 27 日", archive: "五条研究判断",
+    horizon: "我看五到十年的变化，也写下未来六到十八个月，哪些证据会让我改判。",
   },
 };
 
@@ -143,37 +155,39 @@ export const outlookCopy = lang => labels[lang];
 
 export function outlookHome(lang, local) {
   const c = labels[lang];
-  return `<section class="outlook-intro wrap" id="outlook" aria-labelledby="outlook-title"><div class="rqs-introduction">
-    <div><p class="outlook-meta">${c.series}</p><h2 id="outlook-title">${c.home}</h2></div>
-    <div><p>${c.intro}</p><a class="outlook-link" href="${local(lang, archivePath)}">${c.enter} <span aria-hidden="true">→</span></a></div>
-  </div></section>`;
+  const archive = local(lang, archivePath);
+  return `<section class="thesis-index-home outlook-intro wrap" id="outlook" aria-labelledby="outlook-title">
+    <header class="research-heading"><p class="outlook-meta">${c.series}</p>
+      <h2 id="outlook-title">${c.title}</h2><a class="outlook-link" href="${archive}">${c.enter} <span aria-hidden="true">→</span></a></header>
+    <ol class="thesis-home-list">${topics.map(topic => {
+      const v = topic[lang];
+      return `<li><a class="thesis-home-link" href="${archive}#${topic.id}"><span class="thesis-home-topic">${v.name}</span> <span class="thesis-home-claim">${v.headline}</span></a></li>`;
+    }).join("")}</ol>
+  </section>`;
 }
 
-export function outlookArchive(lang, local, artwork) {
+export function outlookArchive(lang, local) {
   const c = labels[lang];
-  const isChinese = lang === "zh";
   const sourceLink = key => {
     const [url, zh, en] = sources[key];
     return `<a href="${url}">${lang === "zh" ? zh : en}</a>`;
   };
-  const caption = isChinese ? "秦剑 · 作品局部" : "Jian Qin · Detail";
-  const alt = isChinese ? "雪岭上的行者望向远处山谷里的灯火。" : "A traveler on a snowy ridge looks toward lights in the valley.";
-  return `<header class="outlook-heading wrap">
-    <div class="outlook-running"><p class="outlook-meta">${c.series}</p><time datetime="2026-11-27">${c.asof}</time></div>
-    <div class="outlook-cover"><h1>${c.title}</h1><p class="outlook-deck">${c.horizon}</p>
-      <figure class="outlook-plate"><a href="${local(lang, `art/${artwork.slug}.html`)}"><img src="${artwork.image.thumb}" width="640" height="800" alt="${alt}" decoding="async">
-        <span class="plate-credit"><cite>${artwork.title[lang]}&nbsp;<span aria-hidden="true">↗</span></cite><span>${caption}</span></span></a></figure>
-    </div>
-    <nav class="thesis-jumps" aria-label="${c.jumps}">${topics.map(topic => `<a href="#${topic.id}">${topic[lang].name}</a>`).join("")}</nav></header>
-    <section class="outlook-archive wrap" aria-label="${c.archive}">
-    ${topics.map(topic => {
+  return `<header class="research-masthead wrap"><div class="research-heading">
+    <p class="outlook-meta">${c.series}</p><time class="research-date" datetime="2026-11-27">${c.asof}</time>
+    <h1>${c.title}</h1><p class="outlook-deck">${c.horizon}</p></div></header>
+    <section class="outlook-archive wrap" aria-label="${c.archive}">${topics.map(topic => {
       const v = topic[lang];
-      return `<article class="rqs-thesis" id="${topic.id}"><div><p class="outlook-meta">${v.name}</p><h2>${v.question}</h2></div><div>
-        <p class="thesis-view">${v.view}</p>
-        <p class="thesis-counter"><strong>${c.counter}</strong>${v.counter}</p>
-        <details class="note-detail"><summary>${c.details}</summary><div>
-          <p class="thesis-chain"><strong>${c.mechanism}</strong>${v.chain}</p><p class="thesis-fact"><strong>${c.fact}</strong>${v.fact}</p><p class="indicator-title">${c.indicators}</p><ol class="thesis-indicators">${v.indicators.map(i => `<li>${i}</li>`).join("")}</ol>
-          <p class="thesis-unknown"><strong>${c.unknown}</strong>${v.unknown}</p><p class="research-sources"><strong>${c.sources}</strong>${topic.sources.map(sourceLink).join(" · ")}</p>
-        </div></details></div></article>${topic.id === "young-adults" ? housingSample(lang, local) : ""}`;
-    }).join("")}</section>`;
+      return `<article class="rqs-thesis" id="${topic.id}"><details class="thesis-detail">
+        <summary class="thesis-summary"><h2 class="thesis-title"><span class="thesis-topic">${v.name}</span> <span class="thesis-claim">${v.headline}</span></h2></summary>
+        <div class="thesis-content">
+          <p class="thesis-question">${v.question}</p><p class="thesis-view">${v.view}</p>
+          <p class="thesis-counter"><strong>${c.counter}</strong>${v.counter}</p>
+          <p class="thesis-chain"><strong>${c.mechanism}</strong>${v.chain}</p>
+          <p class="indicator-title">${c.indicators}</p><ol class="thesis-indicators">${v.indicators.map(i => `<li>${i}</li>`).join("")}</ol>
+          <p class="thesis-fact"><strong>${c.fact}</strong>${v.fact}</p>
+          <p class="thesis-unknown"><strong>${c.unknown}</strong>${v.unknown}</p>
+          <p class="research-sources"><strong>${c.sources}</strong>${topic.sources.map(sourceLink).join(" · ")}</p>
+${topic.id === "young-adults" ? `          <p class="thesis-related"><a href="${local(lang, notePath)}">${c.housing} <span aria-hidden="true">→</span></a></p>` : ""}
+        </div></details></article>`;
+    }).join("")}${housingSample(lang, local)}</section>`;
 }

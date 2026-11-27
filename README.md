@@ -2,7 +2,7 @@
 
 Ray Qin’s bilingual personal site introduces his work in hedge fund management and his public economic research at RQS. The first screen pairs a five-photo viewer with a primary Follow on X button and a Telegram contact button.
 
-Below the first screen, a short introduction links to five open research questions. The bilingual research index links to a housing note with two Census files, the calculation and an invitation for corrections. The homepage also features one poem by Jian Qin and links to the full art collection, engineering projects, and essays. The local review viewer opens the English homepage at desktop and phone sizes.
+Below the first screen, five working theses link to their respective passages in the bilingual research index. Each opens to Ray’s reasoning, a test that could change his mind, and primary sources. A US housing note follows the five theses. Engineering projects, essays, and Jian Qin’s poetry and art collection have separate links on the homepage. The local review viewer opens the English homepage at desktop and phone sizes.
 
 The website is static. Its small generator and checks use Node.js standard-library modules; the local preview uses Python 3. No npm installation, framework, API, database, analytics service, or recurring job is required.
 
@@ -11,9 +11,9 @@ The website is static. Its small generator and checks use Node.js standard-libra
 | Edit here | Responsibility |
 | --- | --- |
 | `tools/build.mjs` | Page templates, shared navigation/footer, bilingual interface copy, metadata, routes, and sitemap |
-| `tools/outlook.mjs`, `assets/outlook.css` | Bilingual public research theses, homepage introduction, primary sources and research layout |
-| `tools/housing-note.mjs` | Bilingual housing note, national Census estimates, table definitions and calculation |
-| `tools/art.mjs` | Bilingual art overview, homepage selection, and artwork detail templates |
+| `tools/outlook.mjs`, `assets/theses.css`, `assets/theses.js` | Bilingual public research theses, homepage introduction, primary sources and research layout |
+| `tools/housing-note.mjs`, `assets/outlook.css` | Bilingual housing note, national Census estimates, table definitions and calculation |
+| `tools/art.mjs` | Bilingual art overview, homepage collection link, and artwork detail templates |
 | `_portfolio/articles.json` | Original article paragraphs, publication timestamps, source links, bilingual summaries, and separately labeled Chinese reading translations |
 | `_portfolio/projects.json` | Project descriptions, contributions, status, limits, and image captions |
 | `_portfolio/artworks.json` | Five supplied artworks: original poems, reading translations, author/source attribution, commentary, source links, and original-image hashes |

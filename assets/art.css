@@ -1,33 +1,18 @@
 /* Poetry and art share the portfolio's paper, type and quiet navigation. */
-.art-home {
-  padding-block: clamp(56px, 7vw, 96px);
-  border-bottom: 1px solid var(--line);
+.author-index .art-home {
+  grid-column: 1 / -1;
+  margin-top: 8px;
 }
-.art-home-layout {
-  max-width: 60rem;
-  margin-inline: auto;
-  display: grid;
-  grid-template-columns: minmax(0, 24rem) minmax(0, 1fr);
+.author-index .art-home a {
+  display: inline-flex;
   align-items: center;
-  gap: clamp(40px, 8vw, 116px);
+  min-height: 44px;
+  padding: 0;
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: .22em;
 }
-.art-home-image {display:block}
-.art-home-image img {width:100%;height:auto}
-.art-home-caption h2 {
-  font-size: clamp(38px, 4.1vw, 62px);
-  line-height: 1.08;
-  margin-top: 16px;
-}
-.art-home-caption blockquote {margin-block:28px;color:var(--muted)}
-.art-home-caption blockquote p:lang(zh-CN) {font:24px/1.7 var(--serif);letter-spacing:.04em}
-.art-home-caption blockquote p:lang(en) {max-width:22rem;font:italic 17px/1.55 var(--serif);margin-top:5px}
-.art-home-links {display:flex;flex-wrap:wrap;align-items:baseline;gap:0 26px}
-.art-home-links a:last-child {font-weight:400;color:var(--muted)}
-@media (max-width: 680px) {
-  .art-home-layout {max-width:26rem;grid-template-columns:minmax(0,1fr);gap:26px}
-  .art-home-caption h2 {margin-top:10px}
-  .art-home-caption blockquote {margin-block:16px 12px}
-}
+.author-index .art-home a:hover {color:var(--green)}
 .art-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:60px 30px}
 .art-card {min-width:0}
 .art-card-image {position:relative;display:block;overflow:hidden;background:#e8e5db}

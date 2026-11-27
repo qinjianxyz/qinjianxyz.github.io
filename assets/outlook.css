@@ -1,80 +1,17 @@
-/* Research typography is scoped to the public outlook pages. */
-.outlook-meta, .note-revision {
-  color: var(--muted);
-  font: 500 13px/1.55 var(--sans);
-  font-variant-numeric: tabular-nums;
-}
-.outlook-meta { display: flex; flex-wrap: wrap; gap: 5px 18px; color: var(--accent); }
-.outlook-link, .note-back, .thesis-jumps a {
-  display: inline-flex; align-items: center; gap: 12px;
-  min-height: 44px; color: var(--green); font: 600 15px/1.45 var(--sans);
-}
-.outlook-link, .sample-invite a, .research-sources a, .note-detail a {
-  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .25em;
-}
-.outlook-link:hover, .note-back:hover, .thesis-jumps a:hover, .rqs-sample a:hover, .note-detail a:hover { color: var(--accent); }
-.rqs-introduction, .rqs-thesis, .rqs-sample, .note-section, .note-footer {
+/* Standalone housing field note and its source table. */
+.outlook-meta, .note-revision { color: var(--muted); font: 500 13px/1.55 var(--sans); font-variant-numeric: tabular-nums; }
+.outlook-meta { color: var(--accent); }
+.note-back { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; color: var(--green); font: 600 15px/1.45 var(--sans); }
+.note-detail a { text-decoration: underline; text-underline-offset: .25em; }
+.note-back:hover, .note-detail a:hover { color: var(--accent); }
+.note-section, .note-footer {
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
   gap: clamp(28px, 6vw, 88px); border-top: 1px solid var(--line);
 }
-.rqs-introduction { padding-block: clamp(28px, 3.3vw, 46px); border-bottom: 1px solid var(--line); }
-.rqs-introduction h2, .rqs-thesis h2, .note-section h2 {
-  font: 500 clamp(22px, 2.05vw, 30px)/1.24 var(--serif); letter-spacing: -.024em; text-wrap: balance;
-}
-.rqs-introduction p:not(.outlook-meta), .outlook-deck { max-width: 57ch; color: var(--muted); font: 400 clamp(16px, 1.23vw, 18px)/1.55 var(--serif); }
-.rqs-introduction .outlook-meta { margin-bottom: 9px; }
-.rqs-introduction .outlook-link { margin-top: 10px; }
-.outlook-heading { padding-top: clamp(21px, 3vw, 40px); }
-.outlook-running, .plate-credit {
-  display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 2px 12px;
-}
-.outlook-running { border-bottom: 1px solid var(--line); padding-block: 0 9px; }
-.outlook-running .outlook-meta { font-weight: 650; letter-spacing: .035em; }
-.outlook-running time, .plate-credit { color: var(--muted); font: 400 12px/1.5 var(--sans); }
-.outlook-cover {
-  display: grid; grid-template: "title plate" auto "deck plate" auto / minmax(0, 1.4fr) minmax(0, .8fr);
-  align-content: center; align-items: end; gap: 12px clamp(32px, 6vw, 90px);
-  padding-block: clamp(22px, 2.5vw, 36px);
-}
-.outlook-heading h1, .outlook-note h1 {
-  font: 500 clamp(30px, 3.08vw, 46px)/1.1 var(--serif);
-  letter-spacing: -.032em; text-wrap: balance;
-}
-.outlook-cover h1 { grid-area: title; max-width: 23ch; }
-.outlook-cover .outlook-deck { grid-area: deck; align-self: start; }
-.outlook-plate { grid-area: plate; align-self: center; justify-self: end; width: min(100%, 380px); margin: 0; }
-.outlook-plate a { display: block; color: inherit; text-decoration: none; }
-.outlook-plate img { display: block; width: 100%; height: auto; aspect-ratio: 2.85; object-fit: cover; object-position: 50% 52%; }
-.plate-credit { padding-top: 5px; }
-.plate-credit cite { color: var(--ink); font-family: var(--serif); }
-.outlook-plate a:is(:hover,:focus-visible) cite { text-decoration: underline; text-underline-offset: 3px; }
-:lang(zh-CN) :is(.outlook-heading h1, .outlook-note h1, .rqs-introduction h2, .rqs-thesis h2, .note-section h2) { line-height: 1.3; }
-.thesis-jumps { display: flex; flex-wrap: wrap; gap: 0 clamp(16px, 3.3vw, 48px); border-top: 1px solid var(--line); }
-.thesis-jumps a { font-size: 14px; text-decoration: none; }
-.thesis-jumps a:is(:hover,:focus-visible) { text-decoration: underline; text-underline-offset: 4px; }
-.outlook-archive { padding-bottom: clamp(50px, 7vw, 100px); }
-.rqs-sample {
-  align-items: center; margin-bottom: clamp(25px, 3vw, 40px);
-  border-bottom: 1px solid var(--line); padding-block: 18px;
-}
-.sample-invite { padding-inline-start: 14px; border-inline-start: 2px solid var(--accent); }
-.sample-invite a { display: inline-block; margin-top: 4px; color: var(--green); font: 500 clamp(17px, 1.35vw, 21px)/1.35 var(--serif); }
-.sample-table { width: 100%; max-width: 48ch; border-collapse: collapse; font: 400 14px/1.45 var(--sans); font-variant-numeric: tabular-nums; }
-.sample-source { color: var(--accent); white-space: nowrap; }
-.sample-table caption { text-align: start; margin-bottom: 4px; color: var(--muted); font-size: 12px; }
-.sample-table th, .sample-table td { text-align: start; padding: 3px 0; }
-.sample-table tbody tr { border-top: 1px solid var(--line); }
-.sample-table tbody th { font-weight: 400; }
-.sample-table :is(th,td):last-child { text-align: end; }
-.rqs-sample + .rqs-thesis { border-top: 0; padding-top: 0; }
-.rqs-thesis { padding-block: clamp(22px, 2.5vw, 36px); }
-.rqs-thesis h2 { margin-top: 9px; }
-.rqs-thesis > div + div { max-width: 66ch; line-height: 1.62; }
-.thesis-view { font: 500 clamp(17px, 1.32vw, 20px)/1.47 var(--serif); }
-.thesis-counter { margin-top: 12px; border-inline-start: 2px solid #aebcad; padding-inline-start: 13px; }
-.thesis-chain strong, .thesis-counter strong, .thesis-fact strong, .thesis-unknown strong, .research-sources strong, .indicator-title {
-  display: block; color: var(--green); font: 600 13px/1.65 var(--sans);
-}
+.note-section h2 { font: 500 clamp(22px, 2.05vw, 30px)/1.24 var(--serif); letter-spacing: -.024em; text-wrap: balance; }
+.outlook-deck { max-width: 57ch; color: var(--muted); font: 400 clamp(16px, 1.23vw, 18px)/1.55 var(--serif); }
+.outlook-note h1 { font: 500 clamp(30px, 3.08vw, 46px)/1.1 var(--serif); letter-spacing: -.032em; text-wrap: balance; }
+:lang(zh-CN) :is(.outlook-note h1, .note-section h2) { line-height: 1.3; }
 .note-detail { margin-top: 5px; color: var(--green); }
 .note-detail summary { display: flex; align-items: baseline; gap: 8px; min-height: 44px; padding-block: 10px; cursor: pointer; list-style: none; font: 600 14px/1.6 var(--sans); }
 .note-detail summary::-webkit-details-marker { display: none; }
@@ -82,8 +19,6 @@
 .note-detail[open] summary::before { content: "−"; }
 .note-detail > div { color: var(--muted); border-left: 2px solid var(--line); padding: 2px 0 2px 14px; font-size: 15px; line-height: 1.7; }
 .note-detail > div > * + * { margin-top: 12px; }
-.note-detail .thesis-indicators { padding-inline-start: 1.55em; margin-top: 4px; list-style: decimal; }
-.thesis-indicators li + li { margin-top: 5px; }
 .note-detail a { color: var(--green); overflow-wrap: anywhere; }
 .outlook-note { padding-block: 16px clamp(50px, 7vw, 88px); }
 .note-back { font-size: 14px; }
@@ -108,14 +43,7 @@
 .note-outcomes dd { margin: 2px 0 0; color: var(--muted); }
 .note-footer { padding-top: 25px; }
 @media (max-width: 760px) {
-  .rqs-introduction, .rqs-sample, .rqs-thesis, .note-opening, .note-section, .note-footer { grid-template-columns: 1fr; gap: 12px; }
+  .note-opening, .note-section, .note-footer { grid-template-columns: 1fr; gap: 12px; }
   .note-opening { gap: 24px; }
-  .outlook-cover { grid-template: "title plate" auto "deck deck" auto / minmax(0, 1fr) minmax(94px, 30%); gap: 10px 16px; }
-  .outlook-plate { align-self: center; }
-  .outlook-plate img { aspect-ratio: 1.4; }
-  .plate-credit { display: block; line-height: 1.3; }
-  .plate-credit > span { display: block; margin-top: 2px; }
-  .sample-table { max-width: none; }
   .housing-table { font-size: 15px; }
-  .thesis-jumps { gap: 0 16px; }
 }

@@ -10,27 +10,8 @@ export function artCard(l, a, i) {
   return `<article class="art-card"><a class="art-card-image" href="${local(l,path(a))}"><img src="${a.image.thumb}" alt="${esc(a.alt[l])}" width="640" height="800" loading="lazy"><span class="art-image-link">${t(l,'诗文与解读','Read the poem & notes')} ${arrow}</span></a><div class="art-card-meta"><span>${number(i)}</span><span>${a.originalWork ? t(l,'原创诗与画','ORIGINAL POEM & ART') : esc(a.author[l])}</span></div><h3><a href="${local(l,path(a))}" lang="${l==='zh'?'zh-CN':'en'}">${esc(a.title[l])}</a></h3><p class="art-secondary-title" lang="${l==='zh'?'en':'zh-CN'}">${esc(a.title[l==='zh'?'en':'zh'])}</p><p class="art-card-summary">${esc(a.summary[l])}</p></article>`;
 }
 
-export function artHome(l, artworks) {
-  const work = artworks.find(artwork => artwork.slug === 'a-star-within-the-sleeve');
-  const detail = local(l, path(work));
-  return `<section class="art-home wrap" id="art" aria-labelledby="home-art-title">
-    <div class="art-home-layout">
-      <a class="art-home-image" href="${detail}" aria-label="${esc(t(l, '阅读《' + work.title.zh + '》', 'Read ' + work.title.en))}">
-        <img src="${esc(work.image.thumb)}" alt="${esc(work.alt[l])}" width="640" height="800" loading="lazy">
-      </a>
-      <div class="art-home-caption">
-        <p class="eyebrow">${t(l, '秦剑 · 诗与画', 'Jian Qin · Poetry & art')}</p>
-        <h2 id="home-art-title">${esc(work.title[l])}</h2>
-        <blockquote cite="${detail}">
-          <p lang="zh-CN">${esc(work.poemLines[1])}</p>${l === 'en' ? `<p lang="en">${esc(work.translationLines[1])}</p>` : ''}
-        </blockquote>
-        <div class="art-home-links">
-          <a class="text-link" href="${detail}#poem">${t(l, '读全诗', 'Read the poem')} <span aria-hidden="true">→</span></a>
-          <a class="text-link" href="${local(l, 'art.html')}">${t(l, '全部诗画', 'All poetry & art')}</a>
-        </div>
-      </div>
-    </div>
-  </section>`;
+export function artHome(l) {
+  return `<p class="art-home" id="art"><a href="${local(l, 'art.html')}">${t(l, '秦剑的诗与画', 'Poetry and art by Jian Qin')}</a></p>`;
 }
 
 export function artIndex(l, artworks) {
