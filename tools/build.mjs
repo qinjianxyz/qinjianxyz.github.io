@@ -12,6 +12,7 @@ import { housingNote, housingMeta, housingSources } from "./housing-note.mjs";
 import { artHome, artIndex, artDetail } from "./art.mjs";
 import { archivePath, notePath, outlookCopy, outlookHome, outlookArchive } from "./outlook.mjs";
 const artworks = JSON.parse(await readFile(join(root, "_portfolio/artworks.json"), "utf8"));
+const researchArtwork = artworks.find(artwork => artwork.slug === "a-star-within-the-sleeve");
 const origin = "https://qinjianxyz.github.io";
 const esc = (s) =>
   String(s)
@@ -269,7 +270,7 @@ for (const l of ["en", "zh"]) {
     about(l),
   );
   const outlook = outlookCopy(l);
-  await save(l, archivePath, "outlook", outlook.title, outlook.intro, outlookArchive(l, local));
+  await save(l, archivePath, "outlook", outlook.title, outlook.intro, outlookArchive(l, local, researchArtwork));
   const housing = housingMeta(l);
   await save(l, notePath, "outlook", housing.title, housing.summary, housingNote(l, local), {
     title: housing.title,

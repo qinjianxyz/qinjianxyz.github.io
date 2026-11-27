@@ -1,7 +1,7 @@
-import { housingMeta } from "./housing-note.mjs";
+import { housingSample } from "./housing-note.mjs";
 
 export const archivePath = "outlook.html";
-export const notePath = "outlook/2026-11-18-household-formation.html";
+export { notePath } from "./housing-note.mjs";
 
 const sources = {
   fed: ["https://www.federalreserve.gov/publications/2026-economic-well-being-of-us-households-in-2025-executive-summary.htm", "美联储 · 美国家庭经济状况调查", "Federal Reserve · Household well-being survey"],
@@ -126,14 +126,14 @@ const labels = {
   en: {
     series: "RQS / Global Economic Outlook", title: "Five questions I follow about the world economy",
     intro: "How can an economy grow richer while a young adult finds it harder to move out? And why might a data center never pay for itself even as AI gets more useful? I start with what people need, where the resources are and who pays. Then I ask who keeps the cash and how much of the story markets have already priced in.",
-    home: "Five questions I follow about the world economy", enter: "Read the five questions", sample: "Research note · US housing",
+    home: "Five questions I follow about the world economy", enter: "Read the five questions",
     mechanism: "How I trace it", indicators: "Two things I track", fact: "What the evidence establishes", unknown: "What I still need to know", counter: "What would change my mind", details: "Evidence, indicators and open questions", sources: "Primary sources", asof: "27 November 2026", archive: "The five questions", jumps: "Go to a question",
     horizon: "I’m Ray Qin. I’ll follow these questions for five to ten years. Here’s what I’m watching over the next six to eighteen months that could change my mind.",
   },
   zh: {
     series: "RQS / 全球经济展望", title: "Ray Qin 长期追踪的五个世界经济问题",
     intro: "我想知道，为什么一个经济体可以更富，一个年轻人却可能更难搬出父母家？为什么 AI 可以更有用，建机房的人却未必赚到钱？我从人需要什么、资源在哪里、谁付账开始，再看最后谁留下了现金，以及市场价格已经反映了多少。",
-    home: "我长期追踪的五个世界经济问题", enter: "读这五个问题", sample: "研究札记 · 美国住房",
+    home: "我长期追踪的五个世界经济问题", enter: "读这五个问题",
     mechanism: "我怎么追", indicators: "我跟踪的两个指标", fact: "已有证据", unknown: "我还缺什么证据", counter: "什么会让我改判", details: "看依据、指标和未知", sources: "一手资料", asof: "2026 年 11 月 27 日", archive: "五个研究问题", jumps: "跳到主题",
     horizon: "我是 Ray Qin。这五个问题，我愿意连续研究五到十年。未来六到十八个月里，我会留意哪些新证据足以让我改判。",
   },
@@ -149,17 +149,21 @@ export function outlookHome(lang, local) {
   </div></section>`;
 }
 
-export function outlookArchive(lang, local) {
+export function outlookArchive(lang, local, artwork) {
   const c = labels[lang];
-  const sample = housingMeta(lang);
+  const isChinese = lang === "zh";
   const sourceLink = key => {
     const [url, zh, en] = sources[key];
     return `<a href="${url}">${lang === "zh" ? zh : en}</a>`;
   };
-  const sampleLink = `<aside class="rqs-sample"><p class="outlook-meta">${c.sample}</p>
-    <a href="${local(lang, notePath)}">${sample.title} <span aria-hidden="true">→</span></a><p>${sample.summary}</p></aside>`;
-  return `<header class="outlook-heading wrap"><p class="outlook-meta">${c.series}<span><time datetime="2026-11-27">${c.asof}</time></span></p>
-    <h1>${c.title}</h1><p class="outlook-deck">${c.horizon}</p>
+  const caption = isChinese ? "秦剑 · 作品局部" : "Jian Qin · Detail";
+  const alt = isChinese ? "雪岭上的行者望向远处山谷里的灯火。" : "A traveler on a snowy ridge looks toward lights in the valley.";
+  return `<header class="outlook-heading wrap">
+    <div class="outlook-running"><p class="outlook-meta">${c.series}</p><time datetime="2026-11-27">${c.asof}</time></div>
+    <div class="outlook-cover"><h1>${c.title}</h1><p class="outlook-deck">${c.horizon}</p>
+      <figure class="outlook-plate"><a href="${local(lang, `art/${artwork.slug}.html`)}"><img src="${artwork.image.thumb}" width="640" height="800" alt="${alt}" decoding="async">
+        <span class="plate-credit"><cite>${artwork.title[lang]}&nbsp;<span aria-hidden="true">↗</span></cite><span>${caption}</span></span></a></figure>
+    </div>
     <nav class="thesis-jumps" aria-label="${c.jumps}">${topics.map(topic => `<a href="#${topic.id}">${topic[lang].name}</a>`).join("")}</nav></header>
     <section class="outlook-archive wrap" aria-label="${c.archive}">
     ${topics.map(topic => {
@@ -170,6 +174,6 @@ export function outlookArchive(lang, local) {
         <details class="note-detail"><summary>${c.details}</summary><div>
           <p class="thesis-chain"><strong>${c.mechanism}</strong>${v.chain}</p><p class="thesis-fact"><strong>${c.fact}</strong>${v.fact}</p><p class="indicator-title">${c.indicators}</p><ol class="thesis-indicators">${v.indicators.map(i => `<li>${i}</li>`).join("")}</ol>
           <p class="thesis-unknown"><strong>${c.unknown}</strong>${v.unknown}</p><p class="research-sources"><strong>${c.sources}</strong>${topic.sources.map(sourceLink).join(" · ")}</p>
-        </div></details></div></article>${topic.id === "young-adults" ? sampleLink : ""}`;
+        </div></details></div></article>${topic.id === "young-adults" ? housingSample(lang, local) : ""}`;
     }).join("")}</section>`;
 }

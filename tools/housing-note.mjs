@@ -3,12 +3,15 @@ const observations = [
   { year: 2025, released: "2026-10-29", renters: 12210955, owners: 7896773 },
 ];
 
+export const notePath = "outlook/2026-11-18-household-formation.html";
+
 const fieldGuide = "https://api.census.gov/data/2025/acs/acs1/groups/B25007.html";
 const livingSource = "https://www.census.gov/newsroom/press-releases/2025/families-and-living-arrangements.html";
 const email = "mailto:qinjianxyz@gmail.com?subject=RQS%20household%20formation%20note";
 const formatCount = new Intl.NumberFormat("en-US");
 const households = row => row.renters + row.owners;
 const percentRenting = row => 100 * row.renters / households(row);
+const formatRenterShare = row => percentRenting(row).toFixed(2) + "%";
 const difference = (percentRenting(observations[1]) - percentRenting(observations[0])).toFixed(2);
 
 function rawTable(year) {
@@ -20,6 +23,7 @@ export const housingSources = observations.map(row => rawTable(row.year));
 const labels = {
   en: {
     title: "How long from leaving home to buying a first home?",
+    sampleLabel: "Research note · US housing", sampleScope: "U.S. occupied homes · householder aged 25–34", sampleYear: "Survey year",
     summary: `Among U.S. households headed by someone aged 25–34, the estimated renter share rose by ${difference} percentage points from 2024 to 2025. I would track demand for occupied rentals separately from first-home sales. Measuring the wait to buy requires following people.`,
     back: "All RQS research", published: "Original note", date: "18 November 2026",
     updated: "Added the two-year ACS comparison", checked: "27 November 2026",
@@ -52,6 +56,7 @@ const labels = {
   },
   zh: {
     title: "离开父母家，到买下第一套房，中间隔了多久？",
+    sampleLabel: "研究札记 · 美国住房", sampleScope: "美国有人居住的住房 · 户主 25 至 34 岁", sampleYear: "调查年",
     summary: `2024 到 2025 年，美国户主年龄为 25 至 34 岁的家庭中，租住比例的估计值上升了 ${difference} 个百分点。判断住房需求，我会把实际租住的房屋和首次购房成交分开看。买房究竟等了多久，还要跟踪同一批人。`,
     back: "全部 RQS 研究", published: "初稿", date: "2026 年 11 月 18 日",
     updated: "补入两年 ACS 住房比较", checked: "2026 年 11 月 27 日",
@@ -89,12 +94,23 @@ export function housingMeta(lang) {
   return { title, summary };
 }
 
+export function housingSample(lang, local) {
+  const t = labels[lang];
+  return `<aside class="rqs-sample" aria-labelledby="housing-sample-title">
+    <div class="sample-invite"><p class="outlook-meta">${t.sampleLabel}</p>
+      <h3 id="housing-sample-title"><a href="${local(lang, notePath)}">${t.title} <span aria-hidden="true">→</span></a></h3></div>
+    <table class="sample-table"><caption>${t.sampleScope} · <span class="sample-source">ACS B25007</span></caption>
+      <thead><tr><th scope="col">${t.sampleYear}</th><th scope="col">${t.share}</th></tr></thead>
+      <tbody>${observations.map(row => `<tr><th scope="row">${row.year}</th><td>${formatRenterShare(row)}</td></tr>`).join("")}</tbody>
+    </table></aside>`;
+}
+
 function tenureTable(t) {
   const measures = [
     [t.rent, row => formatCount.format(row.renters)],
     [t.own, row => formatCount.format(row.owners)],
     [t.total, row => formatCount.format(households(row))],
-    [t.share, row => percentRenting(row).toFixed(2) + "%"],
+    [t.share, formatRenterShare],
   ];
   return `<table class="housing-table"><caption>${t.caption}</caption>
     <thead><tr><th scope="col">${t.measure}</th>${observations.map(row => `<th scope="col">${row.year}</th>`).join("")}</tr></thead>
