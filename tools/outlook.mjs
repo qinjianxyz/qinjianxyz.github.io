@@ -149,6 +149,8 @@ const labels = {
     homeIntro: "When I look at an investment, I ask who pays, who keeps the cash, and how much of that outcome the price already assumes.",
     enter: "Read the full outlook", housing: "Read the US housing note",
     mechanism: "How I trace it", indicators: "Two things I track", fact: "What the evidence establishes", unknown: "What I still need to know", counter: "What would change my mind", sources: "Primary sources",
+    noteDates: 'First published <time datetime="2026-11-18">18 November 2026</time> · Updated <time datetime="2026-11-27">27 November 2026</time>',
+    tracking: "Latest check: among U.S. households headed by someone aged 25–34, the renter share rose from 59.57% in 2024 to 60.73% in 2025 (ACS B25007).",
     asof: "27 November 2026", archive: "Five research theses",
     horizon: "I look 5–10 years ahead. Each thesis has a test that could change my view in the next 6–18 months.",
   },
@@ -158,6 +160,8 @@ const labels = {
     homeIntro: "看一笔投资，我先问谁付了钱、谁最后留下现金，再问眼前的价格已经算进了多少。",
     enter: "读完整研究展望", housing: "读美国住房札记",
     mechanism: "我怎么追", indicators: "我跟踪的两个指标", fact: "已有证据", unknown: "我还缺什么证据", counter: "什么会让我改判", sources: "一手资料",
+    noteDates: '首发 <time datetime="2026-11-18">2026 年 11 月 18 日</time> · 更新 <time datetime="2026-11-27">2026 年 11 月 27 日</time>',
+    tracking: "最新核查：25–34 岁户主的美国家庭中，租房比例从 2024 年的 59.57% 升至 2025 年的 60.73%（ACS B25007）。",
     asof: "2026 年 11 月 27 日", archive: "五条研究判断",
     horizon: "我看五到十年的变化，也写下未来六到十八个月，哪些证据会让我改判。",
   },
@@ -202,7 +206,9 @@ export function outlookArchive(lang, local) {
           <p class="thesis-fact"><strong>${c.fact}</strong>${v.fact}</p>
           <p class="thesis-unknown"><strong>${c.unknown}</strong>${v.unknown}</p>
           <p class="research-sources"><strong>${c.sources}</strong>${topic.sources.map(sourceLink).join(" · ")}</p>
-${topic.id === "young-adults" ? `          <p class="thesis-related"><a href="${local(lang, notePath)}">${c.housing} <span aria-hidden="true">→</span></a></p>` : ""}
+${topic.id === "young-adults" ? `          <p class="thesis-dates">${c.noteDates}</p>
+          <p class="thesis-tracking">${c.tracking}</p>
+          <p class="thesis-related"><a href="${local(lang, notePath)}">${c.housing} <span aria-hidden="true">→</span></a></p>` : ""}
         </div></details></article>`;
     }).join("")}${housingSample(lang, local)}</section>`;
 }

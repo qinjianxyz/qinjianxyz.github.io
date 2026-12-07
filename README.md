@@ -67,7 +67,7 @@ These checks do not prove browser rendering, keyboard interactions, accessibilit
 
 The work page distinguishes past engineering experience, internal tools, research prototypes, development prototypes, and internal testing. Preserve these boundaries when editing:
 
-- Anvil Sim is a research prototype. Its retained image is a development preview, not proof of engineering certification or a customer deployment.
+- Anvil Sim is abandoned. Its retained image is a development preview, not proof of engineering certification or a customer deployment.
 - The autonomous vehicle is a past small-scale engineering project. The real hardware photograph does not establish public-road autonomy.
 - Life Garden is a development prototype. Its retained screen contains fictional sample records and does not establish a public release.
 - Enterprise OS is an internal engineering tool.

@@ -133,6 +133,7 @@ function home(l) {
       <p class="eyebrow hero-byline">Ray Qin / RQS</p>
       <h1>${t(l, "我是 Ray Qin，<br>一名有工程背景的<br><em>对冲基金经理。</em>", "I’m Ray Qin, a hedge fund manager with an <em>engineering background.</em>")}</h1>
       <p class="hero-intro">${t(l, '我在 RQS 长期追踪年轻人、退休照护、主权债务、能源与 AI。下面是<a href="#outlook">我正在检验的五个判断</a>。', 'At RQS, I’m testing <a href="#outlook">five theses</a> on young adults, retirement, sovereign debt, energy and AI.')}</p>
+      <p class="hero-position">${t(l, "RQS 是我个人的研究系统，只用来管理我自己的资金，不对外募资、不卖 access、不提供投资建议或咨询。", "RQS is my personal research system for managing my own capital. I don’t raise outside money, sell access, or offer investment advice or consulting.")}</p>
       ${socialActions(l)}
     </div>
     ${board(l)}
@@ -196,7 +197,8 @@ function about(l) {
   return `<section class="about-hero wrap"><div>
     <p class="eyebrow">${t(l, "关于我", "About me")}</p>
     <h1>Ray Qin <span lang="zh-CN">秦剑</span></h1>
-    <p class="lede">${t(l, "我全职做对冲基金管理，也做咨询。", "I work full time as a hedge fund manager and also do consulting work.")}</p>
+    <p class="lede">${t(l, "我全职做对冲基金管理。", "I work full time as a hedge fund manager.")}</p>
+    <p class="about-position">${t(l, "RQS 是我个人的研究系统，只用来管理我自己的资金，不对外募资、不卖 access、不提供投资建议或咨询。", "RQS is my personal research system for managing my own capital. I don’t raise outside money, sell access, or offer investment advice or consulting.")}</p>
     <p>${t(l, "我在北京长大，后来在美国求学、工作。工程训练给我留下一个习惯：看到一个数字，先弄清它量了什么，再决定给它多大分量。", "I grew up in Beijing and later studied and worked in the US. Engineering left me with a habit I still rely on in markets. Before I trust a number, I want to know exactly what it measures.")}</p>
     <a class="text-link" href="${local(l, archivePath)}">${t(l, "我的 RQS 研究", "My RQS research")} →</a>
   </div><figure><img src="/media/education/ray-outdoors.jpg" alt="${t(l, "Ray 在旅途中", "Ray outdoors on a trip")}" width="1400" height="1400"><figcaption>${t(l, "旅途中。", "On a trip.")}</figcaption></figure></section>
@@ -245,8 +247,8 @@ for (const l of ["en", "zh"]) {
     t(l, "工程与实践", "Engineering & projects"),
     t(
       l,
-      "Anvil Sim、自动驾驶、Life Garden、Enterprise OS 与 Pulse：具体工作、工程取舍和已记录的验证范围。",
-      "Selected engineering work: Anvil Sim, autonomous driving, Life Garden, Enterprise OS, and Pulse.",
+      "自动驾驶、Life Garden、Enterprise OS 与 Pulse，以及已放弃的 Anvil Sim：具体工作、工程取舍和已记录的验证范围。",
+      "Selected engineering work: autonomous driving, Life Garden, Enterprise OS, and Pulse — plus Anvil Sim, now abandoned.",
     ),
     work(l),
   );
@@ -269,8 +271,8 @@ for (const l of ["en", "zh"]) {
     t(l, "关于秦剑", "About Ray"),
     t(
       l,
-      "Ray Qin 的投资管理、咨询、软件工程和求学经历，以及署名秦剑的诗画作品。",
-      "Ray Qin’s work in investment management, consulting and engineering, and the poetry and art he signs as Jian Qin.",
+      "Ray Qin 的投资管理、软件工程和求学经历，以及署名秦剑的诗画作品。",
+      "Ray Qin’s work in investment management and engineering, and the poetry and art he signs as Jian Qin.",
     ),
     about(l),
   );
