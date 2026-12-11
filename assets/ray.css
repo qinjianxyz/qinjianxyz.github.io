@@ -2978,3 +2978,8 @@ html[lang="en"] .hero h1 em { font-size: .94em; }
 }
 
 .image-dialog > img { touch-action: pan-y pinch-zoom; }
+
+.prism-project { max-width: 46ch; font-size: 1rem; color: var(--muted); line-height: 1.6; margin: 1rem 0; }
+.prism-project a { color: var(--accent); text-decoration: underline; text-underline-offset: .2em; }
+.case-image-prism-duo { max-width: 28rem; }
+.case-image-prism-duo img { aspect-ratio: 1; object-fit: contain; background-color: #000; }

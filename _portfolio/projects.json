@@ -1,5 +1,58 @@
 [
   {
+    "id": "prism-duo",
+    "name": "Prism Duo",
+    "status": {
+      "zh": "开发中",
+      "en": "In development"
+    },
+    "eyebrow": {
+      "zh": "本机 AI × 开发工具",
+      "en": "On-device AI × developer tools"
+    },
+    "title": {
+      "zh": "让 iPhone 自己改代码、跑测试。",
+      "en": "A coding agent that runs on the iPhone."
+    },
+    "summary": {
+      "zh": "我在做一款原生 iOS 编程工具。用户用自然语言交代任务，手机上的模型读取项目、提出修改，再用实际的测试结果检查改动。",
+      "en": "I’m building a native iOS app that lets me describe a change, review the proposed edit and run the tests on my phone."
+    },
+    "contribution": {
+      "zh": "我把本机语言模型、Swift 工作区和隔离的 JavaScript 运行环境接在一起。模型可以搜索多个文件、读取报错、提出补丁。保存之前，用户能看到改动并决定是否接受。",
+      "en": "I connected an on-device language model to a Swift workspace and an isolated JavaScript interpreter. The agent can search files, read a failing test and propose a patch. I can inspect the change before saving it."
+    },
+    "decision": {
+      "zh": "我希望展开手机就能左边看任务，右边看代码。手机半折放在桌上时，折痕附近的水晶成为语音交互的中心。",
+      "en": "I want the interface to follow how I hold the phone. Unfolded, it places the task beside the editor. On a desk, a crystal at the fold becomes the focus of a voice conversation."
+    },
+    "boundary": {
+      "zh": "开发版已在 iPhone Duo 上完成一次 JavaScript 修错与复测。测试程序在临时目录中批准了修改。应用尚未公开发布。",
+      "en": "A device test on iPhone Duo reproduced a JavaScript failure, proposed a repair and passed the rerun. The test harness approved the edit in a temporary workspace. The app is still in development."
+    },
+    "image": {
+      "src": "/media/projects/prism-duo.png",
+      "alt": {
+        "zh": "Prism Duo 标志，两片棱镜间穿过一道光。",
+        "en": "The Prism Duo mark, two glass facets divided by a line of light."
+      },
+      "caption": {
+        "zh": "Prism Duo · 开发中的品牌标志",
+        "en": "Prism Duo · Identity study"
+      }
+    },
+    "skills": [
+      "SwiftUI",
+      "Metal",
+      "On-device inference",
+      "QuickJS"
+    ],
+    "sourceNote": {
+      "zh": "依据本地原型和真机记录。",
+      "en": "Based on the native prototype and its device tests."
+    }
+  },
+  {
     "id": "anvil-sim",
     "name": "Anvil Sim",
     "status": {
