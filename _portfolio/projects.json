@@ -11,45 +11,54 @@
       "en": "On-device AI × developer tools"
     },
     "title": {
-      "zh": "让 iPhone 自己改代码、跑测试。",
-      "en": "A coding agent that runs on the iPhone."
+      "zh": "手机上的编程助手，能读文件、改代码、跑测试。",
+      "en": "A coding agent that can run its own tests on my phone."
     },
     "summary": {
-      "zh": "我在做一款原生 iOS 编程工具。用户用自然语言交代任务，手机上的模型读取项目、提出修改，再用实际的测试结果检查改动。",
-      "en": "I’m building a native iOS app that lets me describe a change, review the proposed edit and run the tests on my phone."
+      "zh": "我想在没有电脑、也没有网络的时候，照样能改一个小项目。Prism Duo 把本地模型、编辑器和运行环境放进了同一款 iPhone 和 iPad 应用。",
+      "en": "I started Prism Duo to work on small projects away from my computer, even without a connection. The model, editor and interpreters run together on iPhone and iPad."
     },
     "contribution": {
-      "zh": "我把本机语言模型、Swift 工作区和隔离的 JavaScript 运行环境接在一起。模型可以搜索多个文件、读取报错、提出补丁。保存之前，用户能看到改动并决定是否接受。",
-      "en": "I connected an on-device language model to a Swift workspace and an isolated JavaScript interpreter. The agent can search files, read a failing test and propose a patch. I can inspect the change before saving it."
+      "zh": "我用 Swift 把本地模型接到项目文件和测试工具上。助手读取报错、提出修改。我看过差异并同意保存后，它可以再次运行代码。工作区支持 JavaScript、部分 Python 3，以及 HTML 和 CSS 的本地预览。",
+      "en": "I built the Swift workspace that connects the model to project files and tests. The agent reads an error and proposes an edit. I review the diff, approve the save and see what happens on the next run. The workspace supports JavaScript, a Python 3 subset and local HTML previews."
     },
     "decision": {
-      "zh": "我希望展开手机就能左边看任务，右边看代码。手机半折放在桌上时，折痕附近的水晶成为语音交互的中心。",
-      "en": "I want the interface to follow how I hold the phone. Unfolded, it places the task beside the editor. On a desk, a crystal at the fold becomes the focus of a voice conversation."
+      "zh": "展开 Duo，左边看助手做了什么，右边核对源码和运行结果。半折放在桌上，水晶出现在折痕处，切到语音交互。普通手机可以切换面板。即使内存不足以加载模型，用户也能继续编辑、运行和导出文件。",
+      "en": "I put the agent beside the editor on an unfolded Duo. Fold it on a desk and a crystal at the hinge becomes the focus of voice mode. Smaller screens switch panes. If memory runs low, the editor, interpreters and export still work without the model."
     },
     "boundary": {
-      "zh": "开发版已在 iPhone Duo 上完成一次 JavaScript 修错与复测。测试程序在临时目录中批准了修改。应用尚未公开发布。",
-      "en": "A device test on iPhone Duo reproduced a JavaScript failure, proposed a repair and passed the rerun. The test harness approved the edit in a temporary workspace. The app is still in development."
+      "zh": "我在同一台 iPhone Duo 上用 20 道固定任务各测了三轮。Standard 每轮完成 20 道，Compact 每轮完成 7 道。测试程序自动批准修改，另用独立检查验证结果。这组测试还不能预测新项目或其他机型的表现。",
+      "en": "I ran the same 20 tasks three times per model on one iPhone Duo. Standard finished 20 each round. Compact finished seven. The harness approved edits and independent checks verified the results. New projects and other devices may behave differently."
     },
     "image": {
-      "src": "/media/projects/prism-duo.png",
+      "src": "/media/projects/prism-workspace.png",
       "alt": {
-        "zh": "Prism Duo 标志，两片棱镜间穿过一道光。",
-        "en": "The Prism Duo mark, two glass facets divided by a line of light."
+        "zh": "iPhone Duo 左栏显示助手先读取文件，再保存和运行 total.py。右栏显示计算 390 × 12 + 59 的 Python 代码。",
+        "en": "The left pane shows a rejected edit, a file read and a successful run. The right pane shows total.py calculating 390 × 12 + 59."
       },
       "caption": {
-        "zh": "Prism Duo · 开发中的品牌标志",
-        "en": "Prism Duo · Identity study"
+        "zh": "iPhone Duo 开发版实测。重启应用后，助手从项目对话中找回了奖金数额 59，算出合计 4,739。",
+        "en": "iPhone Duo development build. After a relaunch, the agent recovered the bonus of 59 from the project conversation and calculated 4,739."
       }
     },
     "skills": [
       "SwiftUI",
       "Metal",
       "On-device inference",
-      "QuickJS"
+      "QuickJS",
+      "WebKit"
     ],
     "sourceNote": {
-      "zh": "依据本地原型和真机记录。",
-      "en": "Based on the native prototype and its device tests."
+      "zh": "开发版记录与 2026 年 12 月 12 日的真机测试。",
+      "en": "Development build and physical device tests from December 12, 2026."
+    },
+    "links": {
+      "site": {
+        "en": "https://prism-duo-web.pages.dev/",
+        "zh": "https://prism-duo-web.pages.dev/"
+      },
+      "research": "https://prism-duo-web.pages.dev/research/#devices",
+      "example": "https://prism-duo-web.pages.dev/products/#afterglow"
     }
   },
   {

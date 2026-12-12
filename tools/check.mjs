@@ -342,6 +342,13 @@ for (const prefix of ['', 'zh/']) {
   }
   const workPage = prefix + 'work.html';
   const workHTML = (await document(workPage)).html;
+  const prism = workHTML.match(/<article\b[^>]*id="prism-duo"[^>]*>([\s\S]*?)<\/article>/)?.[1] ?? '';
+  const prismBase = 'https://prism-duo-web.pages.dev/';
+  for (const href of [prismBase,prismBase+'products/#afterglow',prismBase+'research/#devices']) {
+    if (!linksIn(prism).includes(href)) fail(workPage,'missing Prism Duo link '+href);
+  }
+  if (!prism.includes('/media/projects/prism-workspace.png') || !prism.includes('Compact') || !prism.includes('Standard')) fail(workPage,'missing Prism Duo capture or model limits');
+  if (prism.includes('apps.apple.com')) fail(workPage,'unverified Prism Duo store link');
   const lens = workHTML.match(/<article\b[^>]*id="lens-duo"[^>]*>([\s\S]*?)<\/article>/)?.[1] ?? '';
   const lensLinks = linksIn(lens);
   if (!linksIn(workHTML).includes('#lens-duo') || !lens.includes('/media/projects/lens-duo.webp')) fail(workPage, 'missing Lens Duo navigation or screen');

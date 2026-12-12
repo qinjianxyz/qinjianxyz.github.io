@@ -2981,8 +2981,9 @@ html[lang="en"] .hero h1 em { font-size: .94em; }
 
 .app-projects { max-width: 46ch; font-size: 1rem; color: var(--muted); line-height: 1.6; margin: 1rem 0; }
 .app-projects a { color: var(--accent); text-decoration: underline; text-underline-offset: .2em; }
-.case-image-prism-duo { max-width: 28rem; }
-.case-image-prism-duo img { aspect-ratio: 1; object-fit: contain; background-color: #000; }
+.case-image-prism-duo { width: 100%; }
+.case-image-prism-duo img { aspect-ratio: 2852 / 2006; object-fit: contain; background-color: #0c0d14; }
+.case-image-prism-duo .enlarge-label { bottom: 18%; right: 4%; }
 
 .app-projects a { white-space: nowrap; }
 .product-links { display: flex; align-items: center; gap: 4px 20px; flex-wrap: wrap; margin-top: 20px; }
