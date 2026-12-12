@@ -72,16 +72,16 @@
       "en": "Two cameras catch the same jump, but start recording at different times. Pick the frame in each clip where the feet leave the ground, then watch both angles together in slow motion."
     },
     "contribution": {
-      "zh": "我让两段视频共用一条时间轴。左右两边的画面能分别缩放和移动。选好片段和速度，就能导出一条并排的无声 MP4。",
-      "en": "I built a shared timeline for the two clips and independent framing controls for each side. Choose the interval and playback speed to save the comparison as a single, silent MP4."
+      "zh": "两个机位离人有远有近。我把取景和播放分开设计，先分别移动、缩放两边的画面，让人物看起来一样大，再用一条时间轴控制两段视频。",
+      "en": "One camera is often closer than the other. I separated framing from playback so you can pan and zoom each view to match the size of the subject, then play both clips on a shared timeline."
     },
     "decision": {
-      "zh": "我希望放大细节时还能看见全图。拖动照片上的选框，旁边的视图就会跟着放大。看视频时也可以固定一帧，逐帧比较动作的变化。",
-      "en": "I wanted to keep the whole photo in view while inspecting a detail. Move the selection in one pane and the other follows at higher magnification. For video, pin a frame and step through the motion beside it."
+      "zh": "放大照片时，我常会忘记自己正在看哪个位置。所以我把全图留在一边，另一边跟着选框显示细节。看视频时，可以固定一帧作为参照，在另一边逐帧往前或往后看。",
+      "en": "When I zoom in on a photo, I often lose track of where I am. I kept the full image in one pane and put the selected detail in the other. With video, I can hold one frame still and step through the motion beside it."
     },
     "boundary": {
-      "zh": "支持 iOS 18 或 iPadOS 18 及以上版本。照片和视频都在设备上处理，无需账号。一次购买，无订阅。",
-      "en": "Runs on iPhone and iPad with iOS 18 or iPadOS 18 and later. Photos and videos stay on your device. One purchase, no account or subscription."
+      "zh": "普通 iPhone 和 iPad 都能用，需 iOS 18 或 iPadOS 18 及以上版本。Duo 还可随折叠角度调整放大倍数。媒体在本机处理。美国区一次购买 0.99 美元，无需账号或订阅。",
+      "en": "Works on iPhone and iPad from iOS 18 and iPadOS 18. On iPhone Duo, folding can also control zoom. Media stays on the device. $0.99 once in the US, with no account or subscription."
     },
     "image": {
       "src": "/media/projects/lens-duo.webp",
