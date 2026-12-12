@@ -2979,7 +2979,19 @@ html[lang="en"] .hero h1 em { font-size: .94em; }
 
 .image-dialog > img { touch-action: pan-y pinch-zoom; }
 
-.prism-project { max-width: 46ch; font-size: 1rem; color: var(--muted); line-height: 1.6; margin: 1rem 0; }
-.prism-project a { color: var(--accent); text-decoration: underline; text-underline-offset: .2em; }
+.app-projects { max-width: 46ch; font-size: 1rem; color: var(--muted); line-height: 1.6; margin: 1rem 0; }
+.app-projects a { color: var(--accent); text-decoration: underline; text-underline-offset: .2em; }
 .case-image-prism-duo { max-width: 28rem; }
 .case-image-prism-duo img { aspect-ratio: 1; object-fit: contain; background-color: #000; }
+
+.app-projects a { white-space: nowrap; }
+.product-links { display: flex; align-items: center; gap: 4px 20px; flex-wrap: wrap; margin-top: 20px; }
+.product-links a { min-height: 44px; gap: 7px; }
+.product-links .button { padding: 10px 15px; }
+.case-image-lens-duo .enlarge-label { bottom: auto; top: 13%; right: 4%; }
+@media (max-width: 1150px) {
+  .product-links { margin-top: 14px; justify-content: space-between; max-width: 26rem; gap: 4px 12px; }
+  .product-links .button { width: 100%; }
+
+  .case-image-lens-duo { width: 100%; }
+}

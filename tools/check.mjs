@@ -334,6 +334,20 @@ for (const prefix of ['', 'zh/']) {
   const archiveURL = `/${prefix}${archivePath}`;
   const noteURL = `/${prefix}${notePath}`;
   const linksIn = markup => parse(markup).tags.filter(tag => tag.name === 'a').map(tag => tag.attrs.get('href'));
+  const productSite = `https://lens-duo-web.pages.dev/${prefix}`;
+  for (const [file, lensLink] of [[homeFile, productSite], [prefix + 'about.html', `/${prefix}work.html#lens-duo`]]) {
+    const intro = requireOne(file, classContents((await document(file)).html, 'app-projects'), 'app introduction');
+    const links = linksIn(intro?.inner ?? '');
+    if (!links.includes(lensLink) || !links.includes(`/${prefix}work.html#prism-duo`)) fail(file, 'both app links must use the current language');
+  }
+  const workPage = prefix + 'work.html';
+  const workHTML = (await document(workPage)).html;
+  const lens = workHTML.match(/<article\b[^>]*id="lens-duo"[^>]*>([\s\S]*?)<\/article>/)?.[1] ?? '';
+  const lensLinks = linksIn(lens);
+  if (!linksIn(workHTML).includes('#lens-duo') || !lens.includes('/media/projects/lens-duo.webp')) fail(workPage, 'missing Lens Duo navigation or screen');
+  for (const href of [productSite, productSite + '#film', 'https://apps.apple.com/app/id6845858015']) {
+    if (!lensLinks.includes(href)) fail(workPage, 'missing Lens Duo destination ' + href);
+  }
   for (const className of ['desktop-nav', 'mobile-menu']) {
     const nav = requireOne(homeFile, classContents(home.html, className), className);
     if (nav && linksIn(nav.inner)[0] !== archiveURL) fail(homeFile, `${className} should open with the public research archive`);

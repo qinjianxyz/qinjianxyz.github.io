@@ -53,6 +53,65 @@
     }
   },
   {
+    "id": "lens-duo",
+    "name": "Lens Duo",
+    "status": {
+      "zh": "已在 App Store 上架",
+      "en": "On the App Store"
+    },
+    "eyebrow": {
+      "zh": "iPhone 与 iPad · 照片与视频",
+      "en": "iPhone & iPad · Photo & video"
+    },
+    "title": {
+      "zh": "两次拍摄，对齐同一瞬间。",
+      "en": "Two takes, one moment."
+    },
+    "summary": {
+      "zh": "两个机位拍同一次跳跃，开拍时间却不同。在两段视频里各选中双脚离地的那一帧，就能同步慢放，从两个角度看清动作。",
+      "en": "Two cameras catch the same jump, but start recording at different times. Pick the frame in each clip where the feet leave the ground, then watch both angles together in slow motion."
+    },
+    "contribution": {
+      "zh": "我让两段视频共用一条时间轴。左右两边的画面能分别缩放和移动。选好片段和速度，就能导出一条并排的无声 MP4。",
+      "en": "I built a shared timeline for the two clips and independent framing controls for each side. Choose the interval and playback speed to save the comparison as a single, silent MP4."
+    },
+    "decision": {
+      "zh": "我希望放大细节时还能看见全图。拖动照片上的选框，旁边的视图就会跟着放大。看视频时也可以固定一帧，逐帧比较动作的变化。",
+      "en": "I wanted to keep the whole photo in view while inspecting a detail. Move the selection in one pane and the other follows at higher magnification. For video, pin a frame and step through the motion beside it."
+    },
+    "boundary": {
+      "zh": "支持 iOS 18 或 iPadOS 18 及以上版本。照片和视频都在设备上处理，无需账号。一次购买，无订阅。",
+      "en": "Runs on iPhone and iPad with iOS 18 or iPadOS 18 and later. Photos and videos stay on your device. One purchase, no account or subscription."
+    },
+    "image": {
+      "src": "/media/projects/lens-duo.webp",
+      "alt": {
+        "zh": "Lens Duo 左侧显示完整的玛瑙纹理和白色选框，右侧显示放大两倍的蓝绿色与橙色条纹。",
+        "en": "Lens Duo shows an agate on the left and a 2× view of the selected teal and orange bands on the right."
+      },
+      "caption": {
+        "zh": "Lens Duo · 在展开的 iPhone Duo 上查看玛瑙纹理",
+        "en": "Lens Duo · Exploring agate bands on an unfolded iPhone Duo"
+      }
+    },
+    "skills": [
+      "SwiftUI",
+      "AVFoundation",
+      "Core Image"
+    ],
+    "links": {
+      "site": {
+        "zh": "https://lens-duo-web.pages.dev/zh/",
+        "en": "https://lens-duo-web.pages.dev/"
+      },
+      "store": "https://apps.apple.com/app/id6845858015"
+    },
+    "sourceNote": {
+      "zh": "来自 Lens Duo 1.0 的公开演示。",
+      "en": "From the public Lens Duo 1.0 walkthrough."
+    }
+  },
+  {
     "id": "anvil-sim",
     "name": "Anvil Sim",
     "status": {

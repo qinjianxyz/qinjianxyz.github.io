@@ -127,6 +127,16 @@ function articleLink(l, a, i, feature = false) {
   const topics = a.slug === "ai-bitcoin-and-the-right-to-choose" ? t(l,"AI · BITCOIN · 选择","AI · BITCOIN · CHOICE") : a.slug === "rules-without-rulers" ? t(l,"密码学 · 规则","CRYPTOGRAPHY · RULES") : t(l,"制度 · 判断 · 不确定性","INSTITUTIONS · JUDGMENT · UNCERTAINTY");
   return `<a class="writing-row${feature ? " writing-feature" : ""}" href="${local(l, `writing/${a.slug}.html`)}"><span class="writing-index">${String(i+1).padStart(2,"0")}</span><div><div class="article-kicker">${topics}</div><h3 lang="${l === "zh" && a.translations?.zh ? "zh-CN" : "en"}">${esc(title)}</h3>${l === "zh" && a.translations?.zh ? `<p class="article-original-title" lang="en">${esc(a.title)}</p>` : ""}${feature ? `<blockquote lang="${l==='zh'?'zh-CN':'en'}">${t(l,'“人的价值，从来不等同于他的工业价值。”','“Human value was never identical to industrial value.”')}</blockquote>` : ""}<p>${esc(a.summary[l])}</p><span class="article-date"><time datetime="${a.publishedAt}">${a.publishedAt.slice(0, 10).replaceAll("-", " / ")}</time><span>${a.readMinutes} ${t(l, "分钟 · 附英文原文", "min read · English original")}</span></span></div><span class="article-arrow" aria-hidden="true">↗</span></a>`;
 }
+function appIntro(l, home = false) {
+  const project = (id) => local(l, 'work.html') + '#' + id;
+  const lens = projects.find(p => p.id === 'lens-duo');
+  const prismLink = `<a href="${project('prism-duo')}">Prism Duo</a>`;
+  const lensLink = `<a href="${home ? esc(lens.links.site[l]) : project(lens.id)}">Lens Duo</a>`;
+  return `<p class="app-projects">${t(l,
+    `我创办了 ${prismLink}，正在做一款在 iPhone 本地运行的编程助手。我还开发了 ${lensLink}，用来放大照片细节、逐帧对比视频。`,
+    `I founded ${prismLink} to build a coding agent that runs on the iPhone. I also built ${lensLink} to inspect photos and compare videos frame by frame.`
+  )}</p>`;
+}
 function home(l) {
   return `<section class="hero wrap">
     <div class="hero-copy">
@@ -134,7 +144,7 @@ function home(l) {
       <h1>${t(l, "我是 Ray Qin，<br>一名有工程背景的<br><em>对冲基金经理。</em>", "I’m Ray Qin, a hedge fund manager with an <em>engineering background.</em>")}</h1>
       <p class="hero-intro">${t(l, '我在 RQS 长期追踪年轻人、退休照护、主权债务、能源与 AI。下面是<a href="#outlook">我正在检验的五个判断</a>。', 'At RQS, I’m testing <a href="#outlook">five theses</a> on young adults, retirement, sovereign debt, energy and AI.')}</p>
       <p class="hero-position">${t(l, "RQS 是我个人的研究系统，只用来管理我自己的资金，不对外募资、不卖 access、不提供投资建议或咨询。", "RQS is my personal research system for managing my own capital. I don’t raise outside money, sell access, or offer investment advice or consulting.")}</p>
-      <p class="prism-project">${t(l, '我也是 <a href="'+local(l,'work.html')+'#prism-duo">Prism Duo</a> 的创始人，正在做一款直接在 iPhone 上运行的编程助手。', 'I’m also the founder of <a href="'+local(l,'work.html')+'#prism-duo">Prism Duo</a>, a coding agent I’m building to run on the iPhone.')}</p>
+      ${appIntro(l, true)}
       ${socialActions(l)}
     </div>
     ${board(l)}
@@ -148,6 +158,7 @@ function home(l) {
 }
 const imageDimensions = {
   "prism-duo": [1254, 1254],
+  "lens-duo": [1460, 1027],
   "anvil-sim": [1000, 562],
   "autonomous-vehicle": [1400, 1050],
   "life-garden": [1206, 2622],
@@ -157,8 +168,17 @@ function imageButton(l, p) {
   if (!p.image) return "";
   return `<figure class="case-image case-image-${p.id}"><button class="image-button" data-image="${p.image.src}" data-caption="${esc(p.image.caption[l])}" aria-label="${t(l, "放大", "Enlarge ") + p.name}"><img src="${p.image.src}" alt="${esc(p.image.alt[l])}" width="${imageDimensions[p.id][0]}" height="${imageDimensions[p.id][1]}" loading="lazy"><span class="enlarge-label">${t(l, "查看大图", "View full image")} ${arrow}</span></button><figcaption>${esc(p.image.caption[l])}</figcaption></figure>`;
 }
+function productLinks(l, p) {
+  if (!p.links) return "";
+  const site = esc(p.links.site[l]);
+  return `<div class="product-links">
+    <a class="button" href="${esc(p.links.store)}">${t(l, "在 App Store 查看", "View on the App Store")} ${arrow}</a>
+    <a class="text-link" href="${site}">${t(l, "产品官网", "Product site")} ${arrow}</a>
+    <a class="text-link" href="${site}#film">${t(l, "观看 29 秒演示", "Watch the 29s demo")} ${arrow}</a>
+  </div>`;
+}
 function work(l) {
-  return `<section class="page-intro wrap"><p class="eyebrow">${t(l, "工程与实践", "Engineering & projects")}</p><h1>${t(l, "项目与实验", "Projects & experiments")}</h1><div class="intro-split"><p class="lede">${t(l, "机械工程与数学–计算机科学的背景，让我习惯在软件、硬件和现实约束之间来回思考。", "My background in mechanical engineering and mathematics–computer science keeps me moving between software, hardware, and the constraints of the real world.")}</p><p>${t(l, "我曾在 ZipRecruiter 担任高级软件工程师。以下是我过去的工程项目，所列阶段和限制对应当时的版本。", "I previously worked as a senior software engineer at ZipRecruiter. These notes document earlier projects, their design decisions and the limits of the versions shown.")}</p></div></section><section class="professional-work wrap"><div class="professional-heading"><p class="eyebrow">${t(l, "职业经历 / ZipRecruiter", "Professional work / ZipRecruiter")}</p><h2>${t(l, "在 ZipRecruiter 的工程工作", "Engineering at ZipRecruiter")}</h2></div><div class="professional-columns"><article><h3>${t(l, "认证系统", "Authentication systems")}</h3><p>${t(l, "参与注册与认证系统的重构，开发共享的 React/Next.js 与 Go/gRPC 服务，支持验证码和自动登录，并推动多个产品团队采用。", "Worked on rebuilding registration and authentication with shared React/Next.js and Go/gRPC services for one-time codes and automatic login across product teams.")}</p></article><article><h3>${t(l, "推荐与检索", "Recommendations & retrieval")}</h3><p>${t(l, "为职位与候选人推荐构建基于嵌入向量的检索流程，把相似度搜索、混合检索和过滤接入具体产品功能。", "Built embedding-based retrieval for job and candidate recommendations, bringing similarity search, hybrid retrieval, and filtering into product features.")}</p></article></div></section><nav class="project-nav wrap" aria-label="${t(l, "跳到项目", "Jump to project")}">${projects.map((p) => `<a href="#${p.id}">${p.name}</a>`).join("")}</nav><div class="work-cases wrap">${projects.map((p, i) => `<article class="work-case${p.image ? "" : " text-case"}" id="${p.id}"><div class="case-top"><p class="case-number">0${i + 1} / ${esc(p.eyebrow[l])}</p><span class="status">${esc(p.status[l])}</span></div><div class="case-grid"><div class="case-heading"><h2>${esc(p.name)}</h2><h3>${esc(p.title[l])}</h3><p class="case-summary">${esc(p.summary[l])}</p></div>${imageButton(l, p)}<div class="case-content"><div class="case-detail"><h4>${t(l, "我的工作", "The work")}</h4><p>${esc(p.contribution[l])}</p><h4>${t(l, "设计取舍", "Design decision")}</h4><p>${esc(p.decision[l])}</p></div><p class="case-boundary"><span>${t(l, "当时的验证范围", "Scope of this version")}</span>${esc(p.boundary[l])}</p><ul class="skill-list" aria-label="${t(l, "相关技术", "Related technologies")}">${p.skills.map((s) => `<li>${esc(s)}</li>`).join("")}</ul></div></div></article>`).join("")}</div>`;
+  return `<section class="page-intro wrap"><p class="eyebrow">${t(l, "工程与实践", "Engineering & projects")}</p><h1>${t(l, "项目与实验", "Projects & experiments")}</h1><div class="intro-split"><p class="lede">${t(l, "机械工程与数学–计算机科学的背景，让我习惯在软件、硬件和现实约束之间来回思考。", "My background in mechanical engineering and mathematics–computer science keeps me moving between software, hardware, and the constraints of the real world.")}</p><p>${t(l, "我曾在 ZipRecruiter 担任高级软件工程师。这里记录了我正在做的产品和过去的工程项目。", "I previously worked as a senior software engineer at ZipRecruiter. These notes cover my current apps and earlier engineering projects.")}</p></div></section><section class="professional-work wrap"><div class="professional-heading"><p class="eyebrow">${t(l, "职业经历 / ZipRecruiter", "Professional work / ZipRecruiter")}</p><h2>${t(l, "在 ZipRecruiter 的工程工作", "Engineering at ZipRecruiter")}</h2></div><div class="professional-columns"><article><h3>${t(l, "认证系统", "Authentication systems")}</h3><p>${t(l, "参与注册与认证系统的重构，开发共享的 React/Next.js 与 Go/gRPC 服务，支持验证码和自动登录，并推动多个产品团队采用。", "Worked on rebuilding registration and authentication with shared React/Next.js and Go/gRPC services for one-time codes and automatic login across product teams.")}</p></article><article><h3>${t(l, "推荐与检索", "Recommendations & retrieval")}</h3><p>${t(l, "为职位与候选人推荐构建基于嵌入向量的检索流程，把相似度搜索、混合检索和过滤接入具体产品功能。", "Built embedding-based retrieval for job and candidate recommendations, bringing similarity search, hybrid retrieval, and filtering into product features.")}</p></article></div></section><nav class="project-nav wrap" aria-label="${t(l, "跳到项目", "Jump to project")}">${projects.map((p) => `<a href="#${p.id}">${p.name}</a>`).join("")}</nav><div class="work-cases wrap">${projects.map((p, i) => `<article class="work-case${p.image ? "" : " text-case"}" id="${p.id}"><div class="case-top"><p class="case-number">0${i + 1} / ${esc(p.eyebrow[l])}</p><span class="status">${esc(p.status[l])}</span></div><div class="case-grid"><div class="case-heading"><h2>${esc(p.name)}</h2><h3>${esc(p.title[l])}</h3><p class="case-summary">${esc(p.summary[l])}</p>${productLinks(l, p)}</div>${imageButton(l, p)}<div class="case-content"><div class="case-detail"><h4>${t(l, "我的工作", "The work")}</h4><p>${esc(p.contribution[l])}</p><h4>${t(l, "设计取舍", "Design decision")}</h4><p>${esc(p.decision[l])}</p></div><p class="case-boundary"><span>${p.links ? t(l, "使用条件", "Availability") : t(l, "当时的验证范围", "Scope of this version")}</span>${esc(p.boundary[l])}</p><ul class="skill-list" aria-label="${t(l, "相关技术", "Related technologies")}">${p.skills.map((s) => `<li>${esc(s)}</li>`).join("")}</ul></div></div></article>`).join("")}</div>`;
 }
 function writing(l) {
   return `<section class="page-intro writing-intro wrap"><p class="eyebrow">${t(l, "文章与思考", "Writing & ideas")}</p><h1>${t(l, "精选文章", "Selected essays")}</h1><p class="lede">${t(l, "我写技术、Bitcoin 和制度，也关心它们怎样影响一个人的生活与选择。写作帮我理清思路，公开讨论让我检验自己的判断。", "I write about technology, Bitcoin, and institutions, and how they shape our lives and choices. Writing helps me clarify an idea; discussing it in public helps me test it.")}</p><div class="writing-topics"><span>${t(l,"技术","Technology")}</span><span>Bitcoin</span><span>${t(l, "制度与自主性", "Institutions & autonomy")}</span><span>${t(l, "真实生活", "Everyday life")}</span></div></section><section class="writing-list wrap" aria-label="${t(l, "精选文章", "Selected essays")}">${articles.map((a, i) => articleLink(l, a, i, i === 0)).join("")}</section><section class="writing-footnote wrap"><p>${t(l, "这里是精选文章。日常想法、讨论和还没想明白的问题，我会继续发在 X 上。", "These are selected essays. I share shorter observations, conversations, and open questions on X.")}</p><a class="text-link" href="https://x.com/rayq_ai">@rayq_ai ${arrow}</a></section>`;
@@ -201,7 +221,7 @@ function about(l) {
     <h1>Ray Qin <span lang="zh-CN">秦剑</span></h1>
     <p class="lede">${t(l, "我全职做对冲基金管理。", "I work full time as a hedge fund manager.")}</p>
     <p class="about-position">${t(l, "RQS 是我个人的研究系统，只用来管理我自己的资金，不对外募资、不卖 access、不提供投资建议或咨询。", "RQS is my personal research system for managing my own capital. I don’t raise outside money, sell access, or offer investment advice or consulting.")}</p>
-      <p class="prism-project">${t(l, '我也是 <a href="'+local(l,'work.html')+'#prism-duo">Prism Duo</a> 的创始人，正在做一款直接在 iPhone 上运行的编程助手。', 'I’m also the founder of <a href="'+local(l,'work.html')+'#prism-duo">Prism Duo</a>, a coding agent I’m building to run on the iPhone.')}</p>
+    ${appIntro(l)}
     <p>${t(l, "我在北京长大，后来在美国求学、工作。工程训练给我留下一个习惯：看到一个数字，先弄清它量了什么，再决定给它多大分量。", "I grew up in Beijing and later studied and worked in the US. Engineering left me with a habit I still rely on in markets. Before I trust a number, I want to know exactly what it measures.")}</p>
     <a class="text-link" href="${local(l, archivePath)}">${t(l, "我的 RQS 研究", "My RQS research")} →</a>
   </div><figure><img src="/media/education/ray-outdoors.jpg" alt="${t(l, "Ray 在旅途中", "Ray outdoors on a trip")}" width="1400" height="1400"><figcaption>${t(l, "旅途中。", "On a trip.")}</figcaption></figure></section>
