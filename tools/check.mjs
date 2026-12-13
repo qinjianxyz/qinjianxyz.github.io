@@ -353,13 +353,17 @@ for (const prefix of ['', 'zh/']) {
   const lens = workHTML.match(/<article\b[^>]*id="lens-duo"[^>]*>([\s\S]*?)<\/article>/)?.[1] ?? '';
   const lensLinks = linksIn(lens);
   if (!linksIn(workHTML).includes('#lens-duo') || !lens.includes('/media/projects/lens-duo.webp')) fail(workPage, 'missing Lens Duo navigation or screen');
+  const pair = requireOne(workPage, classContents(lens, 'lens-photos'), 'Lens Duo photo comparison');
+  for (const asset of ['chelsea-a.png', 'chelsea-b.png', 'lens-duo-credit.txt']) {
+    if (!pair?.inner.includes('/media/projects/' + asset)) fail(workPage, 'missing Lens Duo example ' + asset);
+  }
   const sample = requireOne(workPage, classContents(lens, 'lens-study'), 'Lens Duo replay');
   if (!sample?.inner.includes('<video controls playsinline muted preload="none"')) fail(workPage, 'the silent replay needs on-demand playback and native controls');
   for (const file of ['lens-duo-compare.mp4', 'lens-duo-impact.webp']) {
     const src = 'media/projects/' + file;
     if (!sample?.inner.includes('/' + src) || !(await stat(resolve(root, src))).size) fail(workPage, 'missing Lens Duo replay asset ' + file);
   }
-  for (const href of [productSite, productSite + '#film', productSite + '#try', 'https://apps.apple.com/app/id6845858015']) {
+  for (const href of [productSite, productSite + '#film', productSite + '#try', productSite + '#photos', 'https://apps.apple.com/app/id6845858015']) {
     if (!lensLinks.includes(href)) fail(workPage, 'missing Lens Duo destination ' + href);
   }
   for (const className of ['desktop-nav', 'mobile-menu']) {

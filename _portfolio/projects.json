@@ -85,12 +85,12 @@
       "en": "One camera is often closer than the other. I separated framing from playback so you can pan and zoom each view to match the size of the subject, then play both clips on a shared timeline."
     },
     "decision": {
-      "zh": "放大照片时，我常会忘记自己正在看哪个位置。所以我把全图留在一边，另一边跟着选框显示细节。看视频时，可以固定一帧作为参照，在另一边逐帧往前或往后看。",
-      "en": "When I zoom in on a photo, I often lose track of where I am. I kept the full image in one pane and put the selected detail in the other. With video, I can hold one frame still and step through the motion beside it."
+      "zh": "放大时保留全图，调色时保留原图，分析视频时保留参考帧。三个操作都沿用一个设计原则，让人不用靠记忆去比较。",
+      "en": "I keep one view steady while the other changes. It holds the full photo when you zoom, the original when you edit and a reference frame when you step through a video."
     },
     "boundary": {
-      "zh": "普通 iPhone 和 iPad 都能用，需 iOS 18 或 iPadOS 18 及以上版本。Duo 还可随折叠角度调整放大倍数。媒体在本机处理。美国区一次购买 0.99 美元，无需账号或订阅。",
-      "en": "Works on iPhone and iPad from iOS 18 and iPadOS 18. On iPhone Duo, folding can also control zoom. Media stays on the device. $0.99 once in the US, with no account or subscription."
+      "zh": "支持 iOS 18 和 iPadOS 18 及以上版本，普通 iPhone 也能用。处理在设备上完成。中国大陆 ¥8，美国 $0.99，一次购买，无需账号或订阅。",
+      "en": "Runs on iPhone and iPad with iOS 18 or iPadOS 18 and later. Media stays on the device. One purchase in 175 storefronts, including $0.99 in the US and ¥8 in mainland China. No account or subscription."
     },
     "image": {
       "src": "/media/projects/lens-duo.webp",
@@ -116,8 +116,8 @@
       "store": "https://apps.apple.com/app/id6845858015"
     },
     "sourceNote": {
-      "zh": "来自 Lens Duo 1.0 的公开演示。",
-      "en": "From the public Lens Duo 1.0 walkthrough."
+      "zh": "来自 Lens Duo 的演示与预先处理的猫眼对比样片。",
+      "en": "Lens Duo walkthrough and a prepared pair of sample photos."
     }
   },
   {

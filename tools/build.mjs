@@ -198,6 +198,22 @@ function lensStudy(l, p) {
       </video>
       <figcaption>${t(l, "Lens Duo 直接导出 · ¼ 倍速 · 无声 MP4", "Exported from Lens Duo · ¼ speed · Silent MP4")}</figcaption>
     </figure>
+  </section>
+  <section class="lens-photos" aria-labelledby="lens-photo-example">
+    <div>
+      <p class="case-number">Lens Duo 1.1 · PNG</p>
+      <h3 id="lens-photo-example">${t(l, "改了哪里？", "What changed?")}</h3>
+      <p>${t(l, "对比这两张照片时，我会把猫的眼睛放大，再看胡须和毛发有没有跟着变。两张样片已经预先处理好。用 Lens Duo 联动缩放，就能同时看见同一个位置。", "Look at the eyes, then the whiskers. I use these two prepared photos to check which details changed. Linked zoom in Lens Duo keeps both views on the same part of the face.")}</p>
+      <p>${t(l, "1.1 版还能调整照片和视频单帧的亮度、对比度、色彩和色温，把完整画面另存为 PNG。", "Version 1.1 also lets you adjust light, contrast, color and warmth in a photo or a paused frame, then save a separate PNG.")}</p>
+      <a class="text-link" href="${esc(p.links.site[l])}#photos">${t(l, "拖动分界线，对比猫眼", "Try the photo comparison")} ${arrow}</a>
+    </div>
+    <figure>
+      <div class="lens-pair">
+        <img width="451" height="300" loading="lazy" src="/media/projects/chelsea-a.png" alt="${t(l, "金色眼睛的虎斑猫", "Tabby cat with golden eyes")}">
+        <img width="451" height="300" loading="lazy" src="/media/projects/chelsea-b.png" alt="${t(l, "同一只猫的蓝眼睛版本", "The same tabby with blue eyes")}">
+      </div>
+      <figcaption>${t(l, "预先制作的对比样片，商店版不含 AI 改色。", "Prepared examples. AI recoloring is separate from the purchase.")} <a href="/media/projects/lens-duo-credit.txt">Chelsea · CC0</a></figcaption>
+    </figure>
   </section>`;
 }
 function work(l) {
