@@ -15,12 +15,12 @@
       "en": "A coding agent that can run its own tests on my phone."
     },
     "summary": {
-      "zh": "我想在没有电脑、也没有网络的时候，照样能改一个小项目。Prism Duo 把本地模型、编辑器和运行环境放进了同一款 iPhone 和 iPad 应用。",
-      "en": "I started Prism Duo to work on small projects away from my computer, even without a connection. The model, editor and interpreters run together on iPhone and iPad."
+      "zh": "离开电脑、断开网络后，我仍然想随手改一个小项目。Prism Duo 在 iPhone 和 iPad 上运行模型和代码。美国区计划一次买断 $0.99，无需注册或订阅。",
+      "en": "I wanted to fix a bug away from my computer, even without a connection. Prism Duo runs the model and the code on iPhone and iPad. I’ve set the US launch price at $0.99, paid once. No account or subscription."
     },
     "contribution": {
-      "zh": "我用 Swift 把本地模型接到项目文件和测试工具上。助手读取报错、提出修改。我看过差异并同意保存后，它可以再次运行代码。工作区支持 JavaScript、部分 Python 3，以及 HTML 和 CSS 的本地预览。",
-      "en": "I built the Swift workspace that connects the model to project files and tests. The agent reads an error and proposes an edit. I review the diff, approve the save and see what happens on the next run. The workspace supports JavaScript, a Python 3 subset and local HTML previews."
+      "zh": "我用 Swift 把本地模型接到项目文件和测试工具上。助手读取失败的测试，提出修改。我核对差异后批准保存，再看修复后的代码能否通过测试。工作区支持 JavaScript、部分 Python 3，以及 HTML 和 CSS 的本地预览。",
+      "en": "I built the Swift workspace that connects the model to project files and tests. The agent reads an error and proposes an edit. I review the diff, approve the save and see what happens on the next run. I can run JavaScript, try a subset of Python 3 or preview HTML and CSS in the same project."
     },
     "decision": {
       "zh": "展开 Duo，左边看助手做了什么，右边核对源码和运行结果。半折放在桌上，水晶出现在折痕处，切到语音交互。普通手机可以切换面板。即使内存不足以加载模型，用户也能继续编辑、运行和导出文件。",
@@ -55,7 +55,7 @@
     "links": {
       "site": {
         "en": "https://prism-duo-web.pages.dev/",
-        "zh": "https://prism-duo-web.pages.dev/"
+        "zh": "https://prism-duo-web.pages.dev/zh/"
       },
       "research": "https://prism-duo-web.pages.dev/research/#devices",
       "example": "https://prism-duo-web.pages.dev/products/#afterglow"
