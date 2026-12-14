@@ -64,6 +64,7 @@
   {
     "id": "lens-duo",
     "name": "Lens Duo",
+    "version": "1.2",
     "status": {
       "zh": "已在 App Store 上架",
       "en": "On the App Store"
@@ -89,8 +90,8 @@
       "en": "I keep one view steady while the other changes. It holds the full photo when you zoom, the original when you edit and a reference frame when you step through a video."
     },
     "boundary": {
-      "zh": "支持 iOS 18 和 iPadOS 18 及以上版本，普通 iPhone 也能用。处理在设备上完成。中国大陆 ¥8，美国 $0.99，一次购买，无需账号或订阅。",
-      "en": "Runs on iPhone and iPad with iOS 18 or iPadOS 18 and later. Media stays on the device. One purchase in 175 storefronts, including $0.99 in the US and ¥8 in mainland China. No account or subscription."
+      "zh": "支持 9 种语言，适用于 iOS 18 或 iPadOS 18 及以上版本，普通 iPhone 也能用。照片和视频都在设备上处理。中国大陆 ¥8，美国 $0.99，一次购买，无需账号或订阅。",
+      "en": "Available in nine languages on iPhone and iPad with iOS 18 or iPadOS 18 and later. Photos and videos stay on your device. Pay once in 175 storefronts, including $0.99 in the US and ¥8 in mainland China. No account or subscription."
     },
     "image": {
       "src": "/media/projects/lens-duo.webp",
@@ -116,8 +117,8 @@
       "store": "https://apps.apple.com/app/id6845858015"
     },
     "sourceNote": {
-      "zh": "来自 Lens Duo 的演示与预先处理的猫眼对比样片。",
-      "en": "Lens Duo walkthrough and a prepared pair of sample photos."
+      "zh": "Lens Duo 内置演示与预先调色的猫眼对比样片。",
+      "en": "Lens Duo walkthrough and the built-in pair of prepared cat photos."
     }
   },
   {

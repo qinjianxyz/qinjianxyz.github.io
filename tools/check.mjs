@@ -338,6 +338,7 @@ for (const prefix of ['', 'zh/']) {
   for (const [file, lensLink] of [[homeFile, productSite], [prefix + 'about.html', `/${prefix}work.html#lens-duo`]]) {
     const intro = requireOne(file, classContents((await document(file)).html, 'app-projects'), 'app introduction');
     const links = linksIn(intro?.inner ?? '');
+    if (!intro?.inner.includes('Lens Duo 1.2')) fail(file, 'missing current Lens Duo version');
     if (!links.includes(lensLink) || !links.includes(`/${prefix}work.html#prism-duo`)) fail(file, 'both app links must use the current language');
   }
   const workPage = prefix + 'work.html';
@@ -352,6 +353,10 @@ for (const prefix of ['', 'zh/']) {
   if (prism.includes('apps.apple.com')) fail(workPage,'unverified Prism Duo store link');
   const lens = workHTML.match(/<article\b[^>]*id="lens-duo"[^>]*>([\s\S]*?)<\/article>/)?.[1] ?? '';
   const lensLinks = linksIn(lens);
+  for (const detail of ['Lens Duo 1.2', prefix ? '体验照片对比' : 'Try photo demo', prefix ? '9 种语言' : 'nine languages']) {
+    if (!lens.includes(detail)) fail(workPage, 'missing Lens Duo release detail ' + detail);
+  }
+  if (/Lens Duo 1[.]1|Version 1[.]1|1[.]1 版/.test(lens)) fail(workPage, 'obsolete Lens Duo release copy');
   if (!linksIn(workHTML).includes('#lens-duo') || !lens.includes('/media/projects/lens-duo.webp')) fail(workPage, 'missing Lens Duo navigation or screen');
   const pair = requireOne(workPage, classContents(lens, 'lens-photos'), 'Lens Duo photo comparison');
   for (const asset of ['chelsea-a.png', 'chelsea-b.png', 'lens-duo-credit.txt']) {
