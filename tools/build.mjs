@@ -132,9 +132,10 @@ function appIntro(l, home = false) {
   const lens = projects.find(p => p.id === 'lens-duo');
   const prismLink = `<a href="${project('prism-duo')}">Prism Duo</a>`;
   const lensLink = `<a href="${home ? esc(lens.links.site[l]) : project(lens.id)}">Lens Duo ${esc(lens.version)}</a>`;
+  const labLink = `<a href="${esc(lens.links.site[l])}lab/">${t(l, "AI 实验室", "AI Lab")}</a>`;
   return `<p class="app-projects">${t(l,
-    `我创办了 ${prismLink}，正在开发一款能在 iPhone 和 iPad 上离线改代码、跑测试的编程助手。我开发的另一款应用 ${lensLink} 已支持 9 种语言。你可以一边看全图一边放大细节，也可以把两段视频对齐，导出并排慢放的短片。`,
-    `I founded ${prismLink} to build a local agent that edits code and runs tests on iPhone and iPad. My other app, ${lensLink}, is available in nine languages. You can zoom in without losing sight of the full photo or sync two videos for a side-by-side replay.`
+    `我创办了 ${prismLink}，正在开发一款能在 iPhone 和 iPad 上离线改代码、跑测试的编程助手。我还做了 ${lensLink}。修照片或视频单帧时，原片始终在旁边。应用已支持 9 种语言。我在 ${labLink} 里研究如何让模型在手机上按一句话修图，同时保留你没要求改动的细节。`,
+    `I founded ${prismLink} to build a local agent that edits code and runs tests on iPhone and iPad. I also built ${lensLink}, available in nine languages. It keeps the original beside your edit, even for a single video frame. In its ${labLink}, I’m testing how to edit a photo in words while leaving the rest of the image alone.`
   )}</p>`;
 }
 function home(l) {
@@ -184,10 +185,27 @@ function productLinks(l, p) {
 }
 function lensStudy(l, p) {
   if (p.id !== "lens-duo") return "";
-  return `<section class="lens-study" aria-labelledby="lens-example">
+  return `<section class="lens-photos" aria-labelledby="lens-photo-example">
+    <div>
+      <p class="case-number">Lens Duo ${esc(p.version)} · ${t(l, "AI 实验室与内置样片", "AI Lab and the sample photos")}</p>
+      <h3 id="lens-photo-example">${t(l, "眼睛变蓝了，胡须呢？", "Blue eyes. Same whiskers?")}</h3>
+      <p>${t(l, "我让一台 iPhone Duo 把猫的虹膜改成天蓝色，保留瞳孔、反光和毛发。我更关心的其实是胡须。放大对照发现，选定的胡须区域里，6,960 个像素都和原图一致。", "I asked a model running on an iPhone Duo to turn just the cat’s irises sky blue. I was more interested in the whiskers. In the patch I checked, all 6,960 pixels matched the original.")}</p>
+      <p>${t(l, "这张蓝眼猫来自本机 AI 实验。商店版内置了两张图，点“对比” → “体验照片对比”就能一起放大。我的目标是让你用一句话提出修改，再从原片刷回想保留的细节。", "The blue eyes came from an on-device experiment. Choose Compare → Try photo demo in Lens Duo to inspect the finished pair. My goal is to let you describe a change, then brush back any details you want to keep from the original.")}</p>
+      <a class="text-link" href="${esc(p.links.site[l])}lab/">${t(l, "去 AI 实验室逐处检查", "Inspect the pixels in AI Lab")} ${arrow}</a><br>
+      <a class="text-link" href="${esc(p.links.site[l])}#photos">${t(l, "拖动分界线，对比猫眼", "Try the photo comparison")} ${arrow}</a>
+    </div>
+    <figure>
+      <div class="lens-pair">
+        <img width="451" height="300" loading="lazy" src="/media/projects/chelsea-a.png" alt="${t(l, "金色眼睛的虎斑猫", "Tabby cat with golden eyes")}">
+        <img width="451" height="300" loading="lazy" src="/media/projects/chelsea-b.png" alt="${t(l, "同一只猫的蓝眼睛版本", "The same tabby with blue eyes")}">
+      </div>
+      <figcaption>${t(l, "Lens Duo 1.2 供你对比成片，不含 AI 修图。", "Lens Duo 1.2 includes the sample pair. AI editing is still in development.")} <a href="/media/projects/lens-duo-credit.txt">Chelsea · CC0</a></figcaption>
+    </figure>
+  </section>
+  <section class="lens-study" aria-labelledby="lens-example">
     <div>
       <p class="case-number">${t(l, "应用内置样片 · 8 秒", "Built-in example · 8 seconds")}</p>
-      <h3 id="lens-example">${t(l, "从哪一帧算起？", "Where does a replay start?")}</h3>
+      <h3 id="lens-example">${t(l, "球杆在第几帧碰到球？", "Which frame counts as impact?")}</h3>
       <p>${t(l, "我用两段动画来演示怎么对齐。左边第 2 秒击球，右边第 3 秒击球。把两次击球都标为零点，就能看清两个人挥杆的节奏有什么不同。", "I made two animated clips to show how alignment works. The club meets the ball at 2 seconds on the left and 3 seconds on the right. Setting both hits to time zero makes the difference in tempo easy to see.")}</p>
       <p>${t(l, "我在击球前后各取一秒，用四分之一倍速导出。试着停在第 4 秒，两边的球杆会同时触球。", "I kept one second on either side of contact and exported at quarter speed. Pause at 4 seconds to see both clubs meet the ball.")}</p>
       <a class="text-link" href="${esc(p.links.site[l])}#try">${t(l, "去官网逐帧查看", "Step through the replay frame by frame")} ${arrow}</a>
@@ -197,22 +215,6 @@ function lensStudy(l, p) {
         <source src="/media/projects/lens-duo-compare.mp4" type="video/mp4">
       </video>
       <figcaption>${t(l, "Lens Duo 直接导出 · ¼ 倍速 · 无声 MP4", "Exported from Lens Duo · ¼ speed · Silent MP4")}</figcaption>
-    </figure>
-  </section>
-  <section class="lens-photos" aria-labelledby="lens-photo-example">
-    <div>
-      <p class="case-number">Lens Duo ${esc(p.version)} · ${t(l, "内置照片演示", "Built-in photo demo")}</p>
-      <h3 id="lens-photo-example">${t(l, "改了哪里？", "What changed?")}</h3>
-      <p>${t(l, "在初始的玛瑙画面轻点“对比” → “体验照片对比”，就能打开这两张内置样片。双指放大，两边会一起缩放。先看猫眼的颜色，再看看胡须和毛发有没有变化。", "From the opening agate image, choose Compare → Try photo demo. Pinch to zoom in on both photos together. Look at the eyes, then check the whiskers. What stayed the same?")}</p>
-      <p>${t(l, "你也可以调整照片或视频单帧的亮度、对比度、色彩和色温，把完整画面另存为 PNG，保留原片。", "Adjust light, contrast, color and warmth in a photo or paused video frame. Save the full image as a PNG and keep the original.")}</p>
-      <a class="text-link" href="${esc(p.links.site[l])}#photos">${t(l, "拖动分界线，对比猫眼", "Try the photo comparison")} ${arrow}</a>
-    </div>
-    <figure>
-      <div class="lens-pair">
-        <img width="451" height="300" loading="lazy" src="/media/projects/chelsea-a.png" alt="${t(l, "金色眼睛的虎斑猫", "Tabby cat with golden eyes")}">
-        <img width="451" height="300" loading="lazy" src="/media/projects/chelsea-b.png" alt="${t(l, "同一只猫的蓝眼睛版本", "The same tabby with blue eyes")}">
-      </div>
-      <figcaption>${t(l, "猫眼颜色已预先调整。Lens Duo 不含 AI 改色功能。", "The eye color was edited in advance. Lens Duo doesn’t include AI recoloring.")} <a href="/media/projects/lens-duo-credit.txt">Chelsea · CC0</a></figcaption>
     </figure>
   </section>`;
 }

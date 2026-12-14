@@ -339,7 +339,7 @@ for (const prefix of ['', 'zh/']) {
     const intro = requireOne(file, classContents((await document(file)).html, 'app-projects'), 'app introduction');
     const links = linksIn(intro?.inner ?? '');
     if (!intro?.inner.includes('Lens Duo 1.2')) fail(file, 'missing current Lens Duo version');
-    if (!links.includes(lensLink) || !links.includes(`/${prefix}work.html#prism-duo`)) fail(file, 'both app links must use the current language');
+    if (!links.includes(lensLink) || !links.includes(productSite + 'lab/') || !links.includes(`/${prefix}work.html#prism-duo`)) fail(file, 'both app links must use the current language');
   }
   const workPage = prefix + 'work.html';
   const workHTML = (await document(workPage)).html;
@@ -368,7 +368,7 @@ for (const prefix of ['', 'zh/']) {
     const src = 'media/projects/' + file;
     if (!sample?.inner.includes('/' + src) || !(await stat(resolve(root, src))).size) fail(workPage, 'missing Lens Duo replay asset ' + file);
   }
-  for (const href of [productSite, productSite + '#film', productSite + '#try', productSite + '#photos', 'https://apps.apple.com/app/id6845858015']) {
+  for (const href of [productSite, productSite + '#film', productSite + '#try', productSite + '#photos', productSite + 'lab/', 'https://apps.apple.com/app/id6845858015']) {
     if (!lensLinks.includes(href)) fail(workPage, 'missing Lens Duo destination ' + href);
   }
   for (const className of ['desktop-nav', 'mobile-menu']) {

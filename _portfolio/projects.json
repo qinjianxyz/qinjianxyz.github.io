@@ -74,20 +74,20 @@
       "en": "iPhone & iPad · Photo & video"
     },
     "title": {
-      "zh": "两次拍摄，对齐同一瞬间。",
-      "en": "Two takes, one moment."
+      "zh": "修图时，原片就在旁边。",
+      "en": "Keep the original in sight."
     },
     "summary": {
-      "zh": "两个机位拍同一次跳跃，开拍时间却不同。在两段视频里各选中双脚离地的那一帧，就能同步慢放，从两个角度看清动作。",
-      "en": "Two cameras catch the same jump, but start recording at different times. Pick the frame in each clip where the feet leave the ground, then watch both angles together in slow motion."
+      "zh": "我想看清一张照片改了哪里，却总得在两张图之间来回切换。于是我给 Lens Duo 做了两个联动的视图。双指放大一次，就能同时检查修改前后的同一处细节。",
+      "en": "When I flip between a photo and an edit, I end up trying to remember tiny details. I built Lens Duo so I could pinch once and see the same patch of both images at the same scale."
     },
     "contribution": {
-      "zh": "两个机位离人有远有近。我把取景和播放分开设计，先分别移动、缩放两边的画面，让人物看起来一样大，再用一条时间轴控制两段视频。",
-      "en": "One camera is often closer than the other. I separated framing from playback so you can pan and zoom each view to match the size of the subject, then play both clips on a shared timeline."
+      "zh": "我把两个视图用在了照片和视频上。可以停在大家都笑的那一帧，对照原图调色，存成一张 PNG。也可以用起跳或击球的瞬间对齐两段视频，导出一支并排慢放的短片。",
+      "en": "I carried that idea into video. I can stop on the frame where everyone is smiling, adjust the color beside the original and save a PNG. For two takes, I can line up a single instant and export a side-by-side replay in slow motion."
     },
     "decision": {
-      "zh": "放大时保留全图，调色时保留原图，分析视频时保留参考帧。三个操作都沿用一个设计原则，让人不用靠记忆去比较。",
-      "en": "I keep one view steady while the other changes. It holds the full photo when you zoom, the original when you edit and a reference frame when you step through a video."
+      "zh": "一边放原片，一边看修改。竖屏时上下排列，横屏时并排，iPhone Duo 还可以用开合角度缩放。我的下一步是在手机上用自然语言修图，让你能随时从原片刷回不该改动的细节。",
+      "en": "The views stack on an ordinary iPhone and sit side by side in landscape. On iPhone Duo the hinge can control zoom. In my AI Lab experiments, I’m using that second view to check whether an on-device model left the rest of the photo alone."
     },
     "boundary": {
       "zh": "支持 9 种语言，适用于 iOS 18 或 iPadOS 18 及以上版本，普通 iPhone 也能用。照片和视频都在设备上处理。中国大陆 ¥8，美国 $0.99，一次购买，无需账号或订阅。",
@@ -117,8 +117,8 @@
       "store": "https://apps.apple.com/app/id6845858015"
     },
     "sourceNote": {
-      "zh": "Lens Duo 内置演示与预先调色的猫眼对比样片。",
-      "en": "Lens Duo walkthrough and the built-in pair of prepared cat photos."
+      "zh": "Lens Duo 内置对照样片与导出视频。猫眼改色来自单独的本机实验。",
+      "en": "Lens Duo sample photos and exported replay. The blue eyes came from a separate on-device experiment."
     }
   },
   {
