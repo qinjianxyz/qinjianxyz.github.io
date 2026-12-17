@@ -133,18 +133,28 @@ function appIntro(l, home = false) {
   const prismLink = `<a href="${project('prism-duo')}">Prism Duo</a>`;
   const lensLink = `<a href="${home ? esc(lens.links.site[l]) : project(lens.id)}">Lens Duo ${esc(lens.version)}</a>`;
   const labLink = `<a href="${esc(lens.links.site[l])}lab/">${t(l, "AI 实验室", "AI Lab")}</a>`;
-  return `<p class="app-projects">${t(l,
-    `我创办了 ${prismLink}，正在开发一款能在 iPhone 和 iPad 上离线改代码、跑测试的编程助手。我还做了 ${lensLink}。修照片或视频单帧时，原片始终在旁边。应用已支持 9 种语言。我在 ${labLink} 里研究如何让模型在手机上按一句话修图，同时保留你没要求改动的细节。`,
-    `I founded ${prismLink} to build a local agent that edits code and runs tests on iPhone and iPad. I also built ${lensLink}, available in nine languages. It keeps the original beside your edit, even for a single video frame. In its ${labLink}, I’m testing how to edit a photo in words while leaving the rest of the image alone.`
-  )}</p>`;
+  const prism = t(l,
+    `我创办了 ${prismLink}，让 iPhone 和 iPad 离线也能调试代码。测试失败时，设备上的 AI 助手提出修改，我逐行核对，再跑一次测试。`,
+    `I founded ${prismLink} to debug software offline on iPhone and iPad. When a test fails, a local AI agent proposes a fix. I review the changes line by line and rerun the test.`
+  );
+  const comparison = home ? t(l,
+    `我做 ${lensLink}，是为了让照片和视频也能像代码一样并排比对。我可以把两次挥杆对齐到击球那一帧，同步回放，也可以对着原图逐处检查${labLink}里的修图结果。`,
+    `I wanted the same side-by-side view for photos and video, so I built ${lensLink}. I can sync two golf swings at impact or check an ${labLink} edit against the original, pixel by pixel.`
+  ) : t(l,
+    `我做的 ${lensLink} 能把原片和修改后的照片同步放大，也能把两段视频对齐到击球的那一帧，并排慢放。我在${labLink}里用同样的办法检查模型有没有动到不该改的细节。`,
+    `I built ${lensLink} to compare the same detail in a photo before and after an edit. I can also line up two golf swings at the frame of impact and replay them side by side. In my ${labLink}, I use the photo comparison to spot changes I never asked for.`
+  );
+  return `<div class="app-projects"><p>${prism}</p><p>${comparison}</p></div>`;
 }
 function home(l) {
   return `<section class="hero wrap">
     <div class="hero-copy">
       <p class="eyebrow hero-byline">Ray Qin / RQS</p>
       <h1>${t(l, "我是 Ray Qin，<br>一名有工程背景的<br><em>对冲基金经理。</em>", "I’m Ray Qin, a hedge fund manager with an <em>engineering background.</em>")}</h1>
-      <p class="hero-intro">${t(l, '我在 RQS 长期追踪年轻人、退休照护、主权债务、能源与 AI。下面是<a href="#outlook">我正在检验的五个判断</a>。', 'At RQS, I’m testing <a href="#outlook">five theses</a> on young adults, retirement, sovereign debt, energy and AI.')}</p>
-      <p class="hero-position">${t(l, "RQS 是我个人的研究系统，只用来管理我自己的资金，不对外募资、不卖 access、不提供投资建议或咨询。", "RQS is my personal research system for managing my own capital. I don’t raise outside money, sell access, or offer investment advice or consulting.")}</p>
+      <p class="hero-intro">${t(l,
+        `我管理自己的资金，也承接<a href="${local(l, 'about.html')}#consulting">咨询项目</a>。我搭建了个人研究系统 RQS，持续检验关于年轻人独立生活、退休照护、主权债务、能源和 AI 的<a href="#outlook">五个判断</a>。`,
+        `I manage my own capital and take on <a href="${local(l, 'about.html')}#consulting">consulting projects</a>. I built RQS, my research system, to test <a href="#outlook">five theses</a> on young adults, retirement, sovereign debt, energy and AI.`
+      )}</p>
       ${appIntro(l, true)}
       ${socialActions(l)}
     </div>
@@ -260,8 +270,8 @@ function about(l) {
   return `<section class="about-hero wrap"><div>
     <p class="eyebrow">${t(l, "关于我", "About me")}</p>
     <h1>Ray Qin <span lang="zh-CN">秦剑</span></h1>
-    <p class="lede">${t(l, "我全职做对冲基金管理。", "I work full time as a hedge fund manager.")}</p>
-    <p class="about-position">${t(l, "RQS 是我个人的研究系统，只用来管理我自己的资金，不对外募资、不卖 access、不提供投资建议或咨询。", "RQS is my personal research system for managing my own capital. I don’t raise outside money, sell access, or offer investment advice or consulting.")}</p>
+    <p class="lede" id="consulting">${t(l, '我全职做对冲基金管理，也承接<a href="https://t.me/rayq_ai">咨询项目</a>。', 'I work full time as a hedge fund manager and also take on <a href="https://t.me/rayq_ai">consulting projects</a>.')}</p>
+    <p class="about-position">${t(l, "我搭建了 RQS，用它研究如何投资自己的资金。我不对外募资，不出售 RQS 的使用权，也不提供投资建议。", "I built RQS to guide how I invest my own capital. I don’t raise outside money, sell access to RQS, or offer investment advice.")}</p>
     ${appIntro(l)}
     <p>${t(l, "我在北京长大，后来在美国求学、工作。工程训练给我留下一个习惯：看到一个数字，先弄清它量了什么，再决定给它多大分量。", "I grew up in Beijing and later studied and worked in the US. Engineering left me with a habit I still rely on in markets. Before I trust a number, I want to know exactly what it measures.")}</p>
     <a class="text-link" href="${local(l, archivePath)}">${t(l, "我的 RQS 研究", "My RQS research")} →</a>
