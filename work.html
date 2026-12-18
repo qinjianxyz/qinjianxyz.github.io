@@ -3,7 +3,7 @@
     <meta property="og:site_name" content="Ray Qin">
     <meta name="twitter:card" content="summary_large_image"><meta name="twitter:creator" content="@rayq_ai">
     <meta name="twitter:image" content="https://qinjianxyz.github.io/media/education/autonomous-car.jpg"><meta name="twitter:image:alt" content="The project vehicle with a camera, compute board, wiring, and control hardware mounted on its chassis">
-    <link rel="stylesheet" href="/assets/ray.css"><link rel="stylesheet" href="/assets/projects.css"><script src="/assets/ray.js" defer></script><script src="/assets/projects.js" defer></script><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Engineering projects & collaboration","url":"https://qinjianxyz.github.io/work.html","inLanguage":"en"}</script></head><body id="top" class="page-work"><a class="skip-link" href="#main">Skip to content</a>
+    <link rel="stylesheet" href="/assets/ray.css"><link rel="stylesheet" href="/assets/projects.css"><script src="/assets/ray.js" defer></script><script src="/assets/projects.js" defer></script><script src="/assets/sales.js" defer></script><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Engineering projects & collaboration","url":"https://qinjianxyz.github.io/work.html","inLanguage":"en"}</script></head><body id="top" class="page-work"><a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header"><div class="wrap header-inner">
       <a class="wordmark" href="/" aria-label="Ray Qin · Home"><img src="/assets/mark.svg" width="32" height="32" alt="">Ray Qin</a>
       <nav class="desktop-nav" aria-label="Main navigation"><a href="/outlook.html">RQS Research</a><a href="/work.html" aria-current="page">Projects</a><a href="/writing.html">Writing</a><a href="/art.html">Poetry & Art</a><a href="/about.html">About</a></nav>
@@ -40,14 +40,14 @@
       data-gallery="car" aria-label="View full image · The project vehicle with a camera, compute board, wiring, and control hardware mounted on its chassis">
     <img src="/media/education/autonomous-car.jpg" alt="The project vehicle with a camera, compute board, wiring, and control hardware mounted on its chassis" width="1400" height="1050"
       fetchpriority="high" data-fallback="/media/education/autonomous-car-640.jpg">
-    <span class="part-pin" aria-hidden="true"><span>01</span></span><span class="part-pin" aria-hidden="true"><span>02</span></span><span class="part-pin" aria-hidden="true"><span>03</span></span><span class="enlarge-label">View full image <span aria-hidden="true">↗</span></span></a>
+    <span class="part-pin" aria-hidden="true"><span data-pin="01"></span></span><span class="part-pin" aria-hidden="true"><span data-pin="02"></span></span><span class="part-pin" aria-hidden="true"><span data-pin="03"></span></span><span class="enlarge-label">View full image <span aria-hidden="true">↗</span></span></a>
     <figcaption>The camera sits above the front wheels, with the computer at the back.</figcaption>
   </figure></div><div class="project-view" id="car-hardware"><figure class="vehicle-photo">
     <a class="image-button" href="/media/projects/car.jpeg" data-image="/media/projects/car.jpeg" data-caption="A second setup, with the camera on a yellow mount above the front axle."
       data-gallery="car" aria-label="View full image · A second track setup with a yellow camera mount, exposed wiring, a Jetson board and the front wheels raised off the table.">
     <img src="/media/projects/car.jpeg" alt="A second track setup with a yellow camera mount, exposed wiring, a Jetson board and the front wheels raised off the table." width="1000" height="977"
       loading="lazy" >
-    <span class="part-pin" aria-hidden="true"><span>01</span></span><span class="part-pin" aria-hidden="true"><span>02</span></span><span class="part-pin" aria-hidden="true"><span>03</span></span><span class="enlarge-label">View full image <span aria-hidden="true">↗</span></span></a>
+    <span class="part-pin" aria-hidden="true"><span data-pin="01"></span></span><span class="part-pin" aria-hidden="true"><span data-pin="02"></span></span><span class="part-pin" aria-hidden="true"><span data-pin="03"></span></span><span class="enlarge-label">View full image <span aria-hidden="true">↗</span></span></a>
     <figcaption>A second setup, with the camera on a yellow mount above the front axle.</figcaption>
   </figure></div>
   </div>
@@ -77,22 +77,88 @@
     </div>
   </section>
     <div class="app-studies wrap"><article class="app-case" id="prism-duo">
-    <div><p class="eyebrow">On-device coding</p>
-      <h2>Prism Duo</h2><p class="app-lead">I founded Prism Duo so I could fix a bug away from my desk, even offline. An agent on my iPhone or iPad reads the code, proposes an edit and reruns the test. I decide what to keep.</p><div class="product-links"><a class="text-link" href="https://prism-duo-web.pages.dev/">Visit Prism Duo <span aria-hidden="true">↗</span></a>
-       <a class="text-link" href="https://prism-duo-web.pages.dev/products/#afterglow">Sample project <span aria-hidden="true">↗</span></a></div></div>
-    <figure class="prism-example"><a class="image-button" href="/media/projects/prism-workspace.png" data-image="/media/projects/prism-workspace.png" data-caption="iPhone Duo development build. After a relaunch, the agent recovered the bonus of 59 from the project conversation and calculated 4,739."
+    <div><p class="eyebrow">Local AI for iPhone and iPad</p>
+      <h2>Prism Duo</h2><p class="app-lead">I asked my iPhone, “How many items did I sell this week?” It wrote a program, hit a missing module and rewrote the code. To get next week’s total, I just swapped in a new file.</p><p class="prism-offer">Keep the program. Run it as often as you like. The AI and code work offline. Planned US price of $0.99, paid once. No account, cloud drive or usage fees.</p>
+      <div class="product-links"><a class="text-link" href="https://prism-duo-web.pages.dev/">Visit Prism Duo <span aria-hidden="true">↗</span></a>
+       <a class="text-link" href="https://prism-duo-web.pages.dev/examples/closeout/?lang=en">Try a receipt with refunds <span aria-hidden="true">↗</span></a></div></div>
+    <div class="prism-showcase"><div class="project-views">
+    <div class="view-options" aria-label="Prism Duo examples" hidden>
+      <button type="button" id="show-prism-tally" aria-controls="prism-tally">Try it</button><button type="button" id="show-prism-weekly" aria-controls="prism-weekly">Device test</button><button type="button" id="show-prism-voice" aria-controls="prism-voice">Voice</button><button type="button" id="show-prism-screen" aria-controls="prism-screen">Workspace</button>
+    </div>
+    <div class="project-view" id="prism-tally"><figure class="prism-demo">
+    <div class="prism-sheet" data-sales>
+      <div class="sheet-head"><span>Try your own numbers</span><code>sales.csv</code></div>
+      <label class="sheet-row">
+        <span class="sheet-key">Rice</span>
+        <span aria-hidden="true" class="sheet-track"><span style="width:100%"></span></span>
+        <input type="text" inputmode="numeric" maxlength="6" autocomplete="off" spellcheck="false" required pattern="[0-9]{1,6}" readonly value="318" data-key="rice" data-next="318" aria-describedby="sales-help">
+      </label><label class="sheet-row">
+        <span class="sheet-key">Tea</span>
+        <span aria-hidden="true" class="sheet-track"><span style="width:53.459119496855344%"></span></span>
+        <input type="text" inputmode="numeric" maxlength="6" autocomplete="off" spellcheck="false" required pattern="[0-9]{1,6}" readonly value="170" data-key="tea" data-next="260" aria-describedby="sales-help">
+      </label><label class="sheet-row">
+        <span class="sheet-key">Coffee</span>
+        <span aria-hidden="true" class="sheet-track"><span style="width:39.308176100628934%"></span></span>
+        <input type="text" inputmode="numeric" maxlength="6" autocomplete="off" spellcheck="false" required pattern="[0-9]{1,6}" readonly value="125" data-key="coffee" data-next="125" aria-describedby="sales-help">
+      </label>
+      <div class="sheet-sum"><span>Units sold</span><output aria-label="Units sold" aria-live="polite">613</output></div>
+      <div class="sheet-delta" id="sales-change" data-delta hidden></div>
+      <div class="sheet-actions" hidden>
+        <button type="button" data-next-table>Next Friday</button>
+        <button type="button" data-reset>Reset</button>
+        <button type="button" data-save>Save CSV</button>
+      </div>
+      <span id="sales-help" hidden>Enter a whole number from 0 to 999999 in each row.</span>
+    </div>
+    <figcaption>A browser calculator with sample data. No AI runs here. See Device test for the phone results. <a href="https://prism-duo-web.pages.dev/products/#weekly-units">Get the project <span aria-hidden="true">↗</span></a></figcaption>
+  </figure></div><div class="project-view" id="prism-weekly"><section class="prism-note">
+    <p class="eyebrow">iPhone Duo development test · December 11, 2026</p>
+    <h3>The second run is the test.</h3>
+    <dl><div><dt>Original table</dt><dd>613</dd></div><div><dt>New table</dt><dd>703</dd></div></dl>
+    <p>The first script tried to use a Python module the phone didn’t have. The agent read the error, rewrote the script and counted 613 items. I wanted to know whether it would work on a file the model had never seen. The same script returned 703. Both totals matched an independent calculation.</p><small>The phone was online. Test software approved the edits. The practice project uses fresh code and data.</small>
+    <a class="text-link" href="https://prism-duo-web.pages.dev/research/#devices">Device tests <span aria-hidden="true">↗</span></a>
+  </section></div><div class="project-view" id="prism-voice"><section class="prism-note">
+    <p class="eyebrow">Recorded audio · December 13, 2026</p>
+    <h3>One cup of tea in three languages.</h3>
+    <figure class="prism-stage">
+      <video controls playsinline muted preload="none" width="600" height="600" src="/media/projects/crystal.mp4"
+        poster="/media/projects/crystal.jpg" aria-label="An amber crystal turns above ripples of light, surrounded by blue and gold sparks"></video>
+      <figcaption>Voice crystal · 6 seconds · Silent Mac render using the app’s graphics.</figcaption>
+    </figure>
+    <blockquote><span lang="zh">茉莉花茶</span> <i aria-hidden="true">→</i> <span lang="en">Jasmine tea</span></blockquote>
+    <p>I also tested whether the phone could follow a conversation across languages. I used three recordings. The first named a favorite tea in Mandarin. After a question in Spanish, I asked in English which tea it was. The reply was “jasmine tea.”</p>
+    <small>One connected Duo processed the clips locally. The test bypassed the microphone.</small>
+    <a class="text-link" href="https://prism-duo-web.pages.dev/research/#context">Read the voice test <span aria-hidden="true">↗</span></a>
+  </section></div><div class="project-view" id="prism-screen"><figure class="prism-example"><a class="image-button" href="/media/projects/prism-workspace.png" data-image="/media/projects/prism-workspace.png" data-caption="iPhone Duo development build. After a relaunch, the agent recovered the bonus of 59 from the project conversation and calculated 4,739."
        aria-label="View full image · The left pane shows a rejected edit, a file read and a successful run. The right pane shows total.py calculating 390 × 12 + 59.">
     <img src="/media/projects/prism-workspace.png" alt="The left pane shows a rejected edit, a file read and a successful run. The right pane shows total.py calculating 390 × 12 + 59." width="2852" height="2006"
       loading="lazy" >
-    <span class="enlarge-label">View full image <span aria-hidden="true">↗</span></span></a>
-        <figcaption>The first edit was rejected. The agent read the file, saved the change and ran the code. The result was 390 × 12 + 59 = 4,739.</figcaption></figure>
+    <span class="enlarge-label">View full image <span aria-hidden="true">↗</span></span></a><figcaption>iPhone Duo development build. After a relaunch, the agent recovered the bonus of 59 from the project conversation and calculated 4,739.</figcaption></figure></div>
+  </div><section class="prism-model">
+    <h3>How capable is the AI?</h3>
+    <p>In the publisher’s tests, the original 4B model came close to GPT-OSS-20B at following instructions. The larger model was stronger at coding. The phone runs a compressed version.</p>
+    <table>
+      <caption>Published model scores</caption>
+      <thead><tr><th scope="col">Task</th><th scope="col">Qwen3.5-4B</th><th scope="col">GPT-OSS-20B</th></tr></thead>
+      <tbody><tr><th scope="row">Instructions<span>IFEval</span></th><td>89.8</td><td>88.2</td></tr><tr><th scope="row">Coding<span>LiveCodeBench v6</span></th><td>55.8</td><td>74.6</td></tr></tbody>
+    </table>
+    <div class="product-links"><a class="text-link" href="https://huggingface.co/Qwen/Qwen3.5-4B#benchmark-results">Published scores <span aria-hidden="true">↗</span></a>
+       <a class="text-link" href="https://prism-duo-web.pages.dev/research/#ability">Phone results <span aria-hidden="true">↗</span></a></div>
+  </section></div>
     <details class="case-notes" id="prism-duo-tests">
-      <summary>Offline use & device tests</summary>
-      <div class="case-content"><p>Submitted for App Review. Prism Duo runs the model and the code on iPhone and iPad. I’ve set the US launch price at $0.99, paid once. No account or subscription.</p><p>I built the Swift workspace that connects the model to project files and tests. The agent reads an error and proposes an edit. I review the diff, approve the save and see what happens on the next run. I can run JavaScript, try a subset of Python 3 or preview HTML and CSS in the same project.</p><p>I ran the same 20 tasks three times per model on one iPhone Duo. Standard finished 20 each round. Compact finished seven. The harness approved edits and independent checks verified the results. New projects and other devices may behave differently.</p>
-       <a class="text-link" href="https://prism-duo-web.pages.dev/research/#devices">Device tests <span aria-hidden="true">↗</span></a></div>
+      <summary>Model, device requirements & pricing</summary>
+      <div class="case-content"><p>Submitted for App Review. You can export the source to Files.</p>
+       <p>I connected an on-device model to a Swift workspace. It can read a project, propose a change and try another approach after a runtime error. You review the change before saving. The workspace runs JavaScript, a Python 3 subset and local web previews.</p><p>On an iPhone, you can switch panes. On an open Duo, the agent sits beside your files and results. Fold it on a desk for a voice interface with a crystal at the hinge. I recommend at least 8 GB of memory for AI. Editing, running and exporting still work if the model can’t load.</p>
+       <p>The receipt is a hand-written example. Six posters sold, one refund and another order still unpaid. Mark the order paid, then download the code to set your own prices.</p>
+       <a class="text-link" href="https://prism-duo-web.pages.dev/products/#afterglow">Try the palette <span aria-hidden="true">↗</span></a>
+       <h3>What worked on my phone?</h3>
+       <p>I gave both models the same 20 known tasks three times on one Duo. Standard, with about 4 billion parameters, finished 20 each round. Experimental Compact, with about 800 million, finished seven. The harness approved edits and separate checks verified the results. These results measure the whole app on a fixed set of tasks. New projects can be harder.</p>
+       <p>Try another editable web project. At 10–10 in table tennis, who serves next?</p>
+       <a class="text-link" href="https://prism-duo-web.pages.dev/examples/rally/?lang=en">Play the handwritten example <span aria-hidden="true">↗</span></a></div>
     </details></article><article class="app-case" id="lens-duo">
     <div><p class="eyebrow">Photo & video</p>
-      <h2>Lens Duo</h2><p class="app-lead">When I switch between two photos, I lose track of details. I built Lens Duo to zoom in on the same spot in both images. For video, I can line up two takes at the same instant and watch them together.</p><div class="product-links"><a class="text-link" href="https://apps.apple.com/app/id6845858015">App Store <span aria-hidden="true">↗</span></a>
+      <h2>Lens Duo</h2><p class="app-lead">When I switch between two photos, I lose track of details. I built Lens Duo to zoom in on the same spot in both images. For video, I can line up two takes at the same instant and watch them together.</p>
+      <div class="product-links"><a class="text-link" href="https://apps.apple.com/app/id6845858015">App Store <span aria-hidden="true">↗</span></a>
        <a class="text-link" href="https://lens-duo-web.pages.dev/">Product site <span aria-hidden="true">↗</span></a></div></div>
     <div class="project-views">
     <div class="view-options" aria-label="Lens Duo examples" hidden>

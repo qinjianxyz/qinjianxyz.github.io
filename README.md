@@ -70,6 +70,8 @@ These checks do not prove browser rendering, keyboard interactions, accessibilit
 
 ## Optional Chrome review
 
+For a focused check of the homepage and Projects, run `node scripts/check-site.cjs` where the Node Playwright package and Google Chrome are available. It exercises the Prism Duo calculator, the downloaded CSV bytes, keyboard navigation, language switching and legacy English links at phone and desktop sizes. Screenshots go to the ignored `artifacts/projects-check/` folder. Use `SITE_CHECK_OUTPUT` to choose another directory.
+
 Use a local Python environment with Playwright and Google Chrome installed. These tools run independently of the static site. The review server binds only to loopback. The checks open fresh browser contexts and save the screenshots and JSON report under ignored `artifacts/browser-qa/`. To include automated accessibility checks, supply the local file from the axe-core package.
 
 ```bash

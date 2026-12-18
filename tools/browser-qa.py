@@ -283,6 +283,41 @@ def journeys(browser, base, report):
             visit("about.html#mission")
             page.locator('.about-hero a[href$="#ziprecruiter"]').first.click()
             page.wait_for_url(base + root + "work.html#ziprecruiter")
+            page.locator(".project-nav a[href='#prism-duo']").click()
+            practice = page.locator("[data-sales]")
+            total = practice.locator("output")
+            expect(total).to_have_text("613")
+            practice.locator("[data-next-table]").click()
+            expect(total).to_have_text("703")
+            tea = practice.locator("[data-key=tea]")
+            tea.fill("-2")
+            expect(total).to_have_text("—")
+            expect(practice.locator("[data-save]")).to_be_disabled()
+            tea.fill("0")
+            expect(total).to_have_text("443")
+            with page.expect_download() as event:
+                practice.locator("[data-save]").click()
+            download = event.value
+            assert download.suggested_filename == "sales.csv"
+            assert download.path().read_text() == "category,units\nrice,318\ntea,0\ncoffee,125\n"
+            practice.locator("[data-reset]").click()
+            expect(total).to_have_text("613")
+            page.locator("#show-prism-weekly").click()
+            expect(page.locator("#prism-weekly dd").last).to_have_text("703")
+            page.locator("#show-prism-weekly").press("ArrowRight")
+            expect(page.locator("#prism-voice")).to_be_visible()
+            crystal = page.locator("#prism-voice video")
+            expect(crystal).to_be_visible()
+            assert crystal.evaluate("v => v.paused && v.readyState === 0 && v.preload === 'none'")
+            crystal.evaluate("""async v => {
+              v.muted = true; await v.play();
+              if (v.videoWidth !== 600 || v.duration !== 6) throw Error('Unexpected crystal render');
+            }""")
+            page.locator("#show-prism-screen").click()
+            expect(page.locator("#prism-screen img")).to_be_visible()
+            assert crystal.evaluate("v => v.paused")
+            visit("work.html#prism-weekly")
+            expect(page.locator("#prism-weekly")).to_be_visible()
             page.locator(".project-nav a[href='#lens-duo']").click()
             expect(page.locator("#lens-duo")).to_have_count(1)
             expect(page.locator("#lens-example")).to_be_hidden()
@@ -294,12 +329,12 @@ def journeys(browser, base, report):
             expect(slider).to_have_value("100")
             page.locator("#show-lens-photo-example").press("ArrowRight")
             expect(page.locator("#lens-example video")).to_be_visible()
-            page.locator("video").evaluate("""async v => {
+            page.locator("#lens-example video").evaluate("""async v => {
               v.muted = true; await v.play();
               if (!v.videoWidth) throw Error('No video frame');
             }""")
             page.locator("#show-lens-example").press("End")
-            assert page.locator("video").evaluate("v => v.paused")
+            assert page.locator("#lens-example video").evaluate("v => v.paused")
             expect(page.locator("#lens-detail img")).to_be_visible()
             page.locator("#show-lens-detail").press("Home")
             expect(slider).to_be_visible()
@@ -345,7 +380,10 @@ def resilience(browser, base, report):
         page.locator(".memory").first.click()
         expect(page.locator("img")).to_be_visible()
         page.goto(base + root + "work.html")
-        expect(page.locator(".project-view:visible")).to_have_count(5)
+        expect(page.locator(".project-view:visible")).to_have_count(9)
+        expect(page.locator("#prism-tally input").first).to_have_attribute("readonly", "")
+        expect(page.locator("#prism-tally output")).to_have_text("613")
+        expect(page.locator("#prism-tally [data-save]")).to_be_hidden()
         expect(page.locator(".view-options:visible")).to_have_count(0)
         expect(page.locator("#lens-example video")).to_be_visible()
         expect(page.locator("#car-hardware .image-button")).to_have_attribute("href", "/media/projects/car.jpeg")

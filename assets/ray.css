@@ -407,3 +407,13 @@ body:has(.image-dialog[open]) {overflow:hidden}
   .home-vehicle .eyebrow {font-size:10px}
   .home-vehicle>span {display:none}
 }
+
+.prism-print {background:#102c2a;color:#fffdf8;position:relative;isolation:isolate}
+.prism-print:before {content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:
+  linear-gradient(115deg,transparent 0 52%,#39928230 52.2%,#45b69b36 63%,transparent 63.2%),
+  linear-gradient(65deg,transparent 0 55%,#7795ca1c 55.3%,#f2c68e1a 75%,transparent 75.3%)}
+.prism-print {container-type:inline-size}
+.prism-print>div {width:76%;display:grid;gap:2cqw}
+.prism-print strong {font:450 15cqw/1 var(--serif);letter-spacing:-.045em}
+.prism-print i {font:400 9cqw/1 var(--sans);color:#f3c18c;vertical-align:10%}
+.prism-print span {font:500 clamp(12px,3.3cqw,19px)/1.4 var(--sans)}

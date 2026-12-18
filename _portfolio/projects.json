@@ -7,28 +7,36 @@
       "en": "Submitted for App Review"
     },
     "eyebrow": {
-      "zh": "本机 AI × 开发工具",
-      "en": "On-device AI × developer tools"
+      "zh": "iPhone 和 iPad 上的本地 AI",
+      "en": "Local AI for iPhone and iPad"
     },
     "title": {
-      "zh": "手机上的编程助手，能读文件、改代码、跑测试。",
-      "en": "A coding agent that can run its own tests on my phone."
+      "zh": "问一次，留下一件自己的工具。",
+      "en": "Ask once. Keep the tool."
     },
     "summary": {
-      "zh": "Prism Duo 在 iPhone 和 iPad 上运行模型和代码。美国区计划一次买断 $0.99，无需注册或订阅。",
-      "en": "Prism Duo runs the model and the code on iPhone and iPad. I’ve set the US launch price at $0.99, paid once. No account or subscription."
+      "zh": "“帮我算算这周卖了多少件。” 我做 Prism Duo，想让你问完就能留下一件工具。iPhone 在本机写好程序，你核对过结果，下周五换一组数字，离线就能再算。无需注册、云盘或按次付费。美国区计划定价 $0.99，一次买断。",
+      "en": "“Can you add up what I sold this week?” I built Prism Duo so the answer can be a program you own. Your iPhone writes the code and runs it. Check the result, change the numbers next Friday and run it again offline. No login, cloud drive or usage fees. Planned US price of $0.99, paid once."
+    },
+    "story": {
+      "zh": "我问 iPhone，“这周一共卖了多少件？” 它写了个小程序。第一版缺了一个模块，它读完报错，换了种写法。我换上另一周的数据，同一段程序就算出了新结果。",
+      "en": "I asked my iPhone, “How many items did I sell this week?” It wrote a program, hit a missing module and rewrote the code. To get next week’s total, I just swapped in a new file."
+    },
+    "offer": {
+      "zh": "程序归你，想用多少次都行。AI 和代码都能在本机离线运行。美区计划一次买断 $0.99，无需账号、云盘或按次付费。",
+      "en": "Keep the program. Run it as often as you like. The AI and code work offline. Planned US price of $0.99, paid once. No account, cloud drive or usage fees."
     },
     "contribution": {
-      "zh": "我用 Swift 把本地模型接到项目文件和测试工具上。助手读取失败的测试，提出修改。我核对差异后批准保存，再看修复后的代码能否通过测试。工作区支持 JavaScript、部分 Python 3，以及 HTML 和 CSS 的本地预览。",
-      "en": "I built the Swift workspace that connects the model to project files and tests. The agent reads an error and proposes an edit. I review the diff, approve the save and see what happens on the next run. I can run JavaScript, try a subset of Python 3 or preview HTML and CSS in the same project."
+      "zh": "我用 Swift 把本机模型、文件和执行工具接到一起。模型可以读项目、提议修改、查看运行错误，再试另一种办法。你能检查改动，决定是否保存。工作区支持 JavaScript、部分 Python 3 和本地网页预览。",
+      "en": "I connected an on-device model to a Swift workspace. It can read a project, propose a change and try another approach after a runtime error. You review the change before saving. The workspace runs JavaScript, a Python 3 subset and local web previews."
     },
     "decision": {
-      "zh": "展开 Duo，左边看助手做了什么，右边核对源码和运行结果。半折放在桌上，水晶出现在折痕处，切到语音交互。普通手机可以切换面板。即使内存不足以加载模型，用户也能继续编辑、运行和导出文件。",
-      "en": "I put the agent beside the editor on an unfolded Duo. Fold it on a desk and a crystal at the hinge becomes the focus of voice mode. Smaller screens switch panes. If memory runs low, the editor, interpreters and export still work without the model."
+      "zh": "普通 iPhone 可以切换面板。展开 Duo，左边是助手，右边是文件和运行结果。半折放上桌，折痕处的水晶会随语音互动。模型依赖可用内存，建议至少 8 GB。即使 AI 加载不了，依然可以编辑、运行和导出文件。",
+      "en": "On an iPhone, you can switch panes. On an open Duo, the agent sits beside your files and results. Fold it on a desk for a voice interface with a crystal at the hinge. I recommend at least 8 GB of memory for AI. Editing, running and exporting still work if the model can’t load."
     },
     "boundary": {
-      "zh": "我在同一台 iPhone Duo 上用 20 道固定任务各测了三轮。Standard 每轮完成 20 道，Compact 每轮完成 7 道。测试程序自动批准修改，另用独立检查验证结果。这组测试还不能预测新项目或其他机型的表现。",
-      "en": "I ran the same 20 tasks three times per model on one iPhone Duo. Standard finished 20 each round. Compact finished seven. The harness approved edits and independent checks verified the results. New projects and other devices may behave differently."
+      "zh": "同一台 Duo 上，Standard 用约 40 亿参数的模型，三轮分别完成 20 道已知任务中的 20 道。实验性的 Compact 用约 8 亿参数，每轮完成 7 道。测试自动批准编辑，另用独立检查验证结果。这组数据反映整套应用在这些任务上的表现，不能推算通用模型的智力排名。",
+      "en": "I gave both models the same 20 known tasks three times on one Duo. Standard, with about 4 billion parameters, finished 20 each round. Experimental Compact, with about 800 million, finished seven. The harness approved edits and separate checks verified the results. These results measure the whole app on a fixed set of tasks. New projects can be harder."
     },
     "image": {
       "src": "/media/projects/prism-workspace.png",
@@ -49,8 +57,8 @@
       "WebKit"
     ],
     "sourceNote": {
-      "zh": "开发版记录与 2026 年 12 月 12 日的真机测试。",
-      "en": "Development build and physical device tests from December 12, 2026."
+      "zh": "2026 年 12 月 11 日脚本实测、12 日的模型对比和 13 日的跨语言录音测试。",
+      "en": "Development builds on one iPhone Duo, December 11–13, 2026. The language check used prerecorded audio."
     },
     "links": {
       "site": {
@@ -58,7 +66,105 @@
         "zh": "https://prism-duo-web.pages.dev/zh/"
       },
       "research": "https://prism-duo-web.pages.dev/research/#devices",
-      "example": "https://prism-duo-web.pages.dev/products/#afterglow"
+      "example": "https://prism-duo-web.pages.dev/products/#afterglow",
+      "practice": {
+        "zh": "https://prism-duo-web.pages.dev/zh/#weekly-units",
+        "en": "https://prism-duo-web.pages.dev/products/#weekly-units"
+      },
+      "receipt": {
+        "en": "https://prism-duo-web.pages.dev/examples/closeout/?lang=en",
+        "zh": "https://prism-duo-web.pages.dev/examples/closeout/?lang=zh"
+      },
+      "rally": {
+        "en": "https://prism-duo-web.pages.dev/examples/rally/?lang=en",
+        "zh": "https://prism-duo-web.pages.dev/examples/rally/?lang=zh"
+      },
+      "ability": "https://prism-duo-web.pages.dev/research/#ability",
+      "conversation": "https://prism-duo-web.pages.dev/research/#context",
+      "publisher": "https://huggingface.co/Qwen/Qwen3.5-4B#benchmark-results"
+    },
+    "study": {
+      "title": {
+        "zh": "换一张没见过的表，再算一遍。",
+        "en": "The second run is the test."
+      },
+      "body": {
+        "zh": "第一版脚本用了手机里没有的 Python 模块。助手读到报错，改用直接读取文件的办法，算出总销量 613 件。换上另一份没给模型看过的表，原来的代码算出 703 件。两次都和独立核算的结果一致。",
+        "en": "The first script tried to use a Python module the phone didn’t have. The agent read the error, rewrote the script and counted 613 items. I wanted to know whether it would work on a file the model had never seen. The same script returned 703. Both totals matched an independent calculation."
+      },
+      "label": {
+        "zh": "iPhone Duo 开发版实测 · 2026 年 12 月 11 日",
+        "en": "iPhone Duo development test · December 11, 2026"
+      },
+      "scope": {
+        "zh": "测试时手机联网，测试程序自动批准了保存。练习项目使用另写的代码和数据。",
+        "en": "The phone was online. Test software approved the edits. The practice project uses fresh code and data."
+      },
+      "runs": [
+        {
+          "label": {
+            "zh": "第一份表",
+            "en": "Original table"
+          },
+          "units": 613
+        },
+        {
+          "label": {
+            "zh": "替换数据后",
+            "en": "New table"
+          },
+          "units": 703
+        }
+      ],
+      "conversation": {
+        "en": "I also tested whether the phone could follow a conversation across languages. I used three recordings. The first named a favorite tea in Mandarin. After a question in Spanish, I asked in English which tea it was. The reply was “jasmine tea.”",
+        "zh": "我还想知道，换一种语言继续聊，手机能不能接上前面的话。第一段录音用中文说喜欢茉莉花茶，第二段换成西班牙语提问。最后用英语问最喜欢什么茶，手机答出了 “jasmine tea”。"
+      },
+      "sample": [
+        {
+          "id": "rice",
+          "zh": "大米",
+          "en": "Rice",
+          "units": 318
+        },
+        {
+          "id": "tea",
+          "zh": "茶叶",
+          "en": "Tea",
+          "units": 170
+        },
+        {
+          "id": "coffee",
+          "zh": "咖啡",
+          "en": "Coffee",
+          "units": 125
+        }
+      ],
+      "next": [
+        318,
+        260,
+        125
+      ],
+      "comparison": {
+        "zh": "按发布方的测试，40 亿参数的原版模型在遵循指令上接近 GPT-OSS-20B，写代码的差距更大。手机上跑的是压缩版。",
+        "en": "In the publisher’s tests, the original 4B model came close to GPT-OSS-20B at following instructions. The larger model was stronger at coding. The phone runs a compressed version."
+      },
+      "scores": [
+        {
+          "zh": "遵循指令",
+          "en": "Instructions",
+          "suite": "IFEval",
+          "base": 89.8,
+          "reference": 88.2
+        },
+        {
+          "zh": "编程",
+          "en": "Coding",
+          "suite": "LiveCodeBench v6",
+          "base": 55.8,
+          "reference": 74.6
+        }
+      ]
     }
   },
   {

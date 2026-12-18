@@ -82,7 +82,7 @@ function header(l, page, path) {
         <a class="search-link" aria-label="${t(l,"站内搜索","Search the site")}" href="${local(l,"search.html")}"${page === "search" ? ' aria-current="page"' : ""}>
           <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5"/></svg>
         </a>
-        <a class="language-link" href="${local(l === "zh" ? "en" : "zh", path)}" lang="${l === "zh" ? "en" : "zh-CN"}" aria-label="${l === "zh" ? "Read this page in English" : "用中文阅读此页"}">${l === "zh" ? "EN" : "中文"}</a>
+        <a class="language-link" href="${local(l === "zh" ? "en" : "zh", path)}" lang="${l === "zh" ? "en" : "zh-CN"}" aria-label="${l === "zh" ? "EN · Read this page in English" : "用中文阅读此页"}">${l === "zh" ? "EN" : "中文"}</a>
         ${contact}
         <details class="mobile-menu"><summary>${t(l,"菜单","Menu")}<span class="menu-lines" aria-hidden="true"></span></summary>
           <nav aria-label="${t(l, "手机导航", "Mobile navigation")}">${items}${contact}</nav></details>
@@ -209,7 +209,7 @@ function shell(l, path, page, title, description, body, article, artwork) {
   if (page === "home" || path === archivePath) styles.push("/assets/theses.css");
   if (path === notePath) styles.push("/assets/outlook.css");
   const styleLinks = styles.map(href => `<link rel="stylesheet" href="${href}">`).join("");
-  const pageScript = page === "work" ? '<script src="/assets/projects.js" defer></script>' : page === "search" ? '<script src="/assets/search.js" defer></script>' : path === archivePath ? '<script src="/assets/theses.js" defer></script>' : "";
+  const pageScript = page === "work" ? '<script src="/assets/projects.js" defer></script><script src="/assets/sales.js" defer></script>' : page === "search" ? '<script src="/assets/search.js" defer></script>' : path === archivePath ? '<script src="/assets/theses.js" defer></script>' : "";
   return `<!doctype html>\n<html lang="${l === "zh" ? "zh-CN" : "en"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)} · Ray Qin</title><meta name="description" content="${esc(description)}"><meta name="theme-color" content="#fbf8f1"><link rel="icon" href="/assets/mark.svg" type="image/svg+xml"><link rel="preload" as="font" type="font/woff2" href="/assets/fonts/newsreader-latin.woff2" crossorigin><link rel="canonical" href="${url}"><link rel="alternate" hreflang="zh-CN" href="${origin + local("zh", path)}"><link rel="alternate" hreflang="en" href="${origin + local("en", path)}"><link rel="alternate" hreflang="x-default" href="${origin + local("en", path)}"><meta property="og:type" content="${article ? "article" : "website"}"><meta property="og:title" content="${esc(title)} · Ray Qin"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${origin}${shareImage}"><meta property="og:image:alt" content="${esc(shareAlt)}">${socialMeta}${styleLinks}<script src="/assets/ray.js" defer></script>${pageScript}<script type="application/ld+json">${JSON.stringify(structured).replaceAll("<", "\\u003c")}</script></head><body id="top" class="page-${page}">${header(l, page, path)}<main id="main">${body}</main>${footer(l, path)}<dialog class="image-dialog" aria-label="${t(l, "照片与作品大图", "Image viewer")}"><button class="dialog-close" aria-label="${t(l, "关闭大图", "Close image")}">${t(l, "关闭", "Close")} ×</button><img alt=""><p></p><div class="dialog-navigation"><button class="image-previous" aria-label="${t(l,"上一张图片","Previous image")}">← ${t(l,"上一张","Previous")}</button><span class="image-count" role="status" aria-live="polite"></span><button class="image-next" aria-label="${t(l,"下一张图片","Next image")}">${t(l,"下一张","Next")} →</button></div></dialog></body></html>\n`;
 }
 function board(l) {
@@ -236,8 +236,8 @@ function appIntro(l) {
   const lensLink = `<a href="${project(lens.id)}">Lens Duo ${esc(lens.version)}</a>`;
   const labLink = `<a href="${esc(lens.links.site[l])}lab/">${t(l, "AI 实验室", "AI Lab")}</a>`;
   const prism = t(l,
-    `我创办了 ${prismLink}，让 iPhone 和 iPad 离线也能调试代码。测试失败时，设备上的 AI 助手提出修改，我逐行核对，再跑一次测试。`,
-    `I founded ${prismLink} to debug software offline on iPhone and iPad. When a test fails, a local AI agent proposes a fix. I review the changes line by line and rerun the test.`
+    `我创办了 ${prismLink}，想让 iPhone 上的 AI 帮人做出能反复使用的工具。比如每周汇总销量，第一次让它写好脚本，以后换数据就行。模型和代码都在设备上运行，不用云盘，也不按次收费。`,
+    `I founded ${prismLink} to see how much useful work AI can do on an iPhone. Give it a recurring job, like adding up weekly sales. It can write a little program you can check, change and run again offline. You keep the code and pay no per-use fees.`
   );
   const comparison = t(l,
     `我做的 ${lensLink} 能把原片和修改后的照片同步放大，也能把两段视频对齐到击球的那一帧，并排慢放。我在${labLink}里用同样的办法检查模型有没有动到不该改的细节。`,
@@ -277,9 +277,13 @@ function home(l) {
     </a>
     <div class="app-projects">
       <article><a class="home-product" href="${local(l,'work.html')}#prism-duo">
-        <div class="product-frame"><img src="/media/projects/prism-workspace.png" loading="lazy" width="2852" height="2006" alt="${esc(projects[0].image.alt[l])}"></div>
+        <div class="product-frame prism-print">
+          <div><span>${t(l,"本周销量","Units sold")}</span><strong>613 <i aria-hidden="true">→</i> 703</strong>
+          <span>${t(l,"两张表，同一个程序","Two Fridays, one script")}</span></div>
+        </div>
         <h3>Prism Duo ${arrow}</h3></a>
-        <p>${t(l,"我创办 Prism Duo，想在没有网络时也能用 iPhone 和 iPad 调试程序。测试失败时，本地 AI 助手提出修改，我逐行核对，保存后重新跑测试。","I founded Prism Duo to debug software offline on iPhone and iPad. When a test fails, a local AI agent proposes a fix. I check the changes line by line and rerun the test.")}</p>
+        <p>${t(l,"我请 iPhone 上的 AI 写了个统计销量的小程序，又拿一张它从没见过的表试了一次。你也可以动手改改数字。程序在手机上就能反复使用，一次买断，不按次收费。","I asked the AI on my iPhone to write a sales tally. Then I gave the same program a second table it had never seen. Try changing the numbers yourself. The app runs offline, with one purchase and no usage fees.")}</p>
+        <a class="text-link" href="${local(l,'work.html')}#prism-weekly">${t(l,"看看换表后的结果","See the second run")} →</a>
         <a class="text-link" href="${local(l,'work.html')}#prism-duo-tests">${t(l,"查看真机测试与局限","Device tests and limits")} →</a>
       </article>
       <article><a class="home-product" href="${local(l,'work.html')}#lens-duo">

@@ -366,11 +366,24 @@ for (const prefix of ['', 'zh/']) {
   }
   const prism = workHTML.match(/<article\b[^>]*id="prism-duo"[^>]*>([\s\S]*?)<\/article>/)?.[1] ?? '';
   const prismBase = 'https://prism-duo-web.pages.dev/';
-  for (const href of [prismBase+prefix,prismBase+'products/#afterglow',prismBase+'research/#devices']) {
+  for (const href of [prismBase+prefix,prismBase+'products/#afterglow',prismBase+'research/#devices',
+    prismBase+'research/#context',prismBase+'research/#ability',prismBase+'examples/closeout/?lang='+(prefix?'zh':'en'),
+    prismBase+'examples/rally/?lang='+(prefix?'zh':'en')]) {
     if (!linksIn(prism).includes(href)) fail(workPage,'missing Prism Duo link '+href);
   }
   if (!prism.includes('/media/projects/prism-workspace.png') || !prism.includes('Compact') || !prism.includes('Standard')) fail(workPage,'missing Prism Duo capture or model limits');
+  const samplePath = prismBase+(prefix?'zh/':'products/')+'#weekly-units';
+  if (!linksIn(prism).includes(samplePath) || !prism.includes('id="prism-weekly"') ||
+      !['613','703'].every(n=>prism.includes('<dd>'+n+'</dd>'))) fail(workPage, 'missing Prism Duo reuse example');
+  if (!linksIn(home.html).includes('/'+prefix+'work.html#prism-weekly')) fail(homeFile, 'missing reusable project link');
+  for (const file of [homeFile,prefix+'about.html',workPage,prefix+'search.html']) {
+    if (/debug software offline|fix a bug away from|离线也能调试|没有网络时也能用.*调试程序/.test((await document(file)).html))
+      fail(file,'obsolete Prism Duo introduction');
+  }
   if (!prism.includes('$0.99')) fail(workPage,'missing US launch price');
+  if (!prism.includes('data-sales') || !workHTML.includes('/assets/sales.js') ||
+      !linksIn(prism).includes('https://huggingface.co/Qwen/Qwen3.5-4B#benchmark-results') ||
+      !['IFEval','LiveCodeBench v6'].every(name=>prism.includes(name))) fail(workPage,'missing sample or model comparison');
   if (prism.includes('apps.apple.com')) fail(workPage,'unverified Prism Duo store link');
   const lens = workHTML.match(/<article\b[^>]*id="lens-duo"[^>]*>([\s\S]*?)<\/article>/)?.[1] ?? '';
   const lensLinks = linksIn(lens);
@@ -602,10 +615,10 @@ for (const file of protectedFiles) {
     if (!(await bytes(file)).equals(expected)) fail(file, `protected content differs from the verified baseline ${baseline.slice(0,7)}`);
   } catch { fail(file, 'unable to verify protected baseline file'); }
 }
-for (const file of ['tools/build.mjs','tools/site-index.mjs','tools/projects.mjs','assets/projects.js','assets/projects.css','assets/search.css','assets/search.js','_portfolio/articles.json','_portfolio/projects.json','_portfolio/artworks.json','assets/ray.css','assets/art.css','assets/ray.js','tools/art.mjs','assets/theses.css','assets/theses.js','assets/outlook.css','tools/outlook.mjs','tools/housing-note.mjs']) {
+for (const file of ['tools/build.mjs','tools/site-index.mjs','tools/projects.mjs','assets/sales.js','assets/projects.js','assets/projects.css','assets/search.css','assets/search.js','_portfolio/articles.json','_portfolio/projects.json','_portfolio/artworks.json','assets/ray.css','assets/art.css','assets/ray.js','tools/art.mjs','assets/theses.css','assets/theses.js','assets/outlook.css','tools/outlook.mjs','tools/housing-note.mjs']) {
   try { contentScan(file, (await bytes(file)).toString('utf8')); } catch { fail(file, 'missing implementation file'); }
 }
-for (const [file, limit] of [['assets/projects.css',16 * 1024],['assets/projects.js',5 * 1024],['assets/search.css',6 * 1024],['assets/search.js',6 * 1024],['assets/ray.css',64 * 1024],['assets/art.css',16 * 1024],['assets/outlook.css',8 * 1024],['assets/theses.css',8 * 1024],['assets/theses.js',4 * 1024],['assets/ray.js',16 * 1024]]) {
+for (const [file, limit] of [['assets/projects.css',16 * 1024],['assets/projects.js',5 * 1024],['assets/sales.js',4 * 1024],['assets/search.css',6 * 1024],['assets/search.js',6 * 1024],['assets/ray.css',64 * 1024],['assets/art.css',16 * 1024],['assets/outlook.css',8 * 1024],['assets/theses.css',8 * 1024],['assets/theses.js',4 * 1024],['assets/ray.js',16 * 1024]]) {
   try {
     const data = await bytes(file);
     console.log(`SIZE ${file}: ${data.length.toLocaleString()} B raw / ${gzipSync(data).length.toLocaleString()} B gzip; budget ${limit / 1024} KiB raw`);
@@ -613,7 +626,7 @@ for (const [file, limit] of [['assets/projects.css',16 * 1024],['assets/projects
     if (extname(file) === '.css') for (const m of data.toString('utf8').matchAll(/url\(\s*['"]?([^)'"\s]+)['"]?\s*\)/gi)) await reference(m[1], file);
   } catch { fail(file, 'unable to check asset size'); }
 }
-for (const file of ['assets/search.js', 'tools/site-index.mjs', 'tools/projects.mjs', 'assets/projects.js', 'tools/outlook.mjs', 'assets/ray.js', 'assets/theses.js', 'tools/build.mjs', 'tools/art.mjs']) {
+for (const file of ['assets/sales.js','assets/search.js', 'tools/site-index.mjs', 'tools/projects.mjs', 'assets/projects.js', 'tools/outlook.mjs', 'assets/ray.js', 'assets/theses.js', 'tools/build.mjs', 'tools/art.mjs']) {
   try { execFileSync(process.execPath, ['--check', resolve(root,file)], {stdio:['ignore','pipe','pipe']}); }
   catch { fail(file, 'JavaScript syntax check failed'); }
 }

@@ -24,7 +24,7 @@ function picture(l, image, width, height, { group, pins = "", fallback, priority
 function vehicle(l, car) {
   const t = (zh,en) => pick(l,zh,en);
   const markers = car.parts.map((_,i) =>
-    `<span class="part-pin" aria-hidden="true"><span>0${i+1}</span></span>`
+    `<span class="part-pin" aria-hidden="true"><span data-pin="0${i+1}"></span></span>`
   ).join("");
   const camera = (photo, w, h, opts) => `<figure class="vehicle-photo">
     ${picture(l,photo,w,h,{group:"car",pins:markers,...opts})}
@@ -98,33 +98,110 @@ function lensViews(l, p) {
   ]);
 }
 
+// The browser example uses the same simple schema as the downloadable sample.
+// The device run in the next tab is separate evidence. Never infer its results here.
+function salesExample(l, p) {
+  const {sample, next} = p.study;
+  const base = sample.reduce((n,row)=>n+row.units,0);
+  return `<figure class="prism-demo">
+    <div class="prism-sheet" data-sales>
+      <div class="sheet-head"><span>${pick(l,"试改销量","Try your own numbers")}</span><code>sales.csv</code></div>
+      ${sample.map((row,i)=>`<label class="sheet-row">
+        <span class="sheet-key">${esc(row[l])}</span>
+        <span aria-hidden="true" class="sheet-track"><span style="width:${row.units/Math.max(...sample.map(r=>r.units))*100}%"></span></span>
+        <input type="text" inputmode="numeric" maxlength="6" autocomplete="off" spellcheck="false" required pattern="[0-9]{1,6}" readonly value="${row.units}" data-key="${row.id}" data-next="${next[i]}" aria-describedby="sales-help">
+      </label>`).join('')}
+      <div class="sheet-sum"><span>${pick(l,"合计件数","Units sold")}</span><output aria-label="${pick(l,"合计件数","Units sold")}" aria-live="polite">${base}</output></div>
+      <div class="sheet-delta" id="sales-change" data-delta hidden></div>
+      <div class="sheet-actions" hidden>
+        <button type="button" data-next-table>${pick(l,"换到下周","Next Friday")}</button>
+        <button type="button" data-reset>${pick(l,"重置","Reset")}</button>
+        <button type="button" data-save>${pick(l,"保存 CSV","Save CSV")}</button>
+      </div>
+      <span id="sales-help" hidden>${pick(l,"每行输入 0 到 999999 之间的整数。","Enter a whole number from 0 to 999999 in each row.")}</span>
+    </div>
+    <figcaption>${pick(l,"网页练习用的是示例数据，计算在浏览器内完成，没有运行 AI。切到「真机测试」查看手机的表现。","A browser calculator with sample data. No AI runs here. See Device test for the phone results.")} <a href="${esc(p.links.practice[l])}">${pick(l,"下载示例项目","Get the project")} ${arrow}</a></figcaption>
+  </figure>`;
+}
+function prismViews(l, p) {
+  const t=(zh,en)=>pick(l,zh,en);
+  const study=p.study;
+  const device=`<section class="prism-note">
+    <p class="eyebrow">${esc(study.label[l])}</p>
+    <h3>${esc(study.title[l])}</h3>
+    <dl>${study.runs.map(r=>`<div><dt>${esc(r.label[l])}</dt><dd>${r.units}</dd></div>`).join("")}</dl>
+    <p>${esc(study.body[l])}</p><small>${esc(study.scope[l])}</small>
+    <a class="text-link" href="${esc(p.links.research)}">${t("查看真机记录","Device tests")} ${arrow}</a>
+  </section>`;
+  const voice=`<section class="prism-note">
+    <p class="eyebrow">${t("录音测试 · 2026 年 12 月 13 日","Recorded audio · December 13, 2026")}</p>
+    <h3>${t("三种语言，同一杯茶。","One cup of tea in three languages.")}</h3>
+    <figure class="prism-stage">
+      <video controls playsinline muted preload="none" width="600" height="600" src="/media/projects/crystal.mp4"
+        poster="/media/projects/crystal.jpg" aria-label="${t("琥珀色的水晶在涟漪上旋转，蓝金色的火花环绕四周","An amber crystal turns above ripples of light, surrounded by blue and gold sparks")}"></video>
+      <figcaption>${t("语音水晶 · 6 秒无声动画，用 App 的图形程序在 Mac 上渲染。","Voice crystal · 6 seconds · Silent Mac render using the app’s graphics.")}</figcaption>
+    </figure>
+    <blockquote><span lang="zh">茉莉花茶</span> <i aria-hidden="true">→</i> <span lang="en">Jasmine tea</span></blockquote>
+    <p>${esc(study.conversation[l])}</p>
+    <small>${t("联网的 Duo 在本机处理了三段录音。测试绕过了现场麦克风。","One connected Duo processed the clips locally. The test bypassed the microphone.")}</small>
+    <a class="text-link" href="${esc(p.links.conversation)}">${t("语音测试过程","Read the voice test")} ${arrow}</a>
+  </section>`;
+  return views(t("Prism Duo 示例","Prism Duo examples"),[
+    {id:"prism-tally",name:t("试算销量","Try it"),html:salesExample(l,p)},
+    {id:"prism-weekly",name:t("真机测试","Device test"),html:device},
+    {id:"prism-voice",name:t("语音","Voice"),html:voice},
+    {id:"prism-screen",name:t("工作区","Workspace"),html:`<figure class="prism-example">${picture(l,p.image,2852,2006)}<figcaption>${esc(p.image.caption[l])}</figcaption></figure>`},
+  ]);
+}
+
+function modelComparison(l,p) {
+  const t=(zh,en)=>pick(l,zh,en);
+  return `<section class="prism-model">
+    <h3>${t("手机里的 AI 有多聪明？","How capable is the AI?")}</h3>
+    <p>${esc(p.study.comparison[l])}</p>
+    <table>
+      <caption>${t("原版模型公开成绩","Published model scores")}</caption>
+      <thead><tr><th scope="col">${t("测试","Task")}</th><th scope="col">Qwen3.5-4B</th><th scope="col">GPT-OSS-20B</th></tr></thead>
+      <tbody>${p.study.scores.map(row=>`<tr><th scope="row">${esc(row[l])}<span>${esc(row.suite)}</span></th><td>${row.base}</td><td>${row.reference}</td></tr>`).join("")}</tbody>
+    </table>
+    <div class="product-links"><a class="text-link" href="${esc(p.links.publisher)}">${t("原版模型数据","Published scores")} ${arrow}</a>
+       <a class="text-link" href="${esc(p.links.ability)}">${t("手机实测","Phone results")} ${arrow}</a></div>
+  </section>`;
+}
+
 function application(l, p) {
   const t=(zh,en)=>pick(l,zh,en);
   const prism=p.id==="prism-duo";
   const site=esc(p.links.site[l]);
   const lead=prism
-    ? t("如果身边只有一部没联网的手机，我还能修好一个程序吗？我创办 Prism Duo，让 AI 在 iPhone 和 iPad 上读代码、提出修改、重跑测试，改动由我决定是否保留。","I founded Prism Duo so I could fix a bug away from my desk, even offline. An agent on my iPhone or iPad reads the code, proposes an edit and reruns the test. I decide what to keep.")
+    ? esc(p.story[l])
     : t("来回切换两张照片，很难记住一根胡须的位置。我做了 Lens Duo，让原片和改图一起放大。比较两段动作时，也能选中同一瞬间，并排慢放。","When I switch between two photos, I lose track of details. I built Lens Duo to zoom in on the same spot in both images. For video, I can line up two takes at the same instant and watch them together.");
   const links=prism
     ? `<a class="text-link" href="${site}">${t("了解 Prism Duo","Visit Prism Duo")} ${arrow}</a>
-       <a class="text-link" href="${esc(p.links.example)}">${t("示例项目","Sample project")} ${arrow}</a>`
+       <a class="text-link" href="${esc(p.links.receipt[l])}">${t("试试带退款的收款单","Try a receipt with refunds")} ${arrow}</a>`
     : `<a class="text-link" href="${esc(p.links.store)}">App Store ${arrow}</a>
        <a class="text-link" href="${site}">${t("产品官网","Product site")} ${arrow}</a>`;
   const demo=prism
-    ? `<figure class="prism-example">${picture(l,p.image,2852,2006)}
-        <figcaption>${t("第一次改动被拒绝。助手先读文件，再保存并运行代码，算出 390 × 12 + 59 = 4,739。","The first edit was rejected. The agent read the file, saved the change and ran the code. The result was 390 × 12 + 59 = 4,739.")}</figcaption></figure>`
+    ? prismViews(l,p)
     : lensViews(l,p);
   const more=prism
-    ? `<p>${esc(p.status[l])}${t("。",". ")}${esc(p.summary[l])}</p><p>${esc(p.contribution[l])}</p><p>${esc(p.boundary[l])}</p>
-       <a class="text-link" href="${esc(p.links.research)}">${t("查看真机记录","Device tests")} ${arrow}</a>`
+    ? `<p>${esc(p.status[l])}${t("。你可以把项目导出到「文件」。",". You can export the source to Files.")}</p>
+       <p>${esc(p.contribution[l])}</p><p>${esc(p.decision[l])}</p>
+       <p>${t("收款单是一个手写示例。卖出 6 张海报，退款 1 张，还有一笔订单未付款。试着把它标成已收款。下载源码后，可以换成自己的价格。","The receipt is a hand-written example. Six posters sold, one refund and another order still unpaid. Mark the order paid, then download the code to set your own prices.")}</p>
+       <a class="text-link" href="${esc(p.links.example)}">${t("试试调色板","Try the palette")} ${arrow}</a>
+       <h3>${t("手机上实际跑得怎样？","What worked on my phone?")}</h3>
+       <p>${esc(p.boundary[l])}</p>
+       <p>${t("再试一个手写的网页项目。乒乓球打到 10 平，下一球该谁发？","Try another editable web project. At 10–10 in table tennis, who serves next?")}</p>
+       <a class="text-link" href="${esc(p.links.rally[l])}">${t("打开手写记分牌","Play the handwritten example")} ${arrow}</a>`
     : `<p>${t(`在 Lens Duo ${p.version} 里，打开「对比」→「体验照片对比」就能看到这组样片。蓝眼睛来自独立的本机 AI 实验，商店版提供样片对比功能。`,`In Lens Duo ${p.version}, go to Compare → Try photo demo to inspect this pair. The blue eyes came from a separate experiment. AI editing is still in development.`)}</p>
        <p>${esc(p.boundary[l])}</p><a class="text-link" href="${site}#film">${t("观看演示","Watch the demo")} ${arrow}</a>`;
   return `<article class="app-case" id="${p.id}">
-    <div><p class="eyebrow">${prism?t("设备上的 AI 编程","On-device coding"):t("照片与视频","Photo & video")}</p>
-      <h2>${p.name}</h2><p class="app-lead">${lead}</p><div class="product-links">${links}</div></div>
-    ${demo}
+    <div><p class="eyebrow">${prism?esc(p.eyebrow[l]):t("照片与视频","Photo & video")}</p>
+      <h2>${p.name}</h2><p class="app-lead">${lead}</p>${prism?`<p class="prism-offer">${esc(p.offer[l])}</p>`:""}
+      <div class="product-links">${links}</div></div>
+    ${prism?`<div class="prism-showcase">${demo}${modelComparison(l,p)}</div>`:demo}
     <details class="case-notes" id="${p.id}-tests">
-      <summary>${prism?t("本地运行与真机测试","Offline use & device tests"):t("样片与版本说明","Sample files & availability")}</summary>
+      <summary>${prism?t("模型能力、使用条件与定价","Model, device requirements & pricing"):t("样片与版本说明","Sample files & availability")}</summary>
       <div class="case-content">${more}</div>
     </details></article>`;
 }

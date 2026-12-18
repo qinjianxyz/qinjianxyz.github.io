@@ -1,15 +1,16 @@
 const { chromium } = require('playwright');
+const assert = require('node:assert/strict');
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
 
 const root = path.resolve(__dirname, '..');
-const output = process.env.SITE_CHECK_OUTPUT || '/tmp/pulse-site-design-check';
+const output = process.env.SITE_CHECK_OUTPUT || path.join(root, 'artifacts', 'projects-check');
 fs.mkdirSync(output, { recursive: true });
 const origin = 'http://127.0.0.1:8127';
 const types = {
   '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png',
-  '.jpg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml',
+  '.jpg': 'image/jpeg', '.mp4': 'video/mp4', '.json': 'application/json', '.webp': 'image/webp', '.svg': 'image/svg+xml',
 };
 const server = http.createServer((req, res) => {
   let pathname;
@@ -20,7 +21,7 @@ const server = http.createServer((req, res) => {
     res.end('Malformed URL');
     return;
   }
-  const file = path.resolve(root, '.' + (pathname === '/' ? '/index.html' : pathname));
+  const file = path.resolve(root, '.' + (pathname.endsWith('/') ? pathname + 'index.html' : pathname));
   if (file !== root && !file.startsWith(root + path.sep)) {
     res.statusCode = 403;
     res.end('Outside site root');
@@ -53,46 +54,56 @@ async function verifyPage(page, route, width) {
   if (await page.locator('img[src]').evaluateAll(images => images.some(i => !i.naturalWidth))) {
     throw Error(`Missing image: ${route}`);
   }
-  const label = route === '/' ? 'home' : 'work';
-  await page.screenshot({ path: `${output}/${width}-${label}.png`, fullPage: true });
-  if (route === '/work.html' && width === 1440) {
-    await page.screenshot({ path: `${output}/1440-work-hero.png` });
-  }
-  if (route === '/work.html') {
-    await page.locator('#tab-trade').focus();
+  const lang = route.startsWith('/zh/') ? 'zh' : 'en';
+  const label = route.endsWith('work.html') ? 'work' : 'home';
+  assert.equal(await page.locator('html').getAttribute('lang').then(x => x.split('-')[0]), lang);
+  await page.screenshot({ path: path.join(output, width + '-' + lang + '-' + label + '.png'), fullPage: true });
+  if (label === 'work') {
+    const project = page.locator('#prism-duo');
+    const tally = project.locator('[data-sales]');
+    const total = tally.locator('output');
+    assert.equal(await total.textContent(), '613');
+    await tally.locator('[data-next-table]').click();
+    assert.equal(await total.textContent(), '703');
+    const delta = tally.locator('[data-delta]');
+    assert(await delta.isVisible());
+    assert.match(await delta.textContent(), /[+]90 · (Tea|茶叶) [+]90/);
+    await tally.locator('[data-key=rice]').fill('228');
+    assert.equal(await total.textContent(), '613');
+    assert.match(await delta.textContent(), / 0 · (Rice|大米) -90 · (Tea|茶叶) [+]90/);
+    await tally.locator('[data-next-table]').click();
+    await tally.locator('[data-key=tea]').fill('=2+2');
+    assert(await tally.locator('[data-save]').isDisabled());
+    assert(await delta.isHidden());
+    await tally.locator('[data-key=tea]').fill('7');
+    assert.equal(await total.textContent(), '450');
+    const [download] = await Promise.all([
+      page.waitForEvent('download'), tally.locator('[data-save]').click(),
+    ]);
+    assert.equal(download.suggestedFilename(), 'sales.csv');
+    assert.equal(fs.readFileSync(await download.path(), 'utf8'), 'category,units\nrice,318\ntea,7\ncoffee,125\n');
+    await download.delete();
+    const selected = async id => {
+      assert.equal(await project.locator('[role=tabpanel]:visible').count(), 1);
+      assert(await project.locator('#prism-' + id).isVisible());
+      assert.equal(await project.locator('#show-prism-' + id).getAttribute('aria-selected'), 'true');
+      assert.equal(new URL(page.url()).hash, '#prism-' + id);
+    };
+    await project.locator('#show-prism-tally').focus();
     await page.keyboard.press('ArrowRight');
-    if (await page.locator('#tab-routes').getAttribute('aria-selected') !== 'true' ||
-        !await page.locator('#panel-routes').isVisible()) throw Error('Arrow-key selection failed');
-    await page.locator('.pf-case-layout').screenshot({ path: `${output}/${width}-routes.png` });
+    await selected('weekly');
     await page.keyboard.press('End');
-    if (!await page.locator('#panel-mechanism').isVisible()) throw Error('End-key selection failed');
-    const mechanism = page.locator('#panel-mechanism');
-    if (await page.locator('.pf-case-panel:visible').count() !== 1) throw Error('More than one active case panel');
-    const naturalOrder = await mechanism.evaluate(panel => {
-      const question = panel.querySelector('.pf-case-question');
-      const image = panel.querySelector('.pf-gallery');
-      const answer = panel.querySelector('.pf-case-answer');
-      return Boolean(question.compareDocumentPosition(image) & Node.DOCUMENT_POSITION_FOLLOWING) &&
-        Boolean(image.compareDocumentPosition(answer) & Node.DOCUMENT_POSITION_FOLLOWING);
-    });
-    if (!naturalOrder) throw Error('Case reading order must be question, image, explanation');
-    if (width <= 650) {
-      const question = await mechanism.locator('.pf-case-question').boundingBox();
-      const image = await mechanism.locator('img').boundingBox();
-      const answer = await mechanism.locator('.pf-case-answer').boundingBox();
-      if (question.y + question.height > image.y || image.y + image.height > answer.y) {
-        throw Error('Mobile must show the native image before the long explanation');
-      }
-    }
-    await page.locator('.pf-case-layout').screenshot({ path: `${output}/${width}-mechanism.png` });
+    await selected('screen');
     await page.keyboard.press('Tab');
-    if (!await mechanism.evaluate(panel => panel === document.activeElement)) throw Error('Active panel missing from keyboard order');
-    await page.keyboard.press('Tab');
-    if (!await mechanism.locator('.pf-gallery > a').evaluate(link => link === document.activeElement)) {
-      throw Error('Native image link must follow the selected panel in keyboard order');
-    }
-    await page.locator('#tab-trade').click();
-    if (!await page.locator('#panel-trade').isVisible()) throw Error('Pointer selection failed');
+    assert(await project.locator('#prism-screen').evaluate(panel => panel === document.activeElement));
+    await project.locator('#show-prism-tally').click();
+    await selected('tally');
+    assert.equal(await total.textContent(), '450');
+    await project.locator('#show-prism-voice').click();
+    await selected('voice');
+    await page.locator('.language-link').click();
+    await page.waitForURL(origin + (lang === 'en' ? '/zh/' : '/') + 'work.html#prism-voice');
+    await selected('voice');
   }
   const broken = await page.evaluate(() => [...document.querySelectorAll('a[href^="#"]')]
     .filter(a => !document.getElementById(a.hash.slice(1))).map(a => a.href));
@@ -125,10 +136,12 @@ async function verifyPage(page, route, width) {
       const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce' });
       const errors = [];
       page.on('pageerror', error => errors.push(error.message));
-      for (const route of ['/', '/work.html']) await verifyPage(page, route, width);
-      for (const alias of ['/en/', '/zh/', '/en/work.html', '/zh/work.html']) {
-        await page.goto(origin + (alias.endsWith('/') ? alias + 'index.html' : alias));
-        await page.waitForURL(alias.includes('work') ? '**/work.html' : origin + '/');
+      page.setDefaultTimeout(6000);
+      for (const route of ['/', '/work.html', '/zh/', '/zh/work.html']) await verifyPage(page, route, width);
+      for (const suffix of ['', 'work.html#prism-weekly']) {
+        await page.goto(origin + '/en/' + suffix);
+        await page.waitForURL(origin + '/' + suffix);
+        if (suffix) assert(await page.locator('#prism-weekly').isVisible());
       }
       if (errors.length) throw Error(errors.join('\n'));
       await page.close();
