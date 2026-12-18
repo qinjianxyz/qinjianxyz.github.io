@@ -13,6 +13,7 @@ The website is static. Its small generator and checks use Node.js standard-libra
 | `tools/build.mjs` | Page templates, shared navigation/footer, bilingual interface copy, metadata, routes, and sitemap |
 | `tools/outlook.mjs`, `assets/theses.css`, `assets/theses.js` | Bilingual public research theses, homepage introduction, primary sources and research layout |
 | `tools/housing-note.mjs`, `assets/outlook.css` | Bilingual housing note, national Census estimates, table definitions and calculation |
+| `tools/projects.mjs`, `assets/projects.css`, `assets/projects.js` | Projects, previous work, ways to collaborate and keyboard-accessible photo and video views |
 | `tools/art.mjs` | Bilingual art overview, homepage collection link, and artwork detail templates |
 | `tools/site-index.mjs`, `assets/search.js`, `assets/search.css` | Public bilingual index, local filtering, shareable queries and no-script browsing |
 | `tools/browser-qa.py`, `tools/social-cards.py` | Optional Chrome checks and local export of social previews |
@@ -59,7 +60,7 @@ node tools/review.mjs
 python3 tools/preview.py --port 8769
 ```
 
-Open `http://127.0.0.1:8769/artifacts/relaunch-review/` for the interactive review. Both frames open the English homepage. The page and content-language selectors update both frames and the standalone link. The address bar retains the selection so you can reopen it. For the English research index, use `?page=outlook.html`. For the Chinese housing note, use `?page=outlook/2026-11-18-household-formation.html&lang=zh`. Explicit `lang=en` links still work. Standalone sites start at `/` for English and `/zh/` for Chinese. Browser screenshots belong in the ignored review directory. The preview binds to loopback. Press Ctrl-C when finished.
+Open `http://127.0.0.1:8769/artifacts/relaunch-review/` for the interactive review. Both frames open the English homepage. The page and content-language selectors update both frames and the standalone link. The address bar retains the selection so you can reopen it. Use `?page=work.html` for Projects or `?page=work.html&lang=zh` for the Chinese version. For the English research index, use `?page=outlook.html`. For the Chinese housing note, use `?page=outlook/2026-11-18-household-formation.html&lang=zh`. Explicit `lang=en` links still work. Standalone sites start at `/` for English and `/zh/` for Chinese. Browser screenshots belong in the ignored review directory. The preview binds to loopback. Press Ctrl-C when finished.
 
 `tools/check.mjs` is a read-only static gate. It checks every generated core page for local links and anchors, duplicate IDs, a single H1, head metadata, reciprocal language links, English default metadata, legacy URL redirects, sitemap entries, and an entrance to the art overview in the current language. It compares rendered article originals and Chinese translations with their separate JSON paragraphs, requires translation labeling and retained originals, and checks original X links and publication dates.
 
@@ -83,28 +84,28 @@ After changing a headline or adding an essay, build the HTML first. Run `python3
 
 ## Content and image boundaries
 
-The work page distinguishes past engineering experience, internal tools, research prototypes, development prototypes, and internal testing. Preserve these boundaries when editing:
+Introduce each project through the problem Ray worked on and what a reader can inspect. Keep qualifications close to the relevant evidence.
 
-- Anvil Sim is abandoned. Its retained image is a development preview, not proof of engineering certification or a customer deployment.
-- The autonomous vehicle is a past small-scale engineering project. The real hardware photograph does not establish public-road autonomy.
-- Life Garden is a development prototype. Its retained screen contains fictional sample records and does not establish a public release.
-- Enterprise OS is an internal engineering tool.
-- Pulse is in iOS internal testing. Its retained native screenshots do not establish App Store availability.
+- The two UC San Diego photos show 1:8 track-car setups. Keep claims limited to the hardware and software on the track.
+- The ZipRecruiter account covers sign-in, recommendations and AI-assisted development. Check the public career history before adding metrics.
+- Keep the Lens Duo photo pair, replay and magnified detail together. The sample edit came from a separate AI experiment.
+- The Life Garden screen uses fictional records. Enterprise OS illustrates how a coding task can change hands. Neither entry makes an availability claim.
+- Pulse is an earlier visualization project. Its maps illustrate a line of research Ray is carrying into RQS.
 
-Selected retained assets:
+### Selected retained assets
 
 | Public asset | Provenance and interpretation |
 | --- | --- |
 | `media/education/{ray-speaking,autonomous-car,trail-running,ray-outdoors,strength}.jpg` | Original personal and project photographs. The album uses WebP thumbnails with a separate 640 px JPEG fallback. |
 | `media/education/ridge.webp`, `media/education/mist-small.webp` | AI-generated decorative landscape and a smaller fallback, separate from the signed poetry collection |
 | `media/art/*-screen.webp` | Full-resolution WebP versions for mobile reading. The image viewer opens the original PNG. |
-| `media/projects/anvil.jpg` | Retained Anvil development preview |
+| `media/projects/car.jpeg` | Second UC San Diego track-car setup with the camera and electronics visible |
 | `media/work/life-garden.png` | Retained Life Garden development screen with fictional records |
 | `media/pulse/world-iron-ore.png` | Native Pulse QA capture: `native-world-reset/selected-goods-2601-normal.png` |
 | `media/pulse/steel-routes.png` | Native Pulse QA capture: `making-understanding/steel-comparison-entry-normal.png` |
 | `media/pulse/steel-mechanism.png` | Native Pulse QA capture: `trade-to-iron-2026-10-02/global-ore-direct-entry-normal.png` |
 
-The latter two Pulse images remain available even when not featured in the new work page. A map of trade relationships does not identify a shipment’s factory or later use. Keep source and scope captions with the image when reusing it.
+The work page pairs the trade map and the steel comparison. The manufacturing examples are independent of the trade data. Keep the dates and source captions with both images.
 
 Everything committed to this public repository is public, including generator inputs. GitHub Pages exclusions for `tools`, `_portfolio`, and review artifacts control site serving; they are not access controls for GitHub. Do not commit personal archives, private recordings, unpublished notes, credentials, internal reports, or local machine paths.
 

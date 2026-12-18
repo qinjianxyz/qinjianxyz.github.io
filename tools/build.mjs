@@ -9,6 +9,7 @@ const projects = JSON.parse(
   await readFile(join(root, "_portfolio/projects.json"), "utf8"),
 );
 import { housingNote, housingMeta, housingSources } from "./housing-note.mjs";
+import { projectWork } from "./projects.mjs";
 import { siteIndex } from "./site-index.mjs";
 import { artHome, artIndex, artDetail } from "./art.mjs";
 import { archivePath, notePath, outlookCopy, outlookHome, outlookArchive } from "./outlook.mjs";
@@ -96,21 +97,31 @@ function socialActions(l) {
 }
 function footer(l, path) {
   const theme = path.split(/[./]/)[0];
+  const collaborate = theme === "work" || theme === "about";
   const prompt = ({
-    work: t(l,"你在设备上试过什么？","What have you tried on your device?"),
+    "": t(l,"你最近在做什么？","What are you working on?"),
+    work: t(l,"一起做点什么？","Work with me"),
     art: t(l,"哪一句诗留在了你心里？","Which line stayed with you?"),
     outlook: t(l,"哪条证据会让你改判？","What would change your mind?"),
     writing: t(l,"你怎么看？","Where do you see it differently?"),
-    about: t(l,"聊聊你的项目","Tell me about your project"),
+    about: t(l,"聊聊你遇到的问题","What’s getting in the way?"),
   })[theme] || t(l,"你最近在研究什么？","What are you studying right now?");
   const invitation = ({
-    work: t(l,"如果你也在做本地 AI，我想听听哪一项测试让你改变了设计。","If you build with local AI, I’d love to hear about a test that changed your design."),
+    "": t(l,
+      `我想认识对这五个问题有不同判断的投资者，也想和你一起做<a href="${local(l,'about.html')}#mission">让人多一些自由</a>的工具。欢迎发来一份改变了你看法的资料，或聊聊<a href="${local(l,'work.html')}#contact">我们可以一起做的项目</a>。`,
+      `I’d like to meet investors who see a gap in my research and people building tools that <a href="${local(l,'about.html')}#mission">give others more freedom</a>. Send me a source that changed your mind or <a href="${local(l,'work.html')}#contact">a project we could work on together</a>.`
+    ),
+    work: t(l,"我接咨询，也欢迎一起做项目。最近我尤其关注个人 AI 助手之间的协作、软硬件整合和数据可视化。发个例子给我，讲讲谁在用、卡在哪里、你希望有什么改变。","I take on consulting projects and welcome collaborators. I’m especially interested in how personal AI agents work together, how software controls hardware and how to visualize data. Send me one example of what you’re working on. Who uses it, where do they get stuck, and what would you like them to be able to do?"),
     art: t(l,"可以带着一句诗，来聊聊你读到的画面。","Send me a line of poetry and tell me what you pictured."),
     outlook: t(l,"如果你有另一种解释，欢迎把原始表格或一手资料发给我。","If you read the evidence differently, send me the original table or a source you trust."),
-    about: t(l,"咨询项目可以直接在 Telegram 上联系我。告诉我你在做什么、卡在了哪一步。","For consulting, send me a short note on Telegram about the problem and the decision you’re facing."),
+    about: t(l,"想找我做咨询或一起开发，发来你想解决的问题和已经试过的办法。如果你对我的研究有不同判断，欢迎带上让我重新思考的一份原始资料。","For consulting or a collaboration, tell me what you want to change and what you’ve tried. If you disagree with a research thesis, send me the source that changed your mind."),
   })[theme] || t(l,"我在 X 上写短评。想讨论研究、交流工程问题或洽谈咨询，欢迎在 Telegram 上联系我。","I share short notes on X. For research, engineering or consulting, send me a message on Telegram.");
+  const actions = collaborate ? `<div class="profile-actions">
+    <a class="profile-action profile-follow" href="https://t.me/rayq_ai">${t(l,"在 Telegram 联系我","Message me on Telegram")} ${arrow}</a>
+    <a class="text-link" href="https://x.com/rayq_ai">${t(l,"在 X 关注我","Follow on X")} ${arrow}</a>
+  </div>` : socialActions(l);
   return `<footer id="contact">
-    <div class="wrap correspondence"><div><h2>${prompt}</h2><p>${invitation}</p></div>${socialActions(l)}</div>
+    <div class="wrap correspondence"><div><h2>${prompt}</h2><p>${invitation}</p></div>${actions}</div>
     <div class="wrap site-footer">${signature(l)}<span>© 2026 Ray Qin</span>
       <a href="/lens-duo/privacy.html">Lens Duo ${t(l, "隐私", "privacy")}</a>
       <a href="/pulse/privacy.html">Pulse ${t(l, "隐私", "privacy")}</a>
@@ -146,10 +157,11 @@ function shell(l, path, page, title, description, body, article, artwork) {
   const shareKey = ["home","outlook","writing"].includes(page)
     ? (path || "home").split("/").pop().replace(/\.html$/, "") : "";
   const visual = artwork || (page === "art" ? artworks.find(a => a.originalWork) : undefined);
+  const vehicleImage = projects.find(p => p.id === "autonomous-vehicle").image;
   const shareImage = shareKey ? `/media/social/${l}-${shareKey}.jpg` :
-    visual ? visual.image.thumb : page === "work" ? projects[0].image.src : "/media/education/ray-outdoors.jpg";
+    visual ? visual.image.thumb : page === "work" ? vehicleImage.src : "/media/education/ray-outdoors.jpg";
   const shareAlt = shareKey ? `Ray Qin · ${title}` :
-    visual ? visual.alt[l] : page === "work" ? projects[0].image.alt[l] : t(l, "Ray 在旅途中", "Ray outdoors on a trip");
+    visual ? visual.alt[l] : page === "work" ? vehicleImage.alt[l] : t(l, "Ray 在旅途中", "Ray outdoors on a trip");
   const socialMeta = `<meta property="og:locale" content="${l === 'zh' ? 'zh_CN' : 'en_US'}">
     <meta property="og:site_name" content="Ray Qin">
     <meta name="twitter:card" content="summary_large_image"><meta name="twitter:creator" content="@rayq_ai">
@@ -166,12 +178,13 @@ function shell(l, path, page, title, description, body, article, artwork) {
   if (article) structured.image = origin + shareImage;
   const styles = ["/assets/ray.css"];
   if (page === "search") styles.push("/assets/search.css");
+  if (page === "work") styles.push("/assets/projects.css");
   if (page === "art") styles.push("/assets/art.css");
   if (page === "home" || path === archivePath) styles.push("/assets/theses.css");
   if (path === notePath) styles.push("/assets/outlook.css");
   const styleLinks = styles.map(href => `<link rel="stylesheet" href="${href}">`).join("");
-  const archiveScript = page === "search" ? '<script src="/assets/search.js" defer></script>' : path === archivePath ? '<script src="/assets/theses.js" defer></script>' : "";
-  return `<!doctype html>\n<html lang="${l === "zh" ? "zh-CN" : "en"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)} · Ray Qin</title><meta name="description" content="${esc(description)}"><meta name="theme-color" content="#fbf8f1"><link rel="icon" href="/assets/mark.svg" type="image/svg+xml"><link rel="preload" as="font" type="font/woff2" href="/assets/fonts/newsreader-latin.woff2" crossorigin><link rel="canonical" href="${url}"><link rel="alternate" hreflang="zh-CN" href="${origin + local("zh", path)}"><link rel="alternate" hreflang="en" href="${origin + local("en", path)}"><link rel="alternate" hreflang="x-default" href="${origin + local("en", path)}"><meta property="og:type" content="${article ? "article" : "website"}"><meta property="og:title" content="${esc(title)} · Ray Qin"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${origin}${shareImage}"><meta property="og:image:alt" content="${esc(shareAlt)}">${socialMeta}${styleLinks}<script src="/assets/ray.js" defer></script>${archiveScript}<script type="application/ld+json">${JSON.stringify(structured).replaceAll("<", "\\u003c")}</script></head><body id="top" class="page-${page}">${header(l, page, path)}<main id="main">${body}</main>${footer(l, path)}<dialog class="image-dialog" aria-label="${t(l, "照片与作品大图", "Image viewer")}"><button class="dialog-close" aria-label="${t(l, "关闭大图", "Close image")}">${t(l, "关闭", "Close")} ×</button><img alt=""><p></p><div class="dialog-navigation"><button class="image-previous" aria-label="${t(l,"上一张图片","Previous image")}">← ${t(l,"上一张","Previous")}</button><span class="image-count" role="status" aria-live="polite"></span><button class="image-next" aria-label="${t(l,"下一张图片","Next image")}">${t(l,"下一张","Next")} →</button></div></dialog></body></html>\n`;
+  const pageScript = page === "work" ? '<script src="/assets/projects.js" defer></script>' : page === "search" ? '<script src="/assets/search.js" defer></script>' : path === archivePath ? '<script src="/assets/theses.js" defer></script>' : "";
+  return `<!doctype html>\n<html lang="${l === "zh" ? "zh-CN" : "en"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)} · Ray Qin</title><meta name="description" content="${esc(description)}"><meta name="theme-color" content="#fbf8f1"><link rel="icon" href="/assets/mark.svg" type="image/svg+xml"><link rel="preload" as="font" type="font/woff2" href="/assets/fonts/newsreader-latin.woff2" crossorigin><link rel="canonical" href="${url}"><link rel="alternate" hreflang="zh-CN" href="${origin + local("zh", path)}"><link rel="alternate" hreflang="en" href="${origin + local("en", path)}"><link rel="alternate" hreflang="x-default" href="${origin + local("en", path)}"><meta property="og:type" content="${article ? "article" : "website"}"><meta property="og:title" content="${esc(title)} · Ray Qin"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${origin}${shareImage}"><meta property="og:image:alt" content="${esc(shareAlt)}">${socialMeta}${styleLinks}<script src="/assets/ray.js" defer></script>${pageScript}<script type="application/ld+json">${JSON.stringify(structured).replaceAll("<", "\\u003c")}</script></head><body id="top" class="page-${page}">${header(l, page, path)}<main id="main">${body}</main>${footer(l, path)}<dialog class="image-dialog" aria-label="${t(l, "照片与作品大图", "Image viewer")}"><button class="dialog-close" aria-label="${t(l, "关闭大图", "Close image")}">${t(l, "关闭", "Close")} ×</button><img alt=""><p></p><div class="dialog-navigation"><button class="image-previous" aria-label="${t(l,"上一张图片","Previous image")}">← ${t(l,"上一张","Previous")}</button><span class="image-count" role="status" aria-live="polite"></span><button class="image-next" aria-label="${t(l,"下一张图片","Next image")}">${t(l,"下一张","Next")} →</button></div></dialog></body></html>\n`;
 }
 function board(l) {
   const order = [3,0,2,1,4];
@@ -227,9 +240,15 @@ function home(l) {
   ${outlookHome(l, local)}
   <section class="home-work wrap" id="selected-work" aria-labelledby="projects">
     <header class="section-heading"><div><p class="eyebrow">${t(l,"工程实践","Engineering")}</p>
-      <h2 id="projects">${t(l,"我做的两款工具","Tools I’ve built")}</h2></div>
+      <h2 id="projects">${t(l,"我做的项目","Selected projects")}</h2></div>
       <a class="text-link" href="${local(l, "work.html")}">${t(l, "全部项目", "All projects")} ${arrow}</a>
     </header>
+    <a class="home-vehicle" href="${local(l,'work.html')}#autonomous-vehicle">
+      <img src="/media/education/autonomous-car-640.jpg" data-fallback="/media/education/autonomous-car.jpg" width="640" height="480" alt="" loading="lazy">
+      <div><p class="eyebrow">${t(l,"UC San Diego · 软硬件协同","UC San Diego · Hardware & software")}</p>
+      <h3>${t(l,"让一辆小车看见车道、转动前轮","How I got a small car to follow a lane")}</h3></div>
+      <span aria-hidden="true">↗</span>
+    </a>
     <div class="app-projects">
       <article><a class="home-product" href="${local(l,'work.html')}#prism-duo">
         <div class="product-frame"><img src="/media/projects/prism-workspace.png" loading="lazy" width="2852" height="2006" alt="${esc(projects[0].image.alt[l])}"></div>
@@ -238,7 +257,7 @@ function home(l) {
         <a class="text-link" href="${local(l,'work.html')}#prism-duo-tests">${t(l,"查看真机测试与局限","Device tests and limits")} →</a>
       </article>
       <article><a class="home-product" href="${local(l,'work.html')}#lens-duo">
-        <div class="product-frame"><img src="${lens.image.src}" width="${imageDimensions[lens.id][0]}" height="${imageDimensions[lens.id][1]}" alt="${esc(lens.image.alt[l])}" loading="lazy"></div>
+        <div class="product-frame"><img src="${lens.image.src}" width="1460" height="1027" alt="${esc(lens.image.alt[l])}" loading="lazy"></div>
         <h3>Lens Duo ${esc(lens.version)} ${arrow}</h3></a>
         <p>${t(l,"我想让照片和视频也能像代码一样并排比对。我可以放大原图，检查一次修图动了哪些细节，也可以把两次挥杆对齐到击球那一帧，同步回放。","I wanted the same side-by-side view for photos and video. I can zoom in on the same detail before and after an edit, or sync two golf swings at the instant of impact.")}</p>
         <a class="text-link" href="${esc(lens.links.site[l])}">${t(l,"产品官网","Product site")} ${arrow}</a>
@@ -251,107 +270,6 @@ function home(l) {
       <h2><a href="${local(l, "writing.html")}">${t(l, "精选文章", "Selected essays")} ${arrow}</a></h2>
       <ul>${articles.map(a=>`<li><a href="${local(l,'writing/'+a.slug+'.html')}">${esc(en ? a.title : a.translations.zh.title)}<span>${a.readMinutes} ${t(l,"分钟","min")}</span></a></li>`).join("")}</ul>
     </div>${artHome(l)}
-  </section>`;
-}
-const imageDimensions = {
-  "prism-duo": [2852, 2006],
-  "lens-duo": [1460, 1027],
-  "anvil-sim": [1000, 562],
-  "autonomous-vehicle": [1400, 1050],
-  "life-garden": [1206, 2622],
-  pulse: [750, 1334],
-};
-function imageButton(l, p) {
-  if (!p.image) return "";
-  return `<figure class="case-image case-image-${p.id}"><a class="image-button" href="${p.image.src}" data-image="${p.image.src}" data-caption="${esc(p.image.caption[l])}" aria-label="${t(l, "放大", "Enlarge ") + p.name}"><img src="${p.image.src}" alt="${esc(p.image.alt[l])}" width="${imageDimensions[p.id][0]}" height="${imageDimensions[p.id][1]}" loading="${p.id === "prism-duo" ? "eager" : "lazy"}"><span class="enlarge-label">${t(l, "查看大图", "View full image")} ${arrow}</span></a><figcaption>${esc(p.image.caption[l])}</figcaption></figure>`;
-}
-function productLinks(l, p) {
-  if (!p.links) return "";
-  const site = esc(p.links.site[l]);
-  if (p.links.research && p.links.example) return `<div class="product-links">
-    <a class="button" href="${site}">${t(l, "访问 Prism Duo 官网", "Visit Prism Duo")} ${arrow}</a>
-    <a class="text-link" href="${esc(p.links.example)}">${t(l, "查看示例项目", "Sample project")} ${arrow}</a>
-    <a class="text-link" href="${esc(p.links.research)}">${t(l, "真机测试", "Device tests")} ${arrow}</a>
-  </div>`;
-  return `<div class="product-links">
-    <a class="button" href="${esc(p.links.store)}">${t(l, "在 App Store 查看", "View on the App Store")} ${arrow}</a>
-    <a class="text-link" href="${site}">${t(l, "产品官网", "Product site")} ${arrow}</a>
-    <a class="text-link" href="${site}#film">${t(l, "观看 29 秒演示", "Watch the 29s demo")} ${arrow}</a>
-  </div>`;
-}
-function lensStudy(l, p) {
-  if (p.id !== "lens-duo") return "";
-  return `<section class="lens-photos" id="lens-photo-example" aria-labelledby="lens-photo-title">
-    <div>
-      <p class="case-number">Lens Duo ${esc(p.version)} · ${t(l, "AI 实验室与内置样片", "AI Lab and the sample photos")}</p>
-      <h3 id="lens-photo-title">${t(l, "眼睛变蓝了，胡须呢？", "Blue eyes. Same whiskers?")}</h3>
-      <p>${t(l, "我让一台 iPhone Duo 把猫的虹膜改成天蓝色，保留瞳孔、反光和毛发。我更关心的其实是胡须。放大对照发现，选定的胡须区域里，6,960 个像素都和原图一致。", "I asked a model running on an iPhone Duo to turn just the cat’s irises sky blue. I was more interested in the whiskers. In the patch I checked, all 6,960 pixels matched the original.")}</p>
-      <p>${t(l, "这张蓝眼猫来自本机 AI 实验。商店版内置了两张图，点“对比” → “体验照片对比”就能一起放大。我的目标是让你用一句话提出修改，再从原片刷回想保留的细节。", "The blue eyes came from an on-device experiment. Choose Compare → Try photo demo in Lens Duo to inspect the finished pair. My goal is to let you describe a change, then brush back any details you want to keep from the original.")}</p>
-      <a class="text-link" href="${esc(p.links.site[l])}lab/">${t(l, "去 AI 实验室逐处检查", "Inspect the pixels in AI Lab")} ${arrow}</a><br>
-      <a class="text-link" href="${esc(p.links.site[l])}#photos">${t(l, "到官网查看照片示例", "More photo examples")} ${arrow}</a>
-    </div>
-    <figure>
-      <div class="lens-pair">
-        <img width="451" height="300" loading="lazy" src="/media/projects/chelsea-a.png" alt="${t(l, "金色眼睛的虎斑猫", "Tabby cat with golden eyes")}">
-        <img width="451" height="300" loading="lazy" src="/media/projects/chelsea-b.png" alt="${t(l, "同一只猫的蓝眼睛版本", "The same tabby with blue eyes")}">
-        <input type="range" aria-label="${t(l,"拖动对照原片和改图","Slide to compare the original and the edit")}" min="0" max="100" value="50" hidden>
-      </div>
-      <div class="compare-labels" hidden><span>${t(l,"原片","Original")}</span><span>${t(l,"拖动对比","Slide to compare")}</span><span>${t(l,"实验结果","Lab edit")}</span></div>
-      <figcaption>${t(l, "Lens Duo 1.2 供你对比成片，不含 AI 修图。", "Lens Duo 1.2 includes the sample pair. AI editing is still in development.")} <a href="/media/projects/lens-duo-credit.txt">Chelsea · CC0</a></figcaption>
-    </figure>
-  </section>
-  <section class="lens-study" aria-labelledby="lens-example">
-    <div>
-      <p class="case-number">${t(l, "应用内置样片 · 8 秒", "Built-in example · 8 seconds")}</p>
-      <h3 id="lens-example">${t(l, "球杆在第几帧碰到球？", "Which frame counts as impact?")}</h3>
-      <p>${t(l, "我用两段动画来演示怎么对齐。左边第 2 秒击球，右边第 3 秒击球。把两次击球都标为零点，就能看清两个人挥杆的节奏有什么不同。", "I made two animated clips to show how alignment works. The club meets the ball at 2 seconds on the left and 3 seconds on the right. Setting both hits to time zero makes the difference in tempo easy to see.")}</p>
-      <p>${t(l, "我在击球前后各取一秒，用四分之一倍速导出。试着停在第 4 秒，两边的球杆会同时触球。", "I kept one second on either side of contact and exported at quarter speed. Pause at 4 seconds to see both clubs meet the ball.")}</p>
-      <a class="text-link" href="${esc(p.links.site[l])}#try">${t(l, "去官网逐帧查看", "Step through the replay frame by frame")} ${arrow}</a>
-    </div>
-    <figure>
-      <video controls playsinline muted preload="none" width="1280" height="800" poster="/media/projects/lens-duo-impact.webp" aria-label="${t(l, "两段挥杆动画在第 4 秒同时击球，无声", "Silent side-by-side swings with both impacts at four seconds")}">
-        <source src="/media/projects/lens-duo-compare.mp4" type="video/mp4">
-      </video>
-      <figcaption>${t(l, "Lens Duo 直接导出 · ¼ 倍速 · 无声 MP4", "Exported from Lens Duo · ¼ speed · Silent MP4")}</figcaption>
-    </figure>
-  </section>`;
-}
-function work(l) {
-  const active = projects.filter(p => p.id === "prism-duo" || p.id === "lens-duo");
-  const archive = projects.filter(p => !active.includes(p));
-  const study = (p, i) => `<article class="work-case${p.image ? "" : " text-case"}" id="${p.id}">
-    <div class="case-top"><p class="case-number">0${i+1} / ${esc(p.eyebrow[l])}</p><span class="status">${p.version ? esc(p.version) + " · " : ""}${esc(p.status[l])}</span></div>
-    <div class="case-grid"><div class="case-heading"><h2>${esc(p.name)}</h2><h3>${esc(p.title[l])}</h3>
-      <p class="case-summary">${esc(p.summary[l])}</p>${productLinks(l,p)}</div>
-      ${imageButton(l,p)}
-    </div>
-    ${lensStudy(l,p)}
-    <details class="case-notes" id="${p.id}-tests"><summary>${t(l,"工程取舍与测试范围","Engineering decisions and test limits")}</summary>
-      <div class="case-content">
-        <div><h4>${t(l,"我的工作","The work")}</h4><p>${esc(p.contribution[l])}</p></div>
-        <div><h4>${t(l,"设计取舍","Design decision")}</h4><p>${esc(p.decision[l])}</p></div>
-        <div><h4>${p.links?.store ? t(l,"使用条件","Availability") : t(l,"验证范围","Scope of this version")}</h4><p>${esc(p.boundary[l])}</p></div>
-      </div><ul class="skill-list" aria-label="${t(l,"相关技术","Related technologies")}">${p.skills.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>
-    </details></article>`;
-  return `<section class="page-intro wrap">
-    <div><p class="eyebrow">${t(l,"工程实践","Engineering")}</p><h1>${t(l,"项目与实验","Projects")}</h1></div>
-    <p class="lede">${t(l,"改了一段代码，怎么知道修好了？修了一张照片，怎么知道别处没被动过？这两个问题，促使我做了两款能在设备上核对结果的工具。","How do I know a fix worked, or that a photo edit left the rest of the image alone? Those questions led me to build two tools for checking the result on the device itself.")}</p>
-  </section>
-  <nav class="project-nav wrap" aria-label="${t(l,"跳到项目","Jump to project")}">
-    ${active.map(p=>`<a href="#${p.id}">${p.name}</a>`).join("")}
-    <a href="#ziprecruiter">ZipRecruiter</a><a href="#archive">${t(l,"其他项目","Project archive")}</a>
-  </nav>
-  <div class="work-cases wrap">${active.map(study).join("")}</div>
-  <section id="ziprecruiter" class="professional-work wrap">
-    <div><p class="eyebrow">${t(l,"工作经历","Experience")}</p><h2>ZipRecruiter</h2><p>${t(l,"前高级软件工程师","Former senior software engineer")}</p></div>
-    <article><h3>${t(l,"认证系统","Authentication")}</h3><p>${t(l,"我参与重构注册与认证系统，用 React、Next.js 和 Go、gRPC 开发多个产品团队共用的验证码与自动登录服务。","I helped rebuild sign-up and authentication across product teams. We shared React and Next.js interfaces and Go services over gRPC for one-time codes and automatic login.")}</p></article>
-    <article><h3>${t(l,"推荐与检索","Retrieval")}</h3><p>${t(l,"我为职位和候选人推荐开发向量检索流程，把相似度搜索、混合检索和筛选接入产品。","I built retrieval pipelines for job and candidate recommendations, combining embedding similarity, hybrid search and filters.")}</p></article>
-  </section>
-  <section class="archive wrap" id="archive">
-    <h2>${t(l,"其他项目","Project archive")}</h2>
-    ${archive.map(p=>`<details class="archive-item" id="${p.id}"><summary><strong>${esc(p.name)}</strong><span>${esc(p.status[l])}</span></summary>
-      <div class="case-grid"><div><h3>${esc(p.title[l])}</h3><p>${esc(p.summary[l])}</p><p>${esc(p.contribution[l])}</p><p>${esc(p.decision[l])}</p><p class="case-boundary">${esc(p.boundary[l])}</p>
-        <ul class="skill-list">${p.skills.map(s=>`<li>${esc(s)}</li>`).join("")}</ul></div>${imageButton(l,p)}</div></details>`).join("")}
   </section>`;
 }
 function writing(l) {
@@ -404,17 +322,24 @@ function about(l) {
   return `<section class="about-hero wrap"><div>
     <p class="eyebrow">${t(l, "关于我", "About me")}</p>
     <h1>Ray Qin <span lang="zh-CN">秦剑</span></h1>
-    <p class="lede" id="consulting">${t(l, '我全职做对冲基金管理，也承接<a href="https://t.me/rayq_ai">咨询项目</a>。', 'I work full time as a hedge fund manager and also take on <a href="https://t.me/rayq_ai">consulting projects</a>.')}</p>
-    <p class="about-position">${t(l, "我搭建了 RQS，用它研究如何投资自己的资金。我不对外募资，不出售 RQS 的使用权，也不提供投资建议。", "I built RQS to guide how I invest my own capital. I don’t raise outside money, sell access to RQS, or offer investment advice.")}</p>
+    <p class="lede" id="mission">${t(l, "我希望每个人都能更自由地选择自己的生活。", "I want everyone to have more freedom to choose how they live.")}</p>
+    <p>${t(l,
+      `房租影响你有没有底气拒绝一份工作。推荐系统影响你能不能看到这份工作。我在 ZipRecruiter 做过<a href="${local(l,'work.html')}#ziprecruiter">职位推荐</a>，现在用 RQS 研究<a href="${local(l,archivePath)}#young-adults">年轻人何时能负担得起独立生活</a>。`,
+      `Rent shapes which jobs you can afford to turn down. A recommendation system shapes which ones you see in the first place. At ZipRecruiter, I worked on <a href="${local(l,'work.html')}#ziprecruiter">job recommendations</a>. At RQS, I study <a href="${local(l,archivePath)}#young-adults">what it costs to move out</a>.`
+    )}</p>
+    <p>${t(l,"我也珍惜另一种自由。留一个下午陪家人，写几句诗，或是在大家都点头时，再想一想。","I also want the freedom to spend an afternoon with family, write a poem or question an idea everyone else accepts.")}</p>
+    <p id="consulting">${t(l, '我全职做对冲基金管理，也承接<a href="https://t.me/rayq_ai">咨询项目</a>。', 'I work full time as a hedge fund manager and also take on <a href="https://t.me/rayq_ai">consulting projects</a>.')}</p>
+    <p class="about-position">${t(l, "我用 RQS 研究和管理自己的资金。RQS 不对外募资，不出售访问权限，也不提供投资建议。", "I built RQS to guide how I invest my own capital. I don’t raise outside money, sell access to RQS, or offer investment advice.")}</p>
 
-    <p>${t(l, "我在北京长大，后来到美国求学、工作。学工程时养成的习惯，我带到了投资中。看到一个数字，我会先问它到底量了什么。", "I grew up in Beijing and later studied and worked in the US. Engineering left me with a habit I still rely on in markets. Before I trust a number, I want to know exactly what it measures.")}</p>
-    <a class="text-link" href="${local(l, archivePath)}">${t(l, "我的 RQS 研究", "My RQS research")} →</a>
-  </div><figure><img src="/media/education/ray-outdoors.jpg" data-fallback="/media/education/ray-outdoors-640.jpg" alt="${t(l, "Ray 在旅途中", "Ray outdoors on a trip")}" width="1400" height="1400"><figcaption>${t(l, "旅途中。", "On a trip.")}</figcaption></figure></section>
-  <section class="about-story wrap"><div><h2>${t(l, "求学与工作", "Education & work")}</h2></div>
+    <div class="about-links"><a class="text-link" href="${local(l,archivePath)}">${t(l, "我的 RQS 研究", "My RQS research")} →</a>
+      <a class="text-link" href="${local(l,'work.html')}#contact">${t(l,"和我合作","Ways to work with me")} →</a></div>
+  </div><figure><img src="/media/education/ray-outdoors.jpg" data-fallback="/media/education/ray-outdoors-640.jpg" alt="${t(l, "Ray 在旅途中", "Ray outdoors on a trip")}" width="1400" height="1400"></figure></section>
+  <section class="about-story wrap"><div><h2>${t(l, "求学与工作", "Education & work")}</h2>
+      <p>${t(l, "我在北京长大，后来到美国求学、工作。我把工程师的习惯带进了投资。看到一个数字，我会先问它量的究竟是什么。", "I grew up in Beijing and later studied and worked in the US. Engineering left me with a habit I still rely on in markets. Before I trust a number, I want to know exactly what it measures.")}</p></div>
     <div class="timeline">
       <article><h3>San Domenico School</h3><p>${t(l, "在这里读高中，毕业时获 Veritas Award。", "I attended high school here and received the Veritas Award at graduation.")}</p></article>
-      <article><h3>UC San Diego</h3><p>${t(l, "取得机械工程和数学–计算机科学双学士学位，以优等成绩毕业。", "I graduated cum laude with bachelor’s degrees in mechanical engineering and mathematics–computer science.")}</p></article>
-      <article><h3>ZipRecruiter</h3><p>${t(l, "作为高级软件工程师，我参与了推荐检索和用户认证系统的开发。", "As a senior software engineer, I worked on recommendation retrieval and authentication.")}</p><a class="text-link" href="${local(l, "work.html")}">${t(l, "工程经历与项目", "Engineering projects")} →</a></article>
+      <article><h3>UC San Diego</h3><p>${t(l, "取得机械工程和数学–计算机科学双学士学位，以优等成绩毕业。", "I graduated cum laude with bachelor’s degrees in mechanical engineering and mathematics–computer science.")}</p><a class="text-link" href="${local(l,'work.html')}#autonomous-vehicle">${t(l,"看小车的软硬件","See my autonomous car")} →</a></article>
+      <article><h3>ZipRecruiter</h3><p>${t(l, "我曾任高级软件工程师，参与整合注册与登录入口，为求职者和雇主开发推荐检索，也主持了公司第一场 Cursor 工作坊。", "As a senior software engineer, I helped unify sign-in, built retrieval for job and candidate recommendations and led the company’s first Cursor workshop.")}</p><a class="text-link" href="${local(l, "work.html")}#ziprecruiter">${t(l, "我在 ZipRecruiter 做了什么", "My work at ZipRecruiter")} →</a></article>
     </div>
   </section>
   <section class="about-story wrap">
@@ -424,6 +349,7 @@ function about(l) {
       <h3>${esc(personalAgents[l])}</h3>
       <p>${t(l, "假如我们研究同一个问题，却得出了不同结论，我想让两个个人 AI 助手只看各自获准分享的资料，找出最早出现分歧的地方。是我漏看了一张表，还是我们对同一个数字有不同的解释？", "Suppose you and I study the same company and disagree. I’d like our personal AI agents to compare only the evidence each of us agrees to share. Did I miss a table, or did we read the same number differently?")}</p>
     </section>
+    <p><a class="text-link" href="${local(l,'work.html')}#enterprise-os">${t(l,"我怎样让 AI 助手交接工作","How I handle handoffs between agents")} →</a></p>
     ${appIntro(l)}</div>
   </section>
   <section class="about-outside wrap"><h2>${t(l, "工作之外", "Outside work")}</h2><div>
@@ -462,13 +388,13 @@ for (const l of ["en", "zh"]) {
     l,
     "work.html",
     "work",
-    t(l, "工程与实践", "Engineering & projects"),
+    t(l, "工程项目与合作", "Engineering projects & collaboration"),
     t(
       l,
-      "Prism Duo 的离线编程测试、Lens Duo 的照片与视频对比，以及 Ray 的工程经历。",
-      "Explore offline coding with Prism Duo, try the Lens Duo photo comparison and see the decisions behind Ray’s engineering projects.",
+      "从 UC San Diego 的自动驾驶小车到 ZipRecruiter 的推荐系统，再到个人 AI 工具。了解我做过什么，以及怎样和我合作。",
+      "See how my track car steered, how I built job recommendations at ZipRecruiter and what I build for phones. Get in touch about a project.",
     ),
-    work(l),
+    projectWork(l, projects, local),
   );
   await save(
     l,

@@ -15,8 +15,8 @@
       "en": "A coding agent that can run its own tests on my phone."
     },
     "summary": {
-      "zh": "离开电脑、断开网络后，我仍然想随手改一个小项目。Prism Duo 在 iPhone 和 iPad 上运行模型和代码。美国区计划一次买断 $0.99，无需注册或订阅。",
-      "en": "I wanted to fix a bug away from my computer, even without a connection. Prism Duo runs the model and the code on iPhone and iPad. I’ve set the US launch price at $0.99, paid once. No account or subscription."
+      "zh": "Prism Duo 在 iPhone 和 iPad 上运行模型和代码。美国区计划一次买断 $0.99，无需注册或订阅。",
+      "en": "Prism Duo runs the model and the code on iPhone and iPad. I’ve set the US launch price at $0.99, paid once. No account or subscription."
     },
     "contribution": {
       "zh": "我用 Swift 把本地模型接到项目文件和测试工具上。助手读取失败的测试，提出修改。我核对差异后批准保存，再看修复后的代码能否通过测试。工作区支持 JavaScript、部分 Python 3，以及 HTML 和 CSS 的本地预览。",
@@ -122,84 +122,31 @@
     }
   },
   {
-    "id": "anvil-sim",
-    "name": "Anvil Sim",
-    "status": {
-      "zh": "已放弃",
-      "en": "Abandoned"
-    },
-    "eyebrow": {
-      "zh": "机械工程 × 软件",
-      "en": "Mechanical engineering × software"
-    },
-    "title": {
-      "zh": "用于早期设计筛选的模拟工作台。",
-      "en": "A simulation workbench for early design decisions."
-    },
-    "summary": {
-      "zh": "在 Mac 上集中管理几何模型、计算假设、模拟结果和审阅材料，帮助比较早期设计方案。",
-      "en": "A Mac app that brings geometry, assumptions, simulation results, and review materials together to help compare early design options."
-    },
-    "contribution": {
-      "zh": "我想把机械工程中遇到的问题做成原生软件工具。我当时的工作包括 Swift 与 Metal 界面、Rust 求解流程，以及输入和结果的追溯。",
-      "en": "I started Anvil to build native software for mechanical engineering problems. My work included Swift and Metal interfaces, Rust simulation workflows, and tracing results back to their inputs."
-    },
-    "decision": {
-      "zh": "把计算设置和适用限制与结果放在一起，方便审阅。AI 可以协助准备与检查，工程判断仍由人作出。",
-      "en": "Show the setup and limitations alongside the results so they can be reviewed together. AI can help with preparation and review; engineering judgment remains with the person using it."
-    },
-    "boundary": {
-      "zh": "部分模拟流程已在限定范围内进行数值检查，其他流程仍用于回放或探索。尚未与物理实验对照验证，也未获得工程认证。",
-      "en": "Some simulation workflows have numerical checks within a limited scope; others are still exploratory or replay-based. They have not been validated against physical experiments or certified for engineering use."
-    },
-    "image": {
-      "src": "/media/projects/anvil.jpg",
-      "alt": {
-        "zh": "Anvil Sim 开发预览，展示结构、热与流体模拟流程及各自的限制说明",
-        "en": "Anvil Sim development preview showing structural, thermal, and fluid workflows with their limitations"
-      },
-      "caption": {
-        "zh": "开发预览 · 早期设计筛选流程",
-        "en": "Development preview · early design screening workflows"
-      }
-    },
-    "skills": [
-      "Swift",
-      "Metal",
-      "Rust",
-      "Simulation workflows"
-    ],
-    "sourceNote": {
-      "zh": "依据项目说明、验证范围文档与保留的开发预览。这里不把演示等同于客户交付。",
-      "en": "Based on project documentation, stated verification scope, and the retained development preview. A demonstration does not establish customer delivery."
-    }
-  },
-  {
     "id": "autonomous-vehicle",
     "name": "Autonomous Vehicle",
     "status": {
-      "zh": "过往工程项目",
-      "en": "Past engineering project"
+      "zh": "加州大学圣迭戈分校",
+      "en": "UC San Diego"
     },
     "eyebrow": {
-      "zh": "感知 × 控制 × 硬件",
-      "en": "Perception × control × hardware"
+      "zh": "UC San Diego · 软硬件协同",
+      "en": "UC San Diego · Hardware & software"
     },
     "title": {
-      "zh": "在小车上连接视觉与控制。",
-      "en": "Connecting computer vision to vehicle control."
+      "zh": "1∶8 自动驾驶小车",
+      "en": "A self-driving car at 1:8 scale"
     },
     "summary": {
-      "zh": "一个小型自动驾驶车项目，结合视觉感知、嵌入式计算、车道跟随与转向控制。",
-      "en": "A small autonomous-vehicle project combining visual perception, embedded computing, lane following, and steering control."
+      "zh": "小车入弯时如果跑偏了，该调摄像头、查模型，还是改转向？在这个项目里，我把三者接在了一起。",
+      "en": "If the car drifts wide on a bend, do I adjust the camera, check the model or change the steering? I worked on all three."
     },
     "contribution": {
-      "zh": "我在 Jetson Nano 上运行车道跟随程序，并用 ROS2、YOLOv5 和 OpenCV 构建物体检测流程，将视觉处理与车辆硬件连接起来。",
-      "en": "I worked on lane-following software running on a Jetson Nano and an object-detection pipeline using ROS2, YOLOv5, and OpenCV, integrating computer vision with the vehicle’s hardware."
+      "zh": "我把摄像头、车载计算和转向、油门控制接在一起，另外用 ROS 2、YOLOv5 和 OpenCV 搭了目标检测流程。",
+      "en": "I integrated the camera and onboard computer with the car’s steering and throttle. I also built a separate object detector with ROS 2, YOLOv5 and OpenCV."
     },
     "decision": {
-      "zh": "在同一台车上调试感知与控制，处理摄像头、计算程序和执行机构之间的配合问题。",
-      "en": "Develop perception and control on the same vehicle, where the camera, software, and actuators have to work together."
+      "zh": "每一次转向，都会改变摄像头下一帧看到的画面。只有把车开起来，才能检验整个控制回路。",
+      "en": "A turn changes what the camera sees next. Testing on the car keeps the whole feedback loop in view."
     },
     "boundary": {
       "zh": "这是小型实验车辆项目，不代表公共道路自动驾驶能力。",
@@ -212,47 +159,99 @@
         "en": "The project vehicle with a camera, compute board, wiring, and control hardware mounted on its chassis"
       },
       "caption": {
-        "zh": "项目实物 · 摄像头、计算与控制",
-        "en": "Project hardware · sensing, computation, and control"
+        "zh": "实车侧面。摄像头在右，车载计算板在左。",
+        "en": "The camera sits above the front wheels, with the computer at the back."
       }
     },
     "skills": [
-      "ROS2",
       "Jetson Nano",
+      "ROS 2",
+      "ROS2",
       "YOLOv5",
-      "OpenCV"
+      "OpenCV",
+      "robotics",
+      "computer vision",
+      "autonomous vehicle",
+      "自动驾驶小车",
+      "机器人",
+      "机械工程",
+      "硬件",
+      "车道跟随"
     ],
     "sourceNote": {
       "zh": "依据本人先前公开的项目描述与实物照片；未保留足够测试依据的准确率数字不在此引用。",
       "en": "Based on my earlier public project account and hardware photograph. Accuracy figures without sufficient retained test evidence are omitted."
+    },
+    "parts": [
+      {
+        "label": {
+          "zh": "摄像头",
+          "en": "Camera"
+        },
+        "body": {
+          "zh": "我把前置摄像头接到车载计算机上。支架稍微倾斜，同一个弯道在画面里的位置就会变。",
+          "en": "I connected the front camera to the onboard computer. Tilt the mount even slightly and the same bend looks different."
+        }
+      },
+      {
+        "label": {
+          "zh": "车载视觉",
+          "en": "Onboard vision"
+        },
+        "body": {
+          "zh": "我在 NVIDIA Jetson Nano 上跑车道跟随模型，另用 ROS 2、YOLOv5 和 OpenCV 搭了目标检测流程。",
+          "en": "I ran a lane-following model on an NVIDIA Jetson Nano. I also built a separate object detector with ROS 2, YOLOv5 and OpenCV."
+        }
+      },
+      {
+        "label": {
+          "zh": "转向和油门",
+          "en": "Steering & throttle"
+        },
+        "body": {
+          "zh": "我把软件接到小车的转向和油门上。车轮一转，模型在下一帧看到的路就变了。",
+          "en": "I connected the software to the car’s steering and throttle. Each correction changes the view the model gets in the next frame."
+        }
+      }
+    ],
+    "secondImage": {
+      "src": "/media/projects/car.jpeg",
+      "alt": {
+        "zh": "另一种实车配置，能看到黄色摄像头支架、连线、车载计算板和架空的前轮。",
+        "en": "A second track setup with a yellow camera mount, exposed wiring, a Jetson board and the front wheels raised off the table."
+      },
+      "caption": {
+        "zh": "另一套装配。黄色支架把镜头固定在前轴上方。",
+        "en": "A second setup, with the camera on a yellow mount above the front axle."
+      }
     }
   },
   {
     "id": "life-garden",
     "name": "Life Garden",
     "status": {
-      "zh": "开发原型",
-      "en": "Development prototype"
+      "zh": "iPhone 原型",
+      "en": "iPhone prototype"
     },
     "eyebrow": {
-      "zh": "生活记录 × 产品设计",
-      "en": "Journaling × product design"
+      "zh": "时间与记忆",
+      "en": "Time & memory"
     },
     "title": {
-      "zh": "用一座花园，记录日常的积累。",
-      "en": "A growing garden for your everyday life."
+      "zh": "我的时间花在了哪里？",
+      "en": "What did I make time for?"
     },
     "summary": {
-      "zh": "一个实验性的 iPhone 应用，把日记、习惯、日历和专注记录与花园的生长联系起来。",
-      "en": "An experimental iPhone app that connects journaling, habits, a calendar, and focus sessions to a garden that grows over time."
+      "zh": "日历上空着一个下午。过了半年，我还记得那天做了什么吗？我做了 Life Garden，把日记、习惯和专注时光，化成一座慢慢长大的花园。",
+      "en": "A calendar can tell me I had a free afternoon. I wanted to remember what I did with it. In Life Garden, journal entries, habits and focus sessions help a little garden grow."
     },
     "contribution": {
       "zh": "我想尝试另一种记录生活的方式：既能翻看某一天的细节，也能看见日积月累的变化。",
       "en": "I explored a way to record everyday life that lets you revisit individual days and see a longer record take shape."
     },
     "decision": {
-      "zh": "时间线保留每天的细节，花园呈现长期的积累，让记录值得经常回看。",
-      "en": "Keep the daily details in a timeline and reflect their accumulation in the garden, giving people a reason to return to their records."
+      "zh": "有时我只想看花园又长大了多少。有时我想翻回那一天，看看那几个小时留给了谁。",
+      "en": "Sometimes I just want to see how the garden has grown. Other days, I open the timeline to remember who I spent those hours with."
     },
     "boundary": {
       "zh": "图中为开发原型，记录为虚构示例。",
@@ -265,8 +264,8 @@
         "en": "Life Garden prototype showing journal entries, focus time, and a small garden with fictional sample data"
       },
       "caption": {
-        "zh": "开发版界面 · 虚构示例记录",
-        "en": "Development screen · fictional sample records"
+        "zh": "iPhone 原型，使用虚构的日记记录。",
+        "en": "Life Garden on iPhone, with fictional journal entries."
       }
     },
     "skills": [
@@ -283,28 +282,28 @@
     "id": "enterprise-os",
     "name": "Enterprise OS",
     "status": {
-      "zh": "内部工程工具",
-      "en": "Internal engineering tool"
+      "zh": "开发工具",
+      "en": "Developer tools"
     },
     "eyebrow": {
-      "zh": "AI 开发 × 工作连续性",
-      "en": "AI development × project continuity"
+      "zh": "与 AI 协作",
+      "en": "Working with AI"
     },
     "title": {
-      "zh": "让 AI 协作接得上前一次的工作。",
-      "en": "Picking up where an AI work session left off."
+      "zh": "让下一个 AI 助手接着做",
+      "en": "Picking up where an agent left off"
     },
     "summary": {
-      "zh": "一个轻量工作工具，用于记录项目进度、通过 Git 保护改动并保存验证结果，方便继续开发、检查和回退。",
-      "en": "A lightweight tool for recording project state, preserving changes with Git, and keeping verification results, so AI-assisted work is easier to resume, review, and roll back."
+      "zh": "收到一句「测试通过」，我还得追问，测的是哪一版？一个 AI 助手把工作交给下一个时，我用 Enterprise OS 把原始需求、Git 里的改动和对应的测试结果放在一起。",
+      "en": "When an AI agent says “all tests passed,” my first question is “on which version?” I built Enterprise OS so the next agent can see the original request, the exact Git changes and the results of testing those changes."
     },
     "contribution": {
       "zh": "我用这件工具探索过怎样与 AI 持续协作，让项目进度、代码改动和验证结果能够互相对应。",
       "en": "I used it to explore longer-running work with AI, keeping project state connected to the corresponding code changes and verification results."
     },
     "decision": {
-      "zh": "简化任务编排，保留恢复项目进度、保护改动和执行必要检查的功能。",
-      "en": "Simplify task orchestration around three needs: resuming work, preserving changes, and running the relevant checks."
+      "zh": "我能看清还缺哪一项测试，自己审改动，必要时退回上一版。",
+      "en": "I can review the change, spot a missing test and roll back if I need to."
     },
     "boundary": {
       "zh": "记录所对应的版本仅供内部使用，尚未证明能提高模型准确率，或普遍适用于不同团队。",
@@ -326,24 +325,24 @@
     "id": "pulse",
     "name": "Pulse",
     "status": {
-      "zh": "iOS 内部测试",
-      "en": "iOS internal testing"
+      "zh": "研究可视化",
+      "en": "Visual research"
     },
     "eyebrow": {
-      "zh": "世界贸易 × 物品制造",
-      "en": "Global trade × how things are made"
+      "zh": "从 Pulse 到 RQS",
+      "en": "From Pulse to RQS"
     },
     "title": {
-      "zh": "从贸易地图，看材料与制造。",
-      "en": "Exploring materials and manufacturing through trade."
+      "zh": "一张贸易地图能告诉我什么？",
+      "en": "What can a trade map tell us?"
     },
     "summary": {
-      "zh": "从国家间的贸易关系出发，了解矿物、材料、工艺和设备，追溯日常物品的来源与生产过程。",
-      "en": "Explore trade between countries, then look at the minerals, materials, processes, and equipment behind everyday goods."
+      "zh": "我在 Pulse 里画了一张铁矿石贸易地图，能看出哪些国家从澳大利亚进口铁矿石。要判断一座钢厂能否应对断供，我还得知道它的炉子能不能用废钢。",
+      "en": "I built Pulse to map trade in raw materials. A map can show me which countries buy iron ore from Australia. To judge what a disruption would mean for a steel mill, I also need to know whether its furnaces can take scrap."
     },
     "contribution": {
-      "zh": "我把公开数据与制造知识整理进原生 iOS 应用，让用户可以从地图上的贸易关系继续查看具体商品与生产过程。",
-      "en": "I built an internal iOS prototype that brought together public data and manufacturing knowledge, linking trade maps to individual goods and how they are made."
+      "zh": "我正把这套画图和研究的方法带到 RQS。下一张图，我想把当地库存还能撑几天和替代货源何时到港画在同一条时间轴上。",
+      "en": "I’m bringing this work into RQS. For energy, I want to put two dates on the same timeline. When would local stocks run out? When could a replacement shipment arrive?"
     },
     "decision": {
       "zh": "保留数据的来源与时间，并让地图上的贸易关系连接到相关材料与工艺。",
@@ -360,8 +359,8 @@
         "en": "Pulse iron-ore trade map showing relationships among countries including Australia, Brazil, and China, using CEPII BACI 2024 data"
       },
       "caption": {
-        "zh": "应用截图 · CEPII BACI，2024 年",
-        "en": "App screenshot · CEPII BACI, 2024"
+        "zh": "铁矿石贸易 · CEPII BACI 2024 年。连线表示贸易关系。",
+        "en": "Iron ore trade · CEPII BACI, 2024. Lines connect trading partners."
       }
     },
     "skills": [
@@ -373,6 +372,17 @@
     "sourceNote": {
       "zh": "依据项目说明与保留的原生应用截图；不声称已在 App Store 公开发布。",
       "en": "Based on project documentation and the retained native app screen. Public App Store availability is not claimed."
+    },
+    "secondImage": {
+      "src": "/media/pulse/steel-routes.png",
+      "alt": {
+        "zh": "Pulse 展示用铁矿石或废钢生产钢材的两种工艺示例。",
+        "en": "Pulse comparing two ways to make steel, starting with ore or scrap."
+      },
+      "caption": {
+        "zh": "两种炼钢工艺示例，数据来自美国能源部 2015 年资料。",
+        "en": "Two routes to steel, illustrated with material from the US Department of Energy, 2015."
+      }
     }
   }
 ]

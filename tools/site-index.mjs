@@ -28,9 +28,14 @@ export function siteIndex(l, { articles, projects, artworks, fireInterview, pers
     {
       title: t(l, "工程经历与项目", "Engineering projects"), path: "work.html",
       entries: [
-        ["work.html#ziprecruiter", "ZipRecruiter", t(l, "认证系统、推荐与检索", "Authentication, recommendation and retrieval"),
-          ["职业经历 认证 推荐 检索 authentication recommendation retrieval"]],
-        ...projects.map(p => ["work.html#" + p.id, p.name, p.status[l] + " · " + p.title[l], [p.title[other], p.status[other], p.summary[l], p.summary[other], ...p.skills]]),
+        ...["autonomous-vehicle","ziprecruiter","prism-duo","lens-duo","life-garden","pulse","enterprise-os"].map(id => {
+          if (id === "ziprecruiter") return ["work.html#ziprecruiter", "ZipRecruiter", t(l, "高级软件工程师 · 登录、推荐与 AI 开发", "Senior Software Engineer · Sign-in, recommendations & AI"),
+            ["职业经历 高级软件工程师 认证 推荐 检索 求职 authentication recommendation retrieval Cursor React Next.js gRPC Go senior software engineer"]];
+          const p = projects.find(project => project.id === id);
+          const label = id === "autonomous-vehicle" ? t(l,"自动驾驶小车","Autonomous vehicle") : id === "pulse" ? t(l,"从 Pulse 到 RQS","Pulse to RQS") : p.name;
+          return ["work.html#" + id, label, p.title[l], [p.name, p.title[other], p.summary[l], p.summary[other], p.eyebrow[l], p.eyebrow[other], ...p.skills]];
+        }),
+        ["work.html#contact", t(l, "和我合作", "Work with me"), t(l, "个人 AI 助手、软硬件和数据可视化", "Personal AI agents, hardware and data visualization"), ["consulting consultant collaboration visualization personal agents hardware Telegram 咨询 合作 数据可视化 联系 个人助手"]],
       ],
     },
     {
@@ -43,6 +48,7 @@ export function siteIndex(l, { articles, projects, artworks, fireInterview, pers
       entries: [
         ["about.html", "Ray Qin · 秦剑", t(l, "投资研究、教育与工程经历", "Investment research, education and engineering"),
           ["hedge fund manager RQS 对冲基金经理 北京 UC San Diego San Domenico"]],
+        ["about.html#mission", t(l, "我为什么做这些事", "Why I do this"), t(l,"选择自己生活的自由","The freedom to choose how to live"), ["mission freedom 自由 使命 初衷"]],
         ["about.html#consulting", t(l, "咨询项目", "Consulting projects"), t(l,"在 Telegram 上联系我","Contact me on Telegram"), ["consulting contact Telegram 咨询 合作 联系"]],
         ["about.html#personal-ai", personalAgents[l], t(l, "我对不同人的个人 AI 助手协作的兴趣", "My interest in cooperation between people’s personal AI agents"),
           [personalAgents[other], "personal AI agent collaboration cooperation 个人 AI 智能体 助手 协作 合作"]],

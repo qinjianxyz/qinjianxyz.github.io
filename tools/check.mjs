@@ -348,6 +348,22 @@ for (const prefix of ['', 'zh/']) {
   }
   const workPage = prefix + 'work.html';
   const workHTML = (await document(workPage)).html;
+  const projectIds = ["autonomous-vehicle","ziprecruiter","prism-duo","lens-duo","life-garden","pulse","enterprise-os"];
+  const searchHTML = (await document(prefix + 'search.html')).html;
+  let previous = -1;
+  for (const id of projectIds) {
+    const offset = workHTML.indexOf(`id="${id}"`);
+    if (offset <= previous) fail(workPage, 'missing or misplaced project ' + id);
+    previous = offset;
+    if (!linksIn(searchHTML).includes(`/${prefix}work.html#${id}`)) fail(prefix + 'search.html', 'missing project ' + id);
+  }
+  if (/anvil-sim|internal engineering tool|iOS internal testing|内部工程工具|iOS 内部测试/i.test(workHTML + searchHTML)) fail(workPage, 'retired project or status copy');
+  for (const asset of ['/media/education/autonomous-car.jpg','/media/projects/car.jpeg','/media/pulse/world-iron-ore.png','/media/pulse/steel-routes.png','/media/work/life-garden.png']) {
+    if (!workHTML.includes(`src="${asset}"`)) fail(workPage, 'missing project photo or product screen ' + asset);
+  }
+  for (const link of [`/${prefix}outlook.html#energy`, `/${prefix}about.html#personal-ai`, 'https://t.me/rayq_ai']) {
+    if (!linksIn(workHTML).includes(link)) fail(workPage, 'missing project follow-up ' + link);
+  }
   const prism = workHTML.match(/<article\b[^>]*id="prism-duo"[^>]*>([\s\S]*?)<\/article>/)?.[1] ?? '';
   const prismBase = 'https://prism-duo-web.pages.dev/';
   for (const href of [prismBase+prefix,prismBase+'products/#afterglow',prismBase+'research/#devices']) {
@@ -586,10 +602,10 @@ for (const file of protectedFiles) {
     if (!(await bytes(file)).equals(expected)) fail(file, `protected content differs from the verified baseline ${baseline.slice(0,7)}`);
   } catch { fail(file, 'unable to verify protected baseline file'); }
 }
-for (const file of ['tools/build.mjs','tools/site-index.mjs','assets/search.css','assets/search.js','_portfolio/articles.json','_portfolio/projects.json','_portfolio/artworks.json','assets/ray.css','assets/art.css','assets/ray.js','tools/art.mjs','assets/theses.css','assets/theses.js','assets/outlook.css','tools/outlook.mjs','tools/housing-note.mjs']) {
+for (const file of ['tools/build.mjs','tools/site-index.mjs','tools/projects.mjs','assets/projects.js','assets/projects.css','assets/search.css','assets/search.js','_portfolio/articles.json','_portfolio/projects.json','_portfolio/artworks.json','assets/ray.css','assets/art.css','assets/ray.js','tools/art.mjs','assets/theses.css','assets/theses.js','assets/outlook.css','tools/outlook.mjs','tools/housing-note.mjs']) {
   try { contentScan(file, (await bytes(file)).toString('utf8')); } catch { fail(file, 'missing implementation file'); }
 }
-for (const [file, limit] of [['assets/search.css',6 * 1024],['assets/search.js',6 * 1024],['assets/ray.css',64 * 1024],['assets/art.css',16 * 1024],['assets/outlook.css',8 * 1024],['assets/theses.css',8 * 1024],['assets/theses.js',4 * 1024],['assets/ray.js',16 * 1024]]) {
+for (const [file, limit] of [['assets/projects.css',16 * 1024],['assets/projects.js',5 * 1024],['assets/search.css',6 * 1024],['assets/search.js',6 * 1024],['assets/ray.css',64 * 1024],['assets/art.css',16 * 1024],['assets/outlook.css',8 * 1024],['assets/theses.css',8 * 1024],['assets/theses.js',4 * 1024],['assets/ray.js',16 * 1024]]) {
   try {
     const data = await bytes(file);
     console.log(`SIZE ${file}: ${data.length.toLocaleString()} B raw / ${gzipSync(data).length.toLocaleString()} B gzip; budget ${limit / 1024} KiB raw`);
@@ -597,7 +613,7 @@ for (const [file, limit] of [['assets/search.css',6 * 1024],['assets/search.js',
     if (extname(file) === '.css') for (const m of data.toString('utf8').matchAll(/url\(\s*['"]?([^)'"\s]+)['"]?\s*\)/gi)) await reference(m[1], file);
   } catch { fail(file, 'unable to check asset size'); }
 }
-for (const file of ['assets/search.js', 'tools/site-index.mjs', 'tools/outlook.mjs', 'assets/ray.js', 'assets/theses.js', 'tools/build.mjs', 'tools/art.mjs']) {
+for (const file of ['assets/search.js', 'tools/site-index.mjs', 'tools/projects.mjs', 'assets/projects.js', 'tools/outlook.mjs', 'assets/ray.js', 'assets/theses.js', 'tools/build.mjs', 'tools/art.mjs']) {
   try { execFileSync(process.execPath, ['--check', resolve(root,file)], {stdio:['ignore','pipe','pipe']}); }
   catch { fail(file, 'JavaScript syntax check failed'); }
 }
