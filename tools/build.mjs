@@ -81,7 +81,7 @@ function header(l, page, path) {
         <a class="search-link" aria-label="${t(l,"站内搜索","Search the site")}" href="${local(l,"search.html")}"${page === "search" ? ' aria-current="page"' : ""}>
           <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5"/></svg>
         </a>
-        <a class="language-link" href="${local(l === "zh" ? "en" : "zh", path)}" lang="${l === "zh" ? "en" : "zh-CN"}" aria-label="${l === "zh" ? "Read this page in English" : "用中文阅读此页"}">${l === "zh" ? "EN" : "中文"}</a>
+        <a class="language-link" href="${local(l === "zh" ? "en" : "zh", path)}" lang="${l === "zh" ? "en" : "zh-CN"}" aria-label="${l === "zh" ? "EN · Read this page in English" : "用中文阅读此页"}">${l === "zh" ? "EN" : "中文"}</a>
         ${contact}
         <details class="mobile-menu"><summary>${t(l,"菜单","Menu")}<span class="menu-lines" aria-hidden="true"></span></summary>
           <nav aria-label="${t(l, "手机导航", "Mobile navigation")}">${items}${contact}</nav></details>
@@ -264,7 +264,7 @@ const imageDimensions = {
 };
 function imageButton(l, p) {
   if (!p.image) return "";
-  return `<figure class="case-image case-image-${p.id}"><a class="image-button" href="${p.image.src}" data-image="${p.image.src}" data-caption="${esc(p.image.caption[l])}" aria-label="${t(l, "放大", "Enlarge ") + p.name}"><img src="${p.image.src}" alt="${esc(p.image.alt[l])}" width="${imageDimensions[p.id][0]}" height="${imageDimensions[p.id][1]}" loading="${p.id === "prism-duo" ? "eager" : "lazy"}"><span class="enlarge-label">${t(l, "查看大图", "View full image")} ${arrow}</span></a><figcaption>${esc(p.image.caption[l])}</figcaption></figure>`;
+  return `<figure class="case-image case-image-${p.id}"><a class="image-button" href="${p.image.src}" data-image="${p.image.src}" data-caption="${esc(p.image.caption[l])}" aria-label="${t(l, "查看大图 · ", "View full image · ") + esc(p.name)}"><img src="${p.image.src}" alt="${esc(p.image.alt[l])}" width="${imageDimensions[p.id][0]}" height="${imageDimensions[p.id][1]}" loading="${p.id === "prism-duo" ? "eager" : "lazy"}"><span class="enlarge-label">${t(l, "查看大图", "View full image")} ${arrow}</span></a><figcaption>${esc(p.image.caption[l])}</figcaption></figure>`;
 }
 function productLinks(l, p) {
   if (!p.links) return "";
