@@ -174,8 +174,8 @@ summary::-webkit-details-marker {display:none}
 .case-content {margin-block:18px}
 .case-content p {font-size:15px;margin-top:8px}
 .skill-list {list-style:none;gap:10px 18px;padding:0;margin-top:22px}
-.prism-weekly {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.92fr);gap:8%;align-items:center;margin-top:var(--space);border-top:1px solid var(--line);padding-top:calc(var(--space)*.7)}
-.prism-weekly h3 {font-size:var(--medium);margin-top:12px;line-height:1.1;text-wrap:balance}
+.prism-voice,.prism-weekly {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.92fr);gap:8%;align-items:center;margin-top:var(--space);border-top:1px solid var(--line);padding-top:calc(var(--space)*.7)}
+.prism-voice h3,.prism-weekly h3 {font-size:var(--medium);margin-top:12px;line-height:1.1;text-wrap:balance}
 .prism-weekly .text-link {margin-top:15px}
 .prism-weekly figure {padding:clamp(20px,3vw,36px);background:var(--surface);border-radius:5px}
 .prism-path {display:flex;align-items:center;gap:12px;font:14px var(--mono);color:var(--green)}
@@ -183,7 +183,12 @@ summary::-webkit-details-marker {display:none}
 .prism-weekly dt {font-size:14px;line-height:1.35;color:var(--muted)}
 .prism-weekly dd {font:450 clamp(46px,5vw,72px)/1 var(--serif);margin-top:12px;letter-spacing:-.045em}
 .prism-weekly dl div+div dd {color:var(--accent)}
-@media (max-width:760px) {.prism-weekly {grid-template-columns:minmax(0,1fr);gap:22px}}
+.work-case .prism-voice p:first-child:not(.case-number) {margin-top:0}
+.prism-voice .scope {font-size:14px}
+.prism-links,.prism-play {display:flex;align-items:center;gap:6px 24px;flex-wrap:wrap;margin-top:18px}
+.prism-play {justify-content:space-between;margin-top:calc(var(--space)*.7);padding:24px 28px;border-radius:5px;background:var(--surface)}
+.prism-play p {max-width:50ch}
+@media (max-width:760px) {.prism-voice,.prism-weekly {grid-template-columns:minmax(0,1fr);gap:22px}}
 .lens-photos,.lens-study {margin-top:var(--space);padding-top:calc(var(--space)*.7);border-top:1px solid var(--line)}
 .lens-photos .text-link,.lens-study .text-link {margin-top:12px}
 .lens-photos h3,.lens-study h3 {margin-top:13px}

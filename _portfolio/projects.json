@@ -11,12 +11,12 @@
       "en": "Local AI for iPhone and iPad"
     },
     "title": {
-      "zh": "这周写一次，下周接着用。",
-      "en": "A tool I can use again next Friday."
+      "zh": "我想要的 AI，用完还能留下一件工具。",
+      "en": "What do you get to keep after you ask AI?"
     },
     "summary": {
-      "zh": "我做 Prism Duo，是因为有些事我不想每周都从头做一遍。比如把一张销量表交给本地 AI，请它写个汇总工具。下周换一张表，离线再跑一次就行。代码可以导出，不用注册或购买云盘。美国区计划一次买断 $0.99，不按次收费。",
-      "en": "I built Prism Duo for small jobs that come back every week. Ask the AI on your iPhone to turn a sales table into a reusable script. Next Friday, put in new numbers and run it offline. You keep the source. No Prism account or cloud drive required. The planned US price is $0.99 once, with no usage fees."
+      "zh": "我把模型和运行代码的工具装进了 iPhone。比如周五要汇总销量，我会请它写个小程序。下周换一张表就能离线再算，还能把代码带走。Prism Duo 不需要注册或云盘，美国区计划一次买断 $0.99，不按次收费。",
+      "en": "I put a local model and an editor on the same iPhone so you can ask for a program, run it and keep it. Take a Friday sales report. Once the script works, you can run it offline with next week’s numbers or take the source elsewhere. No Prism account or cloud drive. I set the US launch price at $0.99, paid once."
     },
     "contribution": {
       "zh": "我用 Swift 把本机模型、文件和执行工具接到一起。模型可以读项目、提议修改、查看运行错误，再试另一种办法。你能检查改动，决定是否保存。工作区支持 JavaScript、部分 Python 3 和本地网页预览。",
@@ -49,8 +49,8 @@
       "WebKit"
     ],
     "sourceNote": {
-      "zh": "12 月 11 日的脚本测试和 12 月 12 日的分档测试均使用 2026 年的 Duo 开发版。",
-      "en": "Development builds on one iPhone Duo, December 11 and 12, 2026."
+      "zh": "2026 年 12 月 11 日脚本实测、12 日的模型对比和 13 日的跨语言录音测试。",
+      "en": "Development builds on one iPhone Duo, December 11–13, 2026. The language check used prerecorded audio."
     },
     "links": {
       "site": {
@@ -62,16 +62,22 @@
       "practice": {
         "zh": "https://prism-duo-web.pages.dev/zh/#weekly-units",
         "en": "https://prism-duo-web.pages.dev/products/#weekly-units"
-      }
+      },
+      "rally": {
+        "en": "https://prism-duo-web.pages.dev/examples/rally/?lang=en",
+        "zh": "https://prism-duo-web.pages.dev/examples/rally/?lang=zh"
+      },
+      "ability": "https://prism-duo-web.pages.dev/research/#ability",
+      "conversation": "https://prism-duo-web.pages.dev/research/#context"
     },
     "study": {
       "title": {
-        "zh": "换了表，代码还管用吗？",
-        "en": "Would it work on next week’s numbers?"
+        "zh": "换一张没见过的表，再算一遍。",
+        "en": "The second run is the test."
       },
       "body": {
-        "zh": "第一次，模型选了手机里没有的 Python 模块。它读到报错，改用直接读取文件的办法，算出 613。接着我用一份它没见过的表测试同一个脚本，结果是 703。两次结果都通过了单独核算。",
-        "en": "The first attempt used a Python module the phone didn’t have. The agent read the error and rewrote the script to read the file directly. It counted 613 items. The same script counted 703 on a different table it hadn’t seen. Both totals matched an independent calculation."
+        "zh": "第一版脚本用了手机里没有的 Python 模块。助手读到报错，改用直接读取文件的办法，算出总销量 613 件。换上另一份没给模型看过的表，原来的代码算出 703 件。两次都和独立核算的结果一致。",
+        "en": "The first script tried to use a Python module the phone didn’t have. The agent read the error, rewrote the script and counted 613 items. I wanted to know whether it would work on a file the model had never seen. The same script returned 703. Both totals matched an independent calculation."
       },
       "label": {
         "zh": "iPhone Duo 开发版实测 · 2026 年 12 月 11 日",
@@ -79,7 +85,7 @@
       },
       "scope": {
         "zh": "测试时手机联网，测试程序自动批准了保存。练习项目使用另写的代码和数据。",
-        "en": "The phone was online. Test software approved the edit. The practice project uses fresh code and data."
+        "en": "The phone was online. Test software approved the edits. The practice project uses fresh code and data."
       },
       "runs": [
         {
@@ -96,7 +102,11 @@
           },
           "units": 703
         }
-      ]
+      ],
+      "conversation": {
+        "en": "I also tested whether the phone could follow a conversation across languages. I used three recordings. The first named a favorite tea in Mandarin. After a question in Spanish, I asked in English which tea it was. The reply was “jasmine tea.”",
+        "zh": "我还想知道，换一种语言继续聊，手机能不能接上前面的话。第一段录音用中文说喜欢茉莉花茶，第二段换成西班牙语提问。最后用英语问最喜欢什么茶，手机答出了 “jasmine tea”。"
+      }
     }
   },
   {

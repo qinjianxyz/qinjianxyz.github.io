@@ -271,7 +271,7 @@ function productLinks(l, p) {
   const site = esc(p.links.site[l]);
   if (p.links.research && p.links.example) return `<div class="product-links">
     <a class="button" href="${site}">${t(l, "访问 Prism Duo 官网", "Visit Prism Duo")} ${arrow}</a>
-    <a class="text-link" href="${esc(p.links.example)}">${t(l, "查看示例项目", "Sample project")} ${arrow}</a>
+    <a class="text-link" href="${esc(p.links.example)}">${t(l, "试试调色板", "Try the palette")} ${arrow}</a>
     <a class="text-link" href="${esc(p.links.research)}">${t(l, "真机测试", "Device tests")} ${arrow}</a>
   </div>`;
   return `<div class="product-links">
@@ -295,7 +295,18 @@ function prismStudy(l, p) {
       <dl>${study.runs.map(run=>`<div><dt>${esc(run.label[l])}</dt><dd>${run.units}</dd></div>`).join('')}</dl>
       <figcaption>${esc(study.scope[l])}</figcaption>
     </figure>
-  </section>`;
+  </section>
+  <section class="prism-voice" aria-labelledby="prism-voice-title">
+    <div><p class="case-number">${t(l,"录音测试 · 2026 年 12 月 13 日","Recorded audio · December 13, 2026")}</p>
+      <h3 id="prism-voice-title">${t(l,"三种语言，同一杯茶。","One cup of tea in three languages.")}</h3></div>
+    <div><p>${esc(study.conversation[l])}</p>
+      <p class="scope">${t(l,"这一次测试把录音直接送入联网 Duo 的本地语音流程，未测现场麦克风。","One connected Duo processed the clips locally. This test bypassed the microphone.")}</p>
+      <div class="prism-links"><a class="text-link" href="${esc(p.links.conversation)}">${t(l,"查看语音测试","Read the voice test")} ${arrow}</a>
+      <a class="text-link" href="${esc(p.links.ability)}">${t(l,"本地模型有多强？","How capable is it?")} ${arrow}</a></div>
+    </div>
+  </section>
+  <aside class="prism-play"><p>${t(l,"再试一个手写的网页项目。乒乓球打到 10 平，下一球该谁发？","Try a web project you can edit. At 10–10 in table tennis, who serves next?")}</p>
+    <a class="text-link" href="${esc(p.links.rally[l])}">${t(l,"打开手写记分牌","Play the handwritten example")} ${arrow}</a></aside>`;
 }
 function lensStudy(l, p) {
   if (p.id !== "lens-duo") return "";
@@ -353,7 +364,7 @@ function work(l) {
     </details></article>`;
   return `<section class="page-intro wrap">
     <div><p class="eyebrow">${t(l,"工程实践","Engineering")}</p><h1>${t(l,"项目与实验","Projects")}</h1></div>
-    <p class="lede">${t(l,"改了一段代码，怎么知道修好了？修了一张照片，怎么知道别处没被动过？这两个问题，促使我做了两款能在设备上核对结果的工具。","How do I know a fix worked, or that a photo edit left the rest of the image alone? Those questions led me to build two tools for checking the result on the device itself.")}</p>
+    <p class="lede">${t(l,"手机上的 AI 能帮我做出一件下周还能用的工具吗？修了照片，又怎么知道别处没被动过？我做了两款应用，让我能在手机上亲自核对结果。","Can the AI on my phone make a tool I’ll use again next week? If I edit a photo, how do I know what else changed? I built two apps so I could check the answers for myself.")}</p>
   </section>
   <nav class="project-nav wrap" aria-label="${t(l,"跳到项目","Jump to project")}">
     ${active.map(p=>`<a href="#${p.id}">${p.name}</a>`).join("")}
@@ -483,8 +494,8 @@ for (const l of ["en", "zh"]) {
     t(l, "工程与实践", "Engineering & projects"),
     t(
       l,
-      "Prism Duo 的离线编程测试、Lens Duo 的照片与视频对比，以及 Ray 的工程经历。",
-      "Explore offline coding with Prism Duo, try the Lens Duo photo comparison and see the decisions behind Ray’s engineering projects.",
+      "用手机上的 Prism Duo 制作可以反复用的小工具，试用 Lens Duo 的照片与视频对比，了解 Ray 的工程经历。",
+      "See what on-device AI can build with Prism Duo, try the Lens Duo photo comparison and explore Ray’s engineering work.",
     ),
     work(l),
   );
