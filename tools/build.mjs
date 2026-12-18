@@ -170,7 +170,7 @@ function shell(l, path, page, title, description, body, article, artwork) {
   if (page === "home" || path === archivePath) styles.push("/assets/theses.css");
   if (path === notePath) styles.push("/assets/outlook.css");
   const styleLinks = styles.map(href => `<link rel="stylesheet" href="${href}">`).join("");
-  const archiveScript = page === "search" ? '<script src="/assets/search.js" defer></script>' : path === archivePath ? '<script src="/assets/theses.js" defer></script>' : "";
+  const archiveScript = page === "work" ? '<script src="/assets/sales.js" defer></script>' : page === "search" ? '<script src="/assets/search.js" defer></script>' : path === archivePath ? '<script src="/assets/theses.js" defer></script>' : "";
   return `<!doctype html>\n<html lang="${l === "zh" ? "zh-CN" : "en"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)} · Ray Qin</title><meta name="description" content="${esc(description)}"><meta name="theme-color" content="#fbf8f1"><link rel="icon" href="/assets/mark.svg" type="image/svg+xml"><link rel="preload" as="font" type="font/woff2" href="/assets/fonts/newsreader-latin.woff2" crossorigin><link rel="canonical" href="${url}"><link rel="alternate" hreflang="zh-CN" href="${origin + local("zh", path)}"><link rel="alternate" hreflang="en" href="${origin + local("en", path)}"><link rel="alternate" hreflang="x-default" href="${origin + local("en", path)}"><meta property="og:type" content="${article ? "article" : "website"}"><meta property="og:title" content="${esc(title)} · Ray Qin"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${origin}${shareImage}"><meta property="og:image:alt" content="${esc(shareAlt)}">${socialMeta}${styleLinks}<script src="/assets/ray.js" defer></script>${archiveScript}<script type="application/ld+json">${JSON.stringify(structured).replaceAll("<", "\\u003c")}</script></head><body id="top" class="page-${page}">${header(l, page, path)}<main id="main">${body}</main>${footer(l, path)}<dialog class="image-dialog" aria-label="${t(l, "照片与作品大图", "Image viewer")}"><button class="dialog-close" aria-label="${t(l, "关闭大图", "Close image")}">${t(l, "关闭", "Close")} ×</button><img alt=""><p></p><div class="dialog-navigation"><button class="image-previous" aria-label="${t(l,"上一张图片","Previous image")}">← ${t(l,"上一张","Previous")}</button><span class="image-count" role="status" aria-live="polite"></span><button class="image-next" aria-label="${t(l,"下一张图片","Next image")}">${t(l,"下一张","Next")} →</button></div></dialog></body></html>\n`;
 }
 function board(l) {
@@ -232,9 +232,12 @@ function home(l) {
     </header>
     <div class="app-projects">
       <article><a class="home-product" href="${local(l,'work.html')}#prism-duo">
-        <div class="product-frame"><img src="/media/projects/prism-workspace.png" loading="lazy" width="2852" height="2006" alt="${esc(projects[0].image.alt[l])}"></div>
+        <div class="product-frame prism-print">
+          <div><span>${t(l,"本周销量","Units sold")}</span><strong>613 <i aria-hidden="true">→</i> 703</strong>
+          <span>${t(l,"两张表，同一个程序","Two Fridays, one script")}</span></div>
+        </div>
         <h3>Prism Duo ${arrow}</h3></a>
-        <p>${t(l,"我想让 iPhone 上的 AI 帮你做出能留下来的工具。给它一份销量表，请它写个汇总程序。下周换一份表，再离线跑一次就行。一次买断，不按次收费。","I want the AI on your iPhone to leave you with a tool you own. Ask it for a weekly sales tally. Next week, change the numbers and run the same script offline. One purchase, no usage fees.")}</p>
+        <p>${t(l,"我请 iPhone 上的 AI 写了个统计销量的小程序，又拿一张它从没见过的表试了一次。你也可以动手改改数字。程序在手机上就能反复使用，一次买断，不按次收费。","I asked the AI on my iPhone to write a sales tally. Then I gave the same program a second table it had never seen. Try changing the numbers yourself. The app runs offline, with one purchase and no usage fees.")}</p>
         <a class="text-link" href="${local(l,'work.html')}#prism-weekly">${t(l,"看看换表后的结果","See the second run")} →</a>
         <a class="text-link" href="${local(l,'work.html')}#prism-duo-tests">${t(l,"查看真机测试与局限","Device tests and limits")} →</a>
       </article>
@@ -279,6 +282,30 @@ function productLinks(l, p) {
     <a class="text-link" href="${site}">${t(l, "产品官网", "Product site")} ${arrow}</a>
     <a class="text-link" href="${site}#film">${t(l, "观看 29 秒演示", "Watch the 29s demo")} ${arrow}</a>
   </div>`;
+}
+// The browser example uses the same simple schema as the downloadable sample.
+// The device run below is separate evidence. Never infer its results here.
+function salesExample(l, p) {
+  const {sample, next} = p.study;
+  const base = sample.reduce((n,row)=>n+row.units,0);
+  return `<figure class="prism-demo">
+    <div class="prism-sheet" data-sales>
+      <div class="sheet-head"><span>${t(l,"试改销量","Try your own numbers")}</span><code>sales.csv</code></div>
+      ${sample.map((row,i)=>`<label class="sheet-row">
+        <span>${esc(row[l])}</span>
+        <span aria-hidden="true" class="sheet-track"><span style="width:${row.units/Math.max(...sample.map(r=>r.units))*100}%"></span></span>
+        <input type="text" inputmode="numeric" maxlength="6" autocomplete="off" spellcheck="false" required pattern="[0-9]{1,6}" readonly value="${row.units}" data-key="${row.id}" data-next="${next[i]}" aria-describedby="sales-help">
+      </label>`).join('')}
+      <div class="sheet-sum"><span>${t(l,"合计件数","Units sold")}</span><output aria-label="${t(l,"合计件数","Units sold")}" aria-live="polite">${base}</output></div>
+      <div class="sheet-actions" hidden>
+        <button type="button" data-next-table>${t(l,"换到下周","Next Friday")}</button>
+        <button type="button" data-reset>${t(l,"重置","Reset")}</button>
+        <button type="button" data-save>${t(l,"保存 CSV","Save CSV")}</button>
+      </div>
+      <span id="sales-help" hidden>${t(l,"每行输入 0 到 999999 之间的整数。","Enter a whole number from 0 to 999999 in each row.")}</span>
+    </div>
+    <figcaption>${t(l,"网页练习用的是示例数据，计算在浏览器内完成，没有运行 AI。下方是独立的手机测试。","A browser calculator with sample data. No AI runs here. The phone test is below.")}</figcaption>
+  </figure>`;
 }
 function prismStudy(l, p) {
   if (p.id !== "prism-duo") return "";
@@ -352,7 +379,7 @@ function work(l) {
     <div class="case-top"><p class="case-number">0${i+1} / ${esc(p.eyebrow[l])}</p><span class="status">${p.version ? esc(p.version) + " · " : ""}${esc(p.status[l])}</span></div>
     <div class="case-grid"><div class="case-heading"><h2>${esc(p.name)}</h2><h3>${esc(p.title[l])}</h3>
       <p class="case-summary">${esc(p.summary[l])}</p>${productLinks(l,p)}</div>
-      ${imageButton(l,p)}
+      ${p.id === "prism-duo" ? salesExample(l,p) : imageButton(l,p)}
     </div>
     ${prismStudy(l,p)}${lensStudy(l,p)}
     <details class="case-notes" id="${p.id}-tests"><summary>${t(l,"工程取舍与测试范围","Engineering decisions and test limits")}</summary>
@@ -360,7 +387,14 @@ function work(l) {
         <div><h4>${t(l,"我的工作","The work")}</h4><p>${esc(p.contribution[l])}</p></div>
         <div><h4>${t(l,"设计取舍","Design decision")}</h4><p>${esc(p.decision[l])}</p></div>
         <div><h4>${p.links?.store ? t(l,"使用条件","Availability") : t(l,"验证范围","Scope of this version")}</h4><p>${esc(p.boundary[l])}</p></div>
-      </div><ul class="skill-list" aria-label="${t(l,"相关技术","Related technologies")}">${p.skills.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>
+      </div>
+      ${p.id==="prism-duo" ? `<div class="prism-model">
+        <div><h4>${t(l,"40 亿参数，能做到什么？","What can a 4B model do?")}</h4>
+        <p>${esc(p.study.comparison[l])}</p>
+        <a class="text-link" href="${esc(p.links.publisher)}">${t(l,"查看原版模型数据","See the original evaluation")} ${arrow}</a></div>
+        ${imageButton(l,p)}
+      </div>` : ""}
+      <ul class="skill-list" aria-label="${t(l,"相关技术","Related technologies")}">${p.skills.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>
     </details></article>`;
   return `<section class="page-intro wrap">
     <div><p class="eyebrow">${t(l,"工程实践","Engineering")}</p><h1>${t(l,"项目与实验","Projects")}</h1></div>

@@ -11,12 +11,12 @@
       "en": "Local AI for iPhone and iPad"
     },
     "title": {
-      "zh": "我想要的 AI，用完还能留下一件工具。",
-      "en": "What do you get to keep after you ask AI?"
+      "zh": "问一次，留下一件自己的工具。",
+      "en": "Ask once. Keep the tool."
     },
     "summary": {
-      "zh": "我把模型和运行代码的工具装进了 iPhone。比如周五要汇总销量，我会请它写个小程序。下周换一张表就能离线再算，还能把代码带走。Prism Duo 不需要注册或云盘，美国区计划一次买断 $0.99，不按次收费。",
-      "en": "I put a local model and an editor on the same iPhone so you can ask for a program, run it and keep it. Take a Friday sales report. Once the script works, you can run it offline with next week’s numbers or take the source elsewhere. No Prism account or cloud drive. I set the US launch price at $0.99, paid once."
+      "zh": "“帮我算算这周卖了多少件。” 我做 Prism Duo，想让你问完就能留下一件工具。iPhone 在本机写好程序，你核对过结果，下周五换一组数字，离线就能再算。无需注册、云盘或按次付费。美国区计划定价 $0.99，一次买断。",
+      "en": "“Can you add up what I sold this week?” I built Prism Duo so the answer can be a program you own. Your iPhone writes the code and runs it. Check the result, change the numbers next Friday and run it again offline. No login, cloud drive or usage fees. Planned US price of $0.99, paid once."
     },
     "contribution": {
       "zh": "我用 Swift 把本机模型、文件和执行工具接到一起。模型可以读项目、提议修改、查看运行错误，再试另一种办法。你能检查改动，决定是否保存。工作区支持 JavaScript、部分 Python 3 和本地网页预览。",
@@ -68,7 +68,8 @@
         "zh": "https://prism-duo-web.pages.dev/examples/rally/?lang=zh"
       },
       "ability": "https://prism-duo-web.pages.dev/research/#ability",
-      "conversation": "https://prism-duo-web.pages.dev/research/#context"
+      "conversation": "https://prism-duo-web.pages.dev/research/#context",
+      "publisher": "https://huggingface.co/Qwen/Qwen3.5-4B#benchmark-results"
     },
     "study": {
       "title": {
@@ -106,6 +107,35 @@
       "conversation": {
         "en": "I also tested whether the phone could follow a conversation across languages. I used three recordings. The first named a favorite tea in Mandarin. After a question in Spanish, I asked in English which tea it was. The reply was “jasmine tea.”",
         "zh": "我还想知道，换一种语言继续聊，手机能不能接上前面的话。第一段录音用中文说喜欢茉莉花茶，第二段换成西班牙语提问。最后用英语问最喜欢什么茶，手机答出了 “jasmine tea”。"
+      },
+      "sample": [
+        {
+          "id": "rice",
+          "zh": "大米",
+          "en": "Rice",
+          "units": 318
+        },
+        {
+          "id": "tea",
+          "zh": "茶叶",
+          "en": "Tea",
+          "units": 170
+        },
+        {
+          "id": "coffee",
+          "zh": "咖啡",
+          "en": "Coffee",
+          "units": 125
+        }
+      ],
+      "next": [
+        318,
+        260,
+        125
+      ],
+      "comparison": {
+        "en": "The original 4B model scored close to GPT-OSS-20B on following instructions (89.8 vs. 88.2 on IFEval). On programming, it scored lower (55.8 vs. 74.6 on LiveCodeBench v6). The publisher tested the original models. Prism Duo runs a compressed version with its own tools, so I test what the phone actually finishes.",
+        "zh": "按模型发布方的数据，40 亿参数原版在指令遵循测试 IFEval 上得分 89.8，与 GPT-OSS-20B 的 88.2 接近。在编程测试 LiveCodeBench v6 上，前者是 55.8，后者是 74.6。手机运行的是压缩版，还配有本地工具。我更关心它在手机上能完成哪些具体任务。"
       }
     }
   },

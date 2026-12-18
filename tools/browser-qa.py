@@ -233,6 +233,24 @@ def journeys(browser, base, report):
             page.locator("#index-results li:visible a").first.click()
             expect(page.locator("#anvil-sim .case-grid")).to_be_visible()
             visit("work.html")
+            practice = page.locator("[data-sales]")
+            total = practice.locator("output")
+            expect(total).to_have_text("613")
+            practice.locator("[data-next-table]").click()
+            expect(total).to_have_text("703")
+            tea = practice.locator("[data-key=tea]")
+            tea.fill("-2")
+            expect(total).to_have_text("—")
+            expect(practice.locator("[data-save]")).to_be_disabled()
+            tea.fill("0")
+            expect(total).to_have_text("443")
+            with page.expect_download() as event:
+                practice.locator("[data-save]").click()
+            download = event.value
+            assert download.suggested_filename == "sales.csv"
+            assert download.path().read_text() == "category,units\nrice,318\ntea,0\ncoffee,125\n"
+            practice.locator("[data-reset]").click()
+            expect(total).to_have_text("613")
             slider = page.locator(".lens-pair input")
             slider.focus()
             slider.press("ArrowRight")

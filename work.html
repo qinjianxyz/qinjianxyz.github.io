@@ -3,7 +3,7 @@
     <meta property="og:site_name" content="Ray Qin">
     <meta name="twitter:card" content="summary_large_image"><meta name="twitter:creator" content="@rayq_ai">
     <meta name="twitter:image" content="https://qinjianxyz.github.io/media/projects/prism-workspace.png"><meta name="twitter:image:alt" content="The left pane shows a rejected edit, a file read and a successful run. The right pane shows total.py calculating 390 × 12 + 59.">
-    <link rel="stylesheet" href="/assets/ray.css"><script src="/assets/ray.js" defer></script><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Engineering & projects","url":"https://qinjianxyz.github.io/work.html","inLanguage":"en"}</script></head><body id="top" class="page-work"><a class="skip-link" href="#main">Skip to content</a>
+    <link rel="stylesheet" href="/assets/ray.css"><script src="/assets/ray.js" defer></script><script src="/assets/sales.js" defer></script><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Engineering & projects","url":"https://qinjianxyz.github.io/work.html","inLanguage":"en"}</script></head><body id="top" class="page-work"><a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header"><div class="wrap header-inner">
       <a class="wordmark" href="/" aria-label="Ray Qin · Home"><img src="/assets/mark.svg" width="32" height="32" alt="">Ray Qin</a>
       <nav class="desktop-nav" aria-label="Main navigation"><a href="/outlook.html">RQS Research</a><a href="/work.html" aria-current="page">Projects</a><a href="/writing.html">Writing</a><a href="/art.html">Poetry & Art</a><a href="/about.html">About</a></nav>
@@ -26,13 +26,38 @@
   </nav>
   <div class="work-cases wrap"><article class="work-case" id="prism-duo">
     <div class="case-top"><p class="case-number">01 / Local AI for iPhone and iPad</p><span class="status">Submitted for App Review</span></div>
-    <div class="case-grid"><div class="case-heading"><h2>Prism Duo</h2><h3>What do you get to keep after you ask AI?</h3>
-      <p class="case-summary">I put a local model and an editor on the same iPhone so you can ask for a program, run it and keep it. Take a Friday sales report. Once the script works, you can run it offline with next week’s numbers or take the source elsewhere. No Prism account or cloud drive. I set the US launch price at $0.99, paid once.</p><div class="product-links">
+    <div class="case-grid"><div class="case-heading"><h2>Prism Duo</h2><h3>Ask once. Keep the tool.</h3>
+      <p class="case-summary">“Can you add up what I sold this week?” I built Prism Duo so the answer can be a program you own. Your iPhone writes the code and runs it. Check the result, change the numbers next Friday and run it again offline. No login, cloud drive or usage fees. Planned US price of $0.99, paid once.</p><div class="product-links">
     <a class="button" href="https://prism-duo-web.pages.dev/">Visit Prism Duo <span aria-hidden="true">↗</span></a>
     <a class="text-link" href="https://prism-duo-web.pages.dev/products/#afterglow">Try the palette <span aria-hidden="true">↗</span></a>
     <a class="text-link" href="https://prism-duo-web.pages.dev/research/#devices">Device tests <span aria-hidden="true">↗</span></a>
   </div></div>
-      <figure class="case-image case-image-prism-duo"><a class="image-button" href="/media/projects/prism-workspace.png" data-image="/media/projects/prism-workspace.png" data-caption="iPhone Duo development build. After a relaunch, the agent recovered the bonus of 59 from the project conversation and calculated 4,739." aria-label="View full image · Prism Duo"><img src="/media/projects/prism-workspace.png" alt="The left pane shows a rejected edit, a file read and a successful run. The right pane shows total.py calculating 390 × 12 + 59." width="2852" height="2006" loading="eager"><span class="enlarge-label">View full image <span aria-hidden="true">↗</span></span></a><figcaption>iPhone Duo development build. After a relaunch, the agent recovered the bonus of 59 from the project conversation and calculated 4,739.</figcaption></figure>
+      <figure class="prism-demo">
+    <div class="prism-sheet" data-sales>
+      <div class="sheet-head"><span>Try your own numbers</span><code>sales.csv</code></div>
+      <label class="sheet-row">
+        <span>Rice</span>
+        <span aria-hidden="true" class="sheet-track"><span style="width:100%"></span></span>
+        <input type="text" inputmode="numeric" maxlength="6" autocomplete="off" spellcheck="false" required pattern="[0-9]{1,6}" readonly value="318" data-key="rice" data-next="318" aria-describedby="sales-help">
+      </label><label class="sheet-row">
+        <span>Tea</span>
+        <span aria-hidden="true" class="sheet-track"><span style="width:53.459119496855344%"></span></span>
+        <input type="text" inputmode="numeric" maxlength="6" autocomplete="off" spellcheck="false" required pattern="[0-9]{1,6}" readonly value="170" data-key="tea" data-next="260" aria-describedby="sales-help">
+      </label><label class="sheet-row">
+        <span>Coffee</span>
+        <span aria-hidden="true" class="sheet-track"><span style="width:39.308176100628934%"></span></span>
+        <input type="text" inputmode="numeric" maxlength="6" autocomplete="off" spellcheck="false" required pattern="[0-9]{1,6}" readonly value="125" data-key="coffee" data-next="125" aria-describedby="sales-help">
+      </label>
+      <div class="sheet-sum"><span>Units sold</span><output aria-label="Units sold" aria-live="polite">613</output></div>
+      <div class="sheet-actions" hidden>
+        <button type="button" data-next-table>Next Friday</button>
+        <button type="button" data-reset>Reset</button>
+        <button type="button" data-save>Save CSV</button>
+      </div>
+      <span id="sales-help" hidden>Enter a whole number from 0 to 999999 in each row.</span>
+    </div>
+    <figcaption>A browser calculator with sample data. No AI runs here. The phone test is below.</figcaption>
+  </figure>
     </div>
     <section id="prism-weekly" class="prism-weekly" aria-labelledby="prism-record">
     <div>
@@ -63,7 +88,14 @@
         <div><h4>The work</h4><p>I connected an on-device model to a Swift workspace. It can read a project, propose a change and try another approach after a runtime error. You review the change before saving. The workspace runs JavaScript, a Python 3 subset and local web previews.</p></div>
         <div><h4>Design decision</h4><p>On an iPhone, you can switch panes. On an open Duo, the agent sits beside your files and results. Fold it on a desk for a voice interface with a crystal at the hinge. I recommend at least 8 GB of memory for AI. Editing, running and exporting still work if the model can’t load.</p></div>
         <div><h4>Scope of this version</h4><p>I gave both models the same 20 known tasks three times on one Duo. Standard, with about 4 billion parameters, finished 20 each round. Experimental Compact, with about 800 million, finished seven. The harness approved edits and separate checks verified the results. These results measure the whole app on a fixed set of tasks. New projects can be harder.</p></div>
-      </div><ul class="skill-list" aria-label="Related technologies"><li>SwiftUI</li><li>Metal</li><li>On-device inference</li><li>QuickJS</li><li>WebKit</li></ul>
+      </div>
+      <div class="prism-model">
+        <div><h4>What can a 4B model do?</h4>
+        <p>The original 4B model scored close to GPT-OSS-20B on following instructions (89.8 vs. 88.2 on IFEval). On programming, it scored lower (55.8 vs. 74.6 on LiveCodeBench v6). The publisher tested the original models. Prism Duo runs a compressed version with its own tools, so I test what the phone actually finishes.</p>
+        <a class="text-link" href="https://huggingface.co/Qwen/Qwen3.5-4B#benchmark-results">See the original evaluation <span aria-hidden="true">↗</span></a></div>
+        <figure class="case-image case-image-prism-duo"><a class="image-button" href="/media/projects/prism-workspace.png" data-image="/media/projects/prism-workspace.png" data-caption="iPhone Duo development build. After a relaunch, the agent recovered the bonus of 59 from the project conversation and calculated 4,739." aria-label="View full image · Prism Duo"><img src="/media/projects/prism-workspace.png" alt="The left pane shows a rejected edit, a file read and a successful run. The right pane shows total.py calculating 390 × 12 + 59." width="2852" height="2006" loading="eager"><span class="enlarge-label">View full image <span aria-hidden="true">↗</span></span></a><figcaption>iPhone Duo development build. After a relaunch, the agent recovered the bonus of 59 from the project conversation and calculated 4,739.</figcaption></figure>
+      </div>
+      <ul class="skill-list" aria-label="Related technologies"><li>SwiftUI</li><li>Metal</li><li>On-device inference</li><li>QuickJS</li><li>WebKit</li></ul>
     </details></article><article class="work-case" id="lens-duo">
     <div class="case-top"><p class="case-number">02 / iPhone &amp; iPad · Photo &amp; video</p><span class="status">1.2 · On the App Store</span></div>
     <div class="case-grid"><div class="case-heading"><h2>Lens Duo</h2><h3>Keep the original in sight.</h3>
@@ -113,7 +145,9 @@
         <div><h4>The work</h4><p>I carried that idea into video. I can stop on the frame where everyone is smiling, adjust the color beside the original and save a PNG. For two takes, I can line up a single instant and export a side-by-side replay in slow motion.</p></div>
         <div><h4>Design decision</h4><p>The views stack on an ordinary iPhone and sit side by side in landscape. On iPhone Duo the hinge can control zoom. In my AI Lab experiments, I’m using that second view to check whether an on-device model left the rest of the photo alone.</p></div>
         <div><h4>Availability</h4><p>Available in nine languages on iPhone and iPad with iOS 18 or iPadOS 18 and later. Photos and videos stay on your device. Pay once in 175 storefronts, including $0.99 in the US and ¥8 in mainland China. No account or subscription.</p></div>
-      </div><ul class="skill-list" aria-label="Related technologies"><li>SwiftUI</li><li>AVFoundation</li><li>Core Image</li></ul>
+      </div>
+
+      <ul class="skill-list" aria-label="Related technologies"><li>SwiftUI</li><li>AVFoundation</li><li>Core Image</li></ul>
     </details></article></div>
   <section id="ziprecruiter" class="professional-work wrap">
     <div><p class="eyebrow">Experience</p><h2>ZipRecruiter</h2><p>Former senior software engineer</p></div>

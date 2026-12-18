@@ -174,6 +174,45 @@ summary::-webkit-details-marker {display:none}
 .case-content {margin-block:18px}
 .case-content p {font-size:15px;margin-top:8px}
 .skill-list {list-style:none;gap:10px 18px;padding:0;margin-top:22px}
+.prism-print,.prism-sheet {background:#102c2a;color:#fffdf8;position:relative;isolation:isolate}
+.prism-print:before,.prism-sheet:before {content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:
+  linear-gradient(115deg,transparent 0 52%,#39928230 52.2%,#45b69b36 63%,transparent 63.2%),
+  linear-gradient(65deg,transparent 0 55%,#7795ca1c 55.3%,#f2c68e1a 75%,transparent 75.3%)}
+.prism-print {container-type:inline-size}
+.prism-print>div {width:76%;display:grid;gap:2cqw}
+.prism-print strong {font:450 15cqw/1 var(--serif);letter-spacing:-.045em}
+.prism-print i {font:400 9cqw/1 var(--sans);color:#f3c18c;vertical-align:10%}
+.prism-print span {font:500 clamp(12px,3.3cqw,19px)/1.4 var(--sans)}
+.prism-demo {min-width:0}
+.prism-sheet {border-radius:7px;padding:clamp(18px,3vw,36px);overflow:hidden}
+.sheet-head,.sheet-row,.sheet-sum,.sheet-actions:not([hidden]) {display:flex;align-items:center;gap:12px;justify-content:space-between}
+.sheet-head {padding-bottom:14px;font-size:15px;font-weight:600;flex-wrap:wrap}
+.sheet-head code {color:#a5e7d1;font:14px var(--mono)}
+.sheet-row {padding:9px 0;border-top:1px solid #ffffff30}
+.sheet-row>span:first-child {width:4em}
+.sheet-row input {text-align:right;padding:6px 9px;width:5.1em;height:44px;color:#fffdf8;background:#102c2a;border:1px solid #90b5a7;border-radius:4px;font:16px var(--mono)}
+.sheet-row input[aria-invalid=true] {border-color:#f6ba8c}
+.sheet-track {height:5px;flex:auto;background:#ffffff20}
+.sheet-track span {display:block;height:100%;background:#95d9c4}
+.sheet-row:nth-child(3) .sheet-track span {background:#f2bf8f}
+.sheet-row:nth-child(4) .sheet-track span {background:#b0bdea}
+.sheet-sum {border-top:1px solid #ffffff30;padding:18px 0 10px;font-weight:600}
+.sheet-sum output {font:450 clamp(40px,4vw,62px)/1 var(--serif);letter-spacing:-.045em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.sheet-actions {flex-wrap:wrap}
+.sheet-actions button {min-height:44px;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:5px}
+.sheet-actions button:first-child {padding:0 15px;background:var(--white);color:var(--ink);text-decoration:none;border-radius:4px}
+.sheet-actions button:not(:first-child):hover {color:#f9ce97}
+.sheet-actions button:first-child:hover {background:#f9ce97}
+.sheet-actions button:disabled {opacity:.7;cursor:default}
+.prism-sheet :focus-visible {outline:3px solid #ffcf9a;outline-offset:4px}
+#sales-help:not([hidden]) {display:block;margin-top:12px;font-size:14px;color:#ffd6b0}
+.prism-demo figcaption {margin-top:12px}
+.prism-model {margin-top:28px;display:grid;grid-template-columns:1.25fr 1fr;gap:6%;align-items:center}
+.prism-model p {color:var(--muted);margin:10px 0}
+.prism-model img {max-height:300px}
+@media(max-width:760px) {.prism-model {grid-template-columns:1fr;gap:16px}}
+@media(max-width:410px) {.sheet-actions:not([hidden]) {gap:5px 12px}.sheet-sum {flex-wrap:wrap}.sheet-actions button:first-child {padding-inline:9px}}
+@media(prefers-reduced-motion:no-preference) {.sheet-track span {transition:width .22s ease}}
 .prism-voice,.prism-weekly {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.92fr);gap:8%;align-items:center;margin-top:var(--space);border-top:1px solid var(--line);padding-top:calc(var(--space)*.7)}
 .prism-voice h3,.prism-weekly h3 {font-size:var(--medium);margin-top:12px;line-height:1.1;text-wrap:balance}
 .prism-weekly .text-link {margin-top:15px}

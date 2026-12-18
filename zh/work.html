@@ -3,7 +3,7 @@
     <meta property="og:site_name" content="Ray Qin">
     <meta name="twitter:card" content="summary_large_image"><meta name="twitter:creator" content="@rayq_ai">
     <meta name="twitter:image" content="https://qinjianxyz.github.io/media/projects/prism-workspace.png"><meta name="twitter:image:alt" content="iPhone Duo 左栏显示助手先读取文件，再保存和运行 total.py。右栏显示计算 390 × 12 + 59 的 Python 代码。">
-    <link rel="stylesheet" href="/assets/ray.css"><script src="/assets/ray.js" defer></script><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"工程与实践","url":"https://qinjianxyz.github.io/zh/work.html","inLanguage":"zh-CN"}</script></head><body id="top" class="page-work"><a class="skip-link" href="#main">跳到正文</a>
+    <link rel="stylesheet" href="/assets/ray.css"><script src="/assets/ray.js" defer></script><script src="/assets/sales.js" defer></script><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"工程与实践","url":"https://qinjianxyz.github.io/zh/work.html","inLanguage":"zh-CN"}</script></head><body id="top" class="page-work"><a class="skip-link" href="#main">跳到正文</a>
     <header class="site-header"><div class="wrap header-inner">
       <a class="wordmark" href="/zh/" aria-label="Ray Qin · 首页"><img src="/assets/mark.svg" width="32" height="32" alt="">Ray Qin</a>
       <nav class="desktop-nav" aria-label="主导航"><a href="/zh/outlook.html">RQS 研究</a><a href="/zh/work.html" aria-current="page">项目</a><a href="/zh/writing.html">文章</a><a href="/zh/art.html">诗与画</a><a href="/zh/about.html">关于我</a></nav>
@@ -26,13 +26,38 @@
   </nav>
   <div class="work-cases wrap"><article class="work-case" id="prism-duo">
     <div class="case-top"><p class="case-number">01 / iPhone 和 iPad 上的本地 AI</p><span class="status">已提交 App Store 审核</span></div>
-    <div class="case-grid"><div class="case-heading"><h2>Prism Duo</h2><h3>我想要的 AI，用完还能留下一件工具。</h3>
-      <p class="case-summary">我把模型和运行代码的工具装进了 iPhone。比如周五要汇总销量，我会请它写个小程序。下周换一张表就能离线再算，还能把代码带走。Prism Duo 不需要注册或云盘，美国区计划一次买断 $0.99，不按次收费。</p><div class="product-links">
+    <div class="case-grid"><div class="case-heading"><h2>Prism Duo</h2><h3>问一次，留下一件自己的工具。</h3>
+      <p class="case-summary">“帮我算算这周卖了多少件。” 我做 Prism Duo，想让你问完就能留下一件工具。iPhone 在本机写好程序，你核对过结果，下周五换一组数字，离线就能再算。无需注册、云盘或按次付费。美国区计划定价 $0.99，一次买断。</p><div class="product-links">
     <a class="button" href="https://prism-duo-web.pages.dev/zh/">访问 Prism Duo 官网 <span aria-hidden="true">↗</span></a>
     <a class="text-link" href="https://prism-duo-web.pages.dev/products/#afterglow">试试调色板 <span aria-hidden="true">↗</span></a>
     <a class="text-link" href="https://prism-duo-web.pages.dev/research/#devices">真机测试 <span aria-hidden="true">↗</span></a>
   </div></div>
-      <figure class="case-image case-image-prism-duo"><a class="image-button" href="/media/projects/prism-workspace.png" data-image="/media/projects/prism-workspace.png" data-caption="iPhone Duo 开发版实测。重启应用后，助手从项目对话中找回了奖金数额 59，算出合计 4,739。" aria-label="查看大图 · Prism Duo"><img src="/media/projects/prism-workspace.png" alt="iPhone Duo 左栏显示助手先读取文件，再保存和运行 total.py。右栏显示计算 390 × 12 + 59 的 Python 代码。" width="2852" height="2006" loading="eager"><span class="enlarge-label">查看大图 <span aria-hidden="true">↗</span></span></a><figcaption>iPhone Duo 开发版实测。重启应用后，助手从项目对话中找回了奖金数额 59，算出合计 4,739。</figcaption></figure>
+      <figure class="prism-demo">
+    <div class="prism-sheet" data-sales>
+      <div class="sheet-head"><span>试改销量</span><code>sales.csv</code></div>
+      <label class="sheet-row">
+        <span>大米</span>
+        <span aria-hidden="true" class="sheet-track"><span style="width:100%"></span></span>
+        <input type="text" inputmode="numeric" maxlength="6" autocomplete="off" spellcheck="false" required pattern="[0-9]{1,6}" readonly value="318" data-key="rice" data-next="318" aria-describedby="sales-help">
+      </label><label class="sheet-row">
+        <span>茶叶</span>
+        <span aria-hidden="true" class="sheet-track"><span style="width:53.459119496855344%"></span></span>
+        <input type="text" inputmode="numeric" maxlength="6" autocomplete="off" spellcheck="false" required pattern="[0-9]{1,6}" readonly value="170" data-key="tea" data-next="260" aria-describedby="sales-help">
+      </label><label class="sheet-row">
+        <span>咖啡</span>
+        <span aria-hidden="true" class="sheet-track"><span style="width:39.308176100628934%"></span></span>
+        <input type="text" inputmode="numeric" maxlength="6" autocomplete="off" spellcheck="false" required pattern="[0-9]{1,6}" readonly value="125" data-key="coffee" data-next="125" aria-describedby="sales-help">
+      </label>
+      <div class="sheet-sum"><span>合计件数</span><output aria-label="合计件数" aria-live="polite">613</output></div>
+      <div class="sheet-actions" hidden>
+        <button type="button" data-next-table>换到下周</button>
+        <button type="button" data-reset>重置</button>
+        <button type="button" data-save>保存 CSV</button>
+      </div>
+      <span id="sales-help" hidden>每行输入 0 到 999999 之间的整数。</span>
+    </div>
+    <figcaption>网页练习用的是示例数据，计算在浏览器内完成，没有运行 AI。下方是独立的手机测试。</figcaption>
+  </figure>
     </div>
     <section id="prism-weekly" class="prism-weekly" aria-labelledby="prism-record">
     <div>
@@ -63,7 +88,14 @@
         <div><h4>我的工作</h4><p>我用 Swift 把本机模型、文件和执行工具接到一起。模型可以读项目、提议修改、查看运行错误，再试另一种办法。你能检查改动，决定是否保存。工作区支持 JavaScript、部分 Python 3 和本地网页预览。</p></div>
         <div><h4>设计取舍</h4><p>普通 iPhone 可以切换面板。展开 Duo，左边是助手，右边是文件和运行结果。半折放上桌，折痕处的水晶会随语音互动。模型依赖可用内存，建议至少 8 GB。即使 AI 加载不了，依然可以编辑、运行和导出文件。</p></div>
         <div><h4>验证范围</h4><p>同一台 Duo 上，Standard 用约 40 亿参数的模型，三轮分别完成 20 道已知任务中的 20 道。实验性的 Compact 用约 8 亿参数，每轮完成 7 道。测试自动批准编辑，另用独立检查验证结果。这组数据反映整套应用在这些任务上的表现，不能推算通用模型的智力排名。</p></div>
-      </div><ul class="skill-list" aria-label="相关技术"><li>SwiftUI</li><li>Metal</li><li>On-device inference</li><li>QuickJS</li><li>WebKit</li></ul>
+      </div>
+      <div class="prism-model">
+        <div><h4>40 亿参数，能做到什么？</h4>
+        <p>按模型发布方的数据，40 亿参数原版在指令遵循测试 IFEval 上得分 89.8，与 GPT-OSS-20B 的 88.2 接近。在编程测试 LiveCodeBench v6 上，前者是 55.8，后者是 74.6。手机运行的是压缩版，还配有本地工具。我更关心它在手机上能完成哪些具体任务。</p>
+        <a class="text-link" href="https://huggingface.co/Qwen/Qwen3.5-4B#benchmark-results">查看原版模型数据 <span aria-hidden="true">↗</span></a></div>
+        <figure class="case-image case-image-prism-duo"><a class="image-button" href="/media/projects/prism-workspace.png" data-image="/media/projects/prism-workspace.png" data-caption="iPhone Duo 开发版实测。重启应用后，助手从项目对话中找回了奖金数额 59，算出合计 4,739。" aria-label="查看大图 · Prism Duo"><img src="/media/projects/prism-workspace.png" alt="iPhone Duo 左栏显示助手先读取文件，再保存和运行 total.py。右栏显示计算 390 × 12 + 59 的 Python 代码。" width="2852" height="2006" loading="eager"><span class="enlarge-label">查看大图 <span aria-hidden="true">↗</span></span></a><figcaption>iPhone Duo 开发版实测。重启应用后，助手从项目对话中找回了奖金数额 59，算出合计 4,739。</figcaption></figure>
+      </div>
+      <ul class="skill-list" aria-label="相关技术"><li>SwiftUI</li><li>Metal</li><li>On-device inference</li><li>QuickJS</li><li>WebKit</li></ul>
     </details></article><article class="work-case" id="lens-duo">
     <div class="case-top"><p class="case-number">02 / iPhone 与 iPad · 照片与视频</p><span class="status">1.2 · 已在 App Store 上架</span></div>
     <div class="case-grid"><div class="case-heading"><h2>Lens Duo</h2><h3>修图时，原片就在旁边。</h3>
@@ -113,7 +145,9 @@
         <div><h4>我的工作</h4><p>我把两个视图用在了照片和视频上。可以停在大家都笑的那一帧，对照原图调色，存成一张 PNG。也可以用起跳或击球的瞬间对齐两段视频，导出一支并排慢放的短片。</p></div>
         <div><h4>设计取舍</h4><p>一边放原片，一边看修改。竖屏时上下排列，横屏时并排，iPhone Duo 还可以用开合角度缩放。我的下一步是在手机上用自然语言修图，让你能随时从原片刷回不该改动的细节。</p></div>
         <div><h4>使用条件</h4><p>支持 9 种语言，适用于 iOS 18 或 iPadOS 18 及以上版本，普通 iPhone 也能用。照片和视频都在设备上处理。中国大陆 ¥8，美国 $0.99，一次购买，无需账号或订阅。</p></div>
-      </div><ul class="skill-list" aria-label="相关技术"><li>SwiftUI</li><li>AVFoundation</li><li>Core Image</li></ul>
+      </div>
+
+      <ul class="skill-list" aria-label="相关技术"><li>SwiftUI</li><li>AVFoundation</li><li>Core Image</li></ul>
     </details></article></div>
   <section id="ziprecruiter" class="professional-work wrap">
     <div><p class="eyebrow">工作经历</p><h2>ZipRecruiter</h2><p>前高级软件工程师</p></div>
