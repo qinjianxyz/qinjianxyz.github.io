@@ -133,7 +133,7 @@ function salesExample(l, p) {
       </div>
       <span id="sales-help" hidden>${pick(l,"每行输入 0 到 999999 之间的整数。","Enter a whole number from 0 to 999999 in each row.")}</span>
     </div>
-    <figcaption>${pick(l,"网页练习用的是示例数据，计算在浏览器内完成，没有运行 AI。切到「真机测试」查看手机的表现。","A browser calculator with sample data. No AI runs here. See Device test for the phone results.")} <a href="${esc(p.links.practice[l])}">${pick(l,"下载示例项目","Get the project")} ${arrow}</a></figcaption>
+    <figcaption>${pick(l,"这是浏览器里的试算。切到「真机测试」看手机怎么做。","Sample data, calculated in your browser. See Device test for the iPhone results.")} <a href="${esc(p.links.practice[l])}">${pick(l,"下载示例项目","Get the project")} ${arrow}</a></figcaption>
   </figure>`;
 }
 function prismViews(l, p) {
@@ -190,8 +190,8 @@ function application(l, p) {
     ? esc(p.story[l])
     : esc(p.summary[l]);
   const links=prism
-    ? `<a class="text-link" href="${site}">${t("了解 Prism Duo","Visit Prism Duo")} ${arrow}</a>
-       <a class="text-link" href="${esc(p.links.receipt[l])}">${t("试试带退款的收款单","Try a receipt with refunds")} ${arrow}</a>`
+    ? `<a class="text-link" href="${esc(p.links.report[l])}">${t("看 47 秒模拟器演示 · 1.1 预览","Watch the 1.1 simulator preview · 47s")} ${arrow}</a>
+       <a class="text-link" href="${site}">${t("了解 Prism Duo","Visit Prism Duo")} ${arrow}</a>`
     : `<a class="text-link" href="${esc(p.links.store)}">App Store ${arrow}</a>
        <a class="text-link" href="${site}">${t("产品官网","Product site")} ${arrow}</a>`;
   const demo=prism
@@ -201,6 +201,7 @@ function application(l, p) {
     ? `<p>${esc(p.status[l])}${t("。你可以把项目导出到「文件」。",". You can export the source to Files.")}</p>
        <p>${esc(p.contribution[l])}</p><p>${esc(p.decision[l])}</p>
        <p>${t("收款单是一个手写示例。卖出 6 张海报，退款 1 张，还有一笔订单未付款。试着把它标成已收款。下载源码后，可以换成自己的价格。","The receipt is a hand-written example. Six posters sold, one refund and another order still unpaid. Mark the order paid, then download the code to set your own prices.")}</p>
+       <a class="text-link" href="${esc(p.links.receipt[l])}">${t("试试带退款的收款单","Try a receipt with refunds")} ${arrow}</a>
        <a class="text-link" href="${esc(p.links.example)}">${t("试试调色板","Try the palette")} ${arrow}</a>
        <h3>${t("手机上实际跑得怎样？","What worked on my phone?")}</h3>
        <p>${esc(p.boundary[l])}</p>
