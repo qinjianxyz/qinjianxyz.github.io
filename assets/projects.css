@@ -211,3 +211,7 @@
 .prism-note small {display:block;margin:14px 0 8px;color:var(--muted)}
 .app-case .case-content .product-links {margin-bottom:15px}
 @media(max-width:450px) {.sheet-head {font-size:14px}.sheet-row>span:first-child {width:3.1em}}
+
+.prism-stage {margin:17px 0 15px}
+.prism-stage video {display:block;max-width:340px;height:auto;border-radius:7px;background:#080913;aspect-ratio:1}
+.prism-stage figcaption {margin-top:8px;max-width:42ch;text-wrap:pretty}

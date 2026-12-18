@@ -291,8 +291,16 @@ def journeys(browser, base, report):
             expect(page.locator("#prism-weekly dd").last).to_have_text("703")
             page.locator("#show-prism-weekly").press("ArrowRight")
             expect(page.locator("#prism-voice")).to_be_visible()
+            crystal = page.locator("#prism-voice video")
+            expect(crystal).to_be_visible()
+            assert crystal.evaluate("v => v.paused && v.readyState === 0 && v.preload === 'none'")
+            crystal.evaluate("""async v => {
+              v.muted = true; await v.play();
+              if (v.videoWidth !== 600 || v.duration !== 6) throw Error('Unexpected crystal render');
+            }""")
             page.locator("#show-prism-screen").click()
             expect(page.locator("#prism-screen img")).to_be_visible()
+            assert crystal.evaluate("v => v.paused")
             visit("work.html#prism-weekly")
             expect(page.locator("#prism-weekly")).to_be_visible()
             page.locator(".project-nav a[href='#lens-duo']").click()
@@ -306,12 +314,12 @@ def journeys(browser, base, report):
             expect(slider).to_have_value("100")
             page.locator("#show-lens-photo-example").press("ArrowRight")
             expect(page.locator("#lens-example video")).to_be_visible()
-            page.locator("video").evaluate("""async v => {
+            page.locator("#lens-example video").evaluate("""async v => {
               v.muted = true; await v.play();
               if (!v.videoWidth) throw Error('No video frame');
             }""")
             page.locator("#show-lens-example").press("End")
-            assert page.locator("video").evaluate("v => v.paused")
+            assert page.locator("#lens-example video").evaluate("v => v.paused")
             expect(page.locator("#lens-detail img")).to_be_visible()
             page.locator("#show-lens-detail").press("Home")
             expect(slider).to_be_visible()

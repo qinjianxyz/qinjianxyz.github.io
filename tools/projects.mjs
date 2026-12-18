@@ -135,6 +135,11 @@ function prismViews(l, p) {
   const voice=`<section class="prism-note">
     <p class="eyebrow">${t("录音测试 · 2026 年 12 月 13 日","Recorded audio · December 13, 2026")}</p>
     <h3>${t("三种语言，同一杯茶。","One cup of tea in three languages.")}</h3>
+    <figure class="prism-stage">
+      <video controls playsinline muted preload="none" width="600" height="600" src="/media/projects/crystal.mp4"
+        poster="/media/projects/crystal.jpg" aria-label="${t("琥珀色的水晶在涟漪上旋转，蓝金色的火花环绕四周","An amber crystal turns above ripples of light, surrounded by blue and gold sparks")}"></video>
+      <figcaption>${t("语音水晶 · 6 秒无声动画，用 App 的图形程序在 Mac 上渲染。","Voice crystal · 6 seconds · Silent Mac render using the app’s graphics.")}</figcaption>
+    </figure>
     <blockquote><span lang="zh">茉莉花茶</span> <i aria-hidden="true">→</i> <span lang="en">Jasmine tea</span></blockquote>
     <p>${esc(study.conversation[l])}</p>
     <small>${t("联网的 Duo 在本机处理了三段录音。测试绕过了现场麦克风。","One connected Duo processed the clips locally. The test bypassed the microphone.")}</small>
@@ -153,7 +158,7 @@ function application(l, p) {
   const prism=p.id==="prism-duo";
   const site=esc(p.links.site[l]);
   const lead=prism
-    ? t("我请 iPhone 上的 AI 写了个统计销量的小工具。下周五换张表，离线就能再算。模型和代码都在手机里。计划美区 $0.99 买断，无需注册、云盘或按次付费。","I asked the AI on my iPhone to build a sales tally. Next Friday, I can change the numbers and run it again offline. The model and the code stay on my phone. Planned US price of $0.99 once. No login, cloud drive or usage fees.")
+    ? t("我想让 iPhone 里的 AI 帮我做一个每周都能用的工具。它写了个程序，帮我算这周的销量。下周五换张表，没网也能再算。计划美区 $0.99 买断，无需注册、云盘或按次付费。","I wanted the AI on my iPhone to make something I could use again. It wrote a tool to total my weekly sales. Next Friday I can change the numbers and run it offline. I plan to charge $0.99 once in the US. No account, cloud drive or usage fees.")
     : t("来回切换两张照片，很难记住一根胡须的位置。我做了 Lens Duo，让原片和改图一起放大。比较两段动作时，也能选中同一瞬间，并排慢放。","When I switch between two photos, I lose track of details. I built Lens Duo to zoom in on the same spot in both images. For video, I can line up two takes at the same instant and watch them together.");
   const links=prism
     ? `<a class="text-link" href="${site}">${t("了解 Prism Duo","Visit Prism Duo")} ${arrow}</a>
