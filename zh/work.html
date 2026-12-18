@@ -156,15 +156,26 @@
        <p>再试一个手写的网页项目。乒乓球打到 10 平，下一球该谁发？</p>
        <a class="text-link" href="https://prism-duo-web.pages.dev/examples/rally/?lang=zh">打开手写记分牌 <span aria-hidden="true">↗</span></a></div>
     </details></article><article class="app-case" id="lens-duo">
-    <div><p class="eyebrow">照片与视频</p>
-      <h2>Lens Duo</h2><p class="app-lead">来回切换两张照片，很难记住一根胡须的位置。我做了 Lens Duo，让原片和改图一起放大。比较两段动作时，也能选中同一瞬间，并排慢放。</p>
+    <div><p class="eyebrow">本机影像工作室 · iPhone 和 iPad</p>
+      <h2>Lens Duo</h2><p class="app-lead">从家庭视频里找一张大家都在笑的合照，为什么要把整段视频传给别人？用 Lens Duo，我在手机上就能挑出那一帧、调好光线，另存为照片。</p>
       <div class="product-links"><a class="text-link" href="https://apps.apple.com/app/id6845858015">App Store <span aria-hidden="true">↗</span></a>
        <a class="text-link" href="https://lens-duo-web.pages.dev/zh/">产品官网 <span aria-hidden="true">↗</span></a></div></div>
     <div class="project-views">
     <div class="view-options" aria-label="Lens Duo 示例" hidden>
-      <button type="button" id="show-lens-photo-example" aria-controls="lens-photo-example">照片对比</button><button type="button" id="show-lens-example" aria-controls="lens-example">同步回放</button><button type="button" id="show-lens-detail" aria-controls="lens-detail">放大细节</button>
+      <button type="button" id="show-lens-flower" aria-controls="lens-flower">只改一朵</button><button type="button" id="show-lens-photo-example" aria-controls="lens-photo-example">检查胡须</button><button type="button" id="show-lens-example" aria-controls="lens-example">同步回放</button><button type="button" id="show-lens-detail" aria-controls="lens-detail">放大细节</button>
     </div>
-    <div class="project-view" id="lens-photo-example"><figure class="lens-photos" id="lens-photo-title">
+    <div class="project-view" id="lens-flower"><figure class="lens-flower">
+    <div class="lens-pair">
+      <img width="1024" height="712" loading="lazy" src="/media/projects/lens-duo-original.webp" alt="两朵红色蜀葵">
+      <img width="1024" height="712" loading="lazy" src="/media/projects/lens-duo-result.webp" alt="近处的一朵变成蓝色，后面的花仍是红色。">
+      <input type="range" aria-label="拖动查看花瓣的颜色变化" min="0" max="100" value="58" hidden>
+    </div>
+    <div class="compare-labels" hidden><span>原片</span><span>拖动对比</span><span>本地 AI 实验</span></div>
+    <figcaption><strong>研发中，商店版不含此功能。</strong>
+      我在 Mac 上点了近处的花，说「把它变蓝」。本地模型找到轮廓，编辑器完成改色。拖动看看后面那朵花。
+      <a href="https://lens-duo-web.pages.dev/zh/#vision">看选区 <span aria-hidden="true">↗</span></a> · <a href="/media/projects/lens-duo-bloom-credit.txt">iurie.ph · CC0</a>
+    </figcaption>
+  </figure></div><div class="project-view" id="lens-photo-example"><figure class="lens-photos" id="lens-photo-title">
     <div class="lens-pair">
       <img width="451" height="300" loading="lazy" src="/media/projects/chelsea-a.png" alt="金色眼睛的虎斑猫">
       <img width="451" height="300" loading="lazy" src="/media/projects/chelsea-b.png" alt="同一只猫，眼睛改成了蓝色">
@@ -188,9 +199,12 @@
     <span class="enlarge-label">查看大图 <span aria-hidden="true">↗</span></span></a><figcaption>Lens Duo · 在展开的 iPhone Duo 上查看玛瑙纹理 <a href="https://lens-duo-web.pages.dev/zh/#photos">更多示例 <span aria-hidden="true">↗</span></a></figcaption></figure></div>
   </div>
     <details class="case-notes" id="lens-duo-tests">
-      <summary>样片与版本说明</summary>
-      <div class="case-content"><p>在 Lens Duo 1.2 里，打开「对比」→「体验照片对比」就能看到这组样片。蓝眼睛来自独立的本机 AI 实验，商店版提供样片对比功能。</p>
-       <p>支持 9 种语言，适用于 iOS 18 或 iPadOS 18 及以上版本，普通 iPhone 也能用。照片和视频都在设备上处理。中国大陆 ¥8，美国 $0.99，一次购买，无需账号或订阅。</p><a class="text-link" href="https://lens-duo-web.pages.dev/zh/#film">观看演示 <span aria-hidden="true">↗</span></a></div>
+      <summary>在售功能与研究方向</summary>
+      <div class="case-content"><p>我给原片留了一个位置。调亮人脸时，可以放大看看窗外的云还在不在。拍了两遍的动作，也可以对齐到同一瞬间，慢放后存成一支短片。</p>
+       <p>打开「对比」→「体验照片对比」，试试放大猫眼和胡须。两张图片都已备好。</p>
+       <h3>我在研究的本地 AI</h3>
+       <p>下一步，我想让你用一句话说出想改什么，再亲眼核对到底改到了哪里。我在测试本地 AI 修图和图片生成，也希望以后能让同一个调整跟着视频里的主体移动。</p>
+       <p>支持 9 种语言，适用于 iOS 18 或 iPadOS 18 及以上版本，普通 iPhone 也能用。美国区一次购买 $0.99，其他地区以当地 App Store 为准。无需账号或订阅。AI 实验功能未上架。</p><a class="text-link" href="https://lens-duo-web.pages.dev/zh/#film">观看演示 <span aria-hidden="true">↗</span></a></div>
     </details></article></div>
     <section class="further-work wrap" id="archive">
     <h2>其他探索</h2>

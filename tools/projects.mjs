@@ -72,6 +72,18 @@ function career(l) {
 function lensViews(l, p) {
   const t=(zh,en)=>pick(l,zh,en);
   const site=esc(p.links.site[l]);
+  const flower=`<figure class="lens-flower">
+    <div class="lens-pair">
+      <img width="1024" height="712" loading="lazy" src="/media/projects/lens-duo-original.webp" alt="${t("两朵红色蜀葵","Two red hollyhocks")}">
+      <img width="1024" height="712" loading="lazy" src="/media/projects/lens-duo-result.webp" alt="${t("近处的一朵变成蓝色，后面的花仍是红色。","Blue petals in front. The other bloom is still red.")}">
+      <input type="range" aria-label="${t("拖动查看花瓣的颜色变化","Slide to inspect the petals")}" min="0" max="100" value="58" hidden>
+    </div>
+    <div class="compare-labels" hidden><span>${t("原片","Original")}</span><span>${t("拖动对比","Slide to compare")}</span><span>${t("本地 AI 实验","Local AI study")}</span></div>
+    <figcaption><strong>${t("研发中，商店版不含此功能。","In development. AI editing isn’t included in the App Store purchase.")}</strong>
+      ${t("我在 Mac 上点了近处的花，说「把它变蓝」。本地模型找到轮廓，编辑器完成改色。拖动看看后面那朵花。","I picked the front flower on my Mac and typed “Make it blue.” A local model traced the petals. The editor changed their color. Drag across the flower behind it.")}
+      <a href="${site}#vision">${t("看选区","See the selection")} ${arrow}</a> · <a href="/media/projects/lens-duo-bloom-credit.txt">iurie.ph · CC0</a>
+    </figcaption>
+  </figure>`;
   const photos=`<figure class="lens-photos" id="lens-photo-title">
     <div class="lens-pair">
       <img width="451" height="300" loading="lazy" src="/media/projects/chelsea-a.png" alt="${t("金色眼睛的虎斑猫","Tabby cat with golden eyes")}">
@@ -92,7 +104,8 @@ function lensViews(l, p) {
       <a href="${site}#try">${t("逐帧查看","Step through the replay")} ${arrow}</a></figcaption>
   </figure>`;
   return views(t("Lens Duo 示例","Lens Duo examples"),[
-    { id:"lens-photo-example", name:t("照片对比","Compare photos"), html:photos },
+    { id:"lens-flower", name:t("只改一朵","One flower"), html:flower },
+    { id:"lens-photo-example", name:t("检查胡须","Whiskers"), html:photos },
     { id:"lens-example", name:t("同步回放","Sync video"), html:video },
     { id:"lens-detail", name:t("放大细节","Zoom in"), html:`<figure>${picture(l,p.image,1460,1027)}<figcaption>${esc(p.image.caption[l])} <a href="${site}#photos">${t("更多示例","More examples")} ${arrow}</a></figcaption></figure>` },
   ]);
@@ -175,7 +188,7 @@ function application(l, p) {
   const site=esc(p.links.site[l]);
   const lead=prism
     ? esc(p.story[l])
-    : t("来回切换两张照片，很难记住一根胡须的位置。我做了 Lens Duo，让原片和改图一起放大。比较两段动作时，也能选中同一瞬间，并排慢放。","When I switch between two photos, I lose track of details. I built Lens Duo to zoom in on the same spot in both images. For video, I can line up two takes at the same instant and watch them together.");
+    : esc(p.summary[l]);
   const links=prism
     ? `<a class="text-link" href="${site}">${t("了解 Prism Duo","Visit Prism Duo")} ${arrow}</a>
        <a class="text-link" href="${esc(p.links.receipt[l])}">${t("试试带退款的收款单","Try a receipt with refunds")} ${arrow}</a>`
@@ -193,15 +206,18 @@ function application(l, p) {
        <p>${esc(p.boundary[l])}</p>
        <p>${t("再试一个手写的网页项目。乒乓球打到 10 平，下一球该谁发？","Try another editable web project. At 10–10 in table tennis, who serves next?")}</p>
        <a class="text-link" href="${esc(p.links.rally[l])}">${t("打开手写记分牌","Play the handwritten example")} ${arrow}</a>`
-    : `<p>${t(`在 Lens Duo ${p.version} 里，打开「对比」→「体验照片对比」就能看到这组样片。蓝眼睛来自独立的本机 AI 实验，商店版提供样片对比功能。`,`In Lens Duo ${p.version}, go to Compare → Try photo demo to inspect this pair. The blue eyes came from a separate experiment. AI editing is still in development.`)}</p>
+    : `<p>${esc(p.contribution[l])}</p>
+       <p>${t("打开「对比」→「体验照片对比」，试试放大猫眼和胡须。两张图片都已备好。","Open Compare → Try photo demo to inspect the cat’s eyes and whiskers. Both photos come with the app.")}</p>
+       <h3>${t("我在研究的本地 AI","What I’m testing with local AI")}</h3>
+       <p>${esc(p.decision[l])}</p>
        <p>${esc(p.boundary[l])}</p><a class="text-link" href="${site}#film">${t("观看演示","Watch the demo")} ${arrow}</a>`;
   return `<article class="app-case" id="${p.id}">
-    <div><p class="eyebrow">${prism?esc(p.eyebrow[l]):t("照片与视频","Photo & video")}</p>
+    <div><p class="eyebrow">${esc(p.eyebrow[l])}</p>
       <h2>${p.name}</h2><p class="app-lead">${lead}</p>${prism?`<p class="prism-offer">${esc(p.offer[l])}</p>`:""}
       <div class="product-links">${links}</div></div>
     ${prism?`<div class="prism-showcase">${demo}${modelComparison(l,p)}</div>`:demo}
     <details class="case-notes" id="${p.id}-tests">
-      <summary>${prism?t("模型能力、使用条件与定价","Model, device requirements & pricing"):t("样片与版本说明","Sample files & availability")}</summary>
+      <summary>${prism?t("模型能力、使用条件与定价","Model, device requirements & pricing"):t("在售功能与研究方向","What’s available and what’s next")}</summary>
       <div class="case-content">${more}</div>
     </details></article>`;
 }

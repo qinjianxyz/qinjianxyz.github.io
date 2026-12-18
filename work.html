@@ -156,15 +156,26 @@
        <p>Try another editable web project. At 10–10 in table tennis, who serves next?</p>
        <a class="text-link" href="https://prism-duo-web.pages.dev/examples/rally/?lang=en">Play the handwritten example <span aria-hidden="true">↗</span></a></div>
     </details></article><article class="app-case" id="lens-duo">
-    <div><p class="eyebrow">Photo & video</p>
-      <h2>Lens Duo</h2><p class="app-lead">When I switch between two photos, I lose track of details. I built Lens Duo to zoom in on the same spot in both images. For video, I can line up two takes at the same instant and watch them together.</p>
+    <div><p class="eyebrow">On-device photo &amp; video studio</p>
+      <h2>Lens Duo</h2><p class="app-lead">I want one photo from a family video. Why send the whole recording to a server? With Lens Duo I can find the frame where everyone is smiling, adjust the light and save a photo right on my phone.</p>
       <div class="product-links"><a class="text-link" href="https://apps.apple.com/app/id6845858015">App Store <span aria-hidden="true">↗</span></a>
        <a class="text-link" href="https://lens-duo-web.pages.dev/">Product site <span aria-hidden="true">↗</span></a></div></div>
     <div class="project-views">
     <div class="view-options" aria-label="Lens Duo examples" hidden>
-      <button type="button" id="show-lens-photo-example" aria-controls="lens-photo-example">Compare photos</button><button type="button" id="show-lens-example" aria-controls="lens-example">Sync video</button><button type="button" id="show-lens-detail" aria-controls="lens-detail">Zoom in</button>
+      <button type="button" id="show-lens-flower" aria-controls="lens-flower">One flower</button><button type="button" id="show-lens-photo-example" aria-controls="lens-photo-example">Whiskers</button><button type="button" id="show-lens-example" aria-controls="lens-example">Sync video</button><button type="button" id="show-lens-detail" aria-controls="lens-detail">Zoom in</button>
     </div>
-    <div class="project-view" id="lens-photo-example"><figure class="lens-photos" id="lens-photo-title">
+    <div class="project-view" id="lens-flower"><figure class="lens-flower">
+    <div class="lens-pair">
+      <img width="1024" height="712" loading="lazy" src="/media/projects/lens-duo-original.webp" alt="Two red hollyhocks">
+      <img width="1024" height="712" loading="lazy" src="/media/projects/lens-duo-result.webp" alt="Blue petals in front. The other bloom is still red.">
+      <input type="range" aria-label="Slide to inspect the petals" min="0" max="100" value="58" hidden>
+    </div>
+    <div class="compare-labels" hidden><span>Original</span><span>Slide to compare</span><span>Local AI study</span></div>
+    <figcaption><strong>In development. AI editing isn’t included in the App Store purchase.</strong>
+      I picked the front flower on my Mac and typed “Make it blue.” A local model traced the petals. The editor changed their color. Drag across the flower behind it.
+      <a href="https://lens-duo-web.pages.dev/#vision">See the selection <span aria-hidden="true">↗</span></a> · <a href="/media/projects/lens-duo-bloom-credit.txt">iurie.ph · CC0</a>
+    </figcaption>
+  </figure></div><div class="project-view" id="lens-photo-example"><figure class="lens-photos" id="lens-photo-title">
     <div class="lens-pair">
       <img width="451" height="300" loading="lazy" src="/media/projects/chelsea-a.png" alt="Tabby cat with golden eyes">
       <img width="451" height="300" loading="lazy" src="/media/projects/chelsea-b.png" alt="The same cat with blue irises">
@@ -188,9 +199,12 @@
     <span class="enlarge-label">View full image <span aria-hidden="true">↗</span></span></a><figcaption>Lens Duo · Exploring agate bands on an unfolded iPhone Duo <a href="https://lens-duo-web.pages.dev/#photos">More examples <span aria-hidden="true">↗</span></a></figcaption></figure></div>
   </div>
     <details class="case-notes" id="lens-duo-tests">
-      <summary>Sample files & availability</summary>
-      <div class="case-content"><p>In Lens Duo 1.2, go to Compare → Try photo demo to inspect this pair. The blue eyes came from a separate experiment. AI editing is still in development.</p>
-       <p>Available in nine languages on iPhone and iPad with iOS 18 or iPadOS 18 and later. Photos and videos stay on your device. Pay once in 175 storefronts, including $0.99 in the US and ¥8 in mainland China. No account or subscription.</p><a class="text-link" href="https://lens-duo-web.pages.dev/#film">Watch the demo <span aria-hidden="true">↗</span></a></div>
+      <summary>What’s available and what’s next</summary>
+      <div class="case-content"><p>I gave the original its own view. When I brighten a face, I can check the clouds behind it. When I have two takes, I can line them up at one instant and save a single slow-motion replay.</p>
+       <p>Open Compare → Try photo demo to inspect the cat’s eyes and whiskers. Both photos come with the app.</p>
+       <h3>What I’m testing with local AI</h3>
+       <p>My next step is to let you describe a change and see exactly where it lands. I’m testing local AI for photo editing and image creation. Eventually I want the same edit to follow a moving subject through a video.</p>
+       <p>Available in nine languages on iPhone and iPad with iOS 18 or iPadOS 18 and later. One purchase, $0.99 in the US. Local prices vary. No account or subscription. AI experiments are separate from the App Store purchase.</p><a class="text-link" href="https://lens-duo-web.pages.dev/#film">Watch the demo <span aria-hidden="true">↗</span></a></div>
     </details></article></div>
     <section class="further-work wrap" id="archive">
     <h2>More projects</h2>

@@ -233,15 +233,15 @@ function appIntro(l) {
   const project = (id) => local(l, 'work.html') + '#' + id;
   const lens = projects.find(p => p.id === 'lens-duo');
   const prismLink = `<a href="${project('prism-duo')}">Prism Duo</a>`;
-  const lensLink = `<a href="${project(lens.id)}">Lens Duo ${esc(lens.version)}</a>`;
+  const lensLink = `<a href="${project(lens.id)}">Lens Duo</a>`;
   const labLink = `<a href="${esc(lens.links.site[l])}lab/">${t(l, "AI 实验室", "AI Lab")}</a>`;
   const prism = t(l,
     `我创办了 ${prismLink}，想让 iPhone 上的 AI 帮人做出能反复使用的工具。比如每周汇总销量，第一次让它写好脚本，以后换数据就行。模型和代码都在设备上运行，不用云盘，也不按次收费。`,
     `I founded ${prismLink} to see how much useful work AI can do on an iPhone. Give it a recurring job, like adding up weekly sales. It can write a little program you can check, change and run again offline. You keep the code and pay no per-use fees.`
   );
   const comparison = t(l,
-    `我做的 ${lensLink} 能把原片和修改后的照片同步放大，也能把两段视频对齐到击球的那一帧，并排慢放。我在${labLink}里用同样的办法检查模型有没有动到不该改的细节。`,
-    `I built ${lensLink} to compare the same detail in a photo before and after an edit. I can also line up two golf swings at the frame of impact and replay them side by side. In my ${labLink}, I use the photo comparison to spot changes I never asked for.`
+    `我做 ${lensLink}，是想让私人照片和视频从选片到导出都留在自己的设备上。我还在${labLink}里试一件事。能不能只说一句话，让本地模型把一朵花变蓝，旁边那朵一丝不动？`,
+    `I’m building ${lensLink} so I can edit personal photos and videos on my own device. In the ${labLink} I’m testing how far I can take that idea. Can I ask a model to change the color of one flower and trust it to leave the one beside it alone?`
   );
   return `<div class="app-projects"><p>${prism}</p><p>${comparison}</p></div>`;
 }
@@ -287,10 +287,14 @@ function home(l) {
         <a class="text-link" href="${local(l,'work.html')}#prism-duo-tests">${t(l,"查看真机测试与局限","Device tests and limits")} →</a>
       </article>
       <article><a class="home-product" href="${local(l,'work.html')}#lens-duo">
-        <div class="product-frame"><img src="${lens.image.src}" width="1460" height="1027" alt="${esc(lens.image.alt[l])}" loading="lazy"></div>
-        <h3>Lens Duo ${esc(lens.version)} ${arrow}</h3></a>
-        <p>${t(l,"我想让照片和视频也能像代码一样并排比对。我可以放大原图，检查一次修图动了哪些细节，也可以把两次挥杆对齐到击球那一帧，同步回放。","I wanted the same side-by-side view for photos and video. I can zoom in on the same detail before and after an edit, or sync two golf swings at the instant of impact.")}</p>
+        <div class="product-frame lens-study-cover">
+          <img src="/media/projects/lens-duo-bloom.webp" width="1024" height="712" alt="${t(l,'本机实验把正面的花变成蓝色，后面的花仍是粉红色。','A blue hollyhock in front of pink blooms. A local experiment recolored the front flower.')}" loading="lazy">
+          <span>${t(l,"本地 AI 实验 · 研发中","Local AI study · In development")}</span>
+        </div>
+        <h3>Lens Duo ${arrow}</h3></a>
+        <p>${t(l,"我想让照片和视频的创作都能留在自己的设备上。今天，你可以从家庭视频里挑出一张合照，不用上传原片。我还在试着让本地 AI 只把一朵花变蓝，旁边的花一丝不动。","I’m building a private photo and video studio for iPhone and iPad. Today you can pull a photo from a family video without uploading a frame. In the lab I’m testing how local AI can change one flower and leave the others alone.")}</p>
         <a class="text-link" href="${esc(lens.links.site[l])}">${t(l,"产品官网","Product site")} ${arrow}</a>
+        <a class="text-link" href="${esc(lens.links.site[l])}#vision">${t(l,"看花朵实验","Try the flower study")} ${arrow}</a>
         <a class="text-link" href="${esc(lens.links.site[l])}lab/">${t(l,"AI 实验室","AI Lab")} ${arrow}</a>
       </article>
     </div>

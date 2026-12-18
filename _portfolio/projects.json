@@ -170,34 +170,33 @@
   {
     "id": "lens-duo",
     "name": "Lens Duo",
-    "version": "1.2",
     "status": {
       "zh": "已在 App Store 上架",
       "en": "On the App Store"
     },
     "eyebrow": {
-      "zh": "iPhone 与 iPad · 照片与视频",
-      "en": "iPhone & iPad · Photo & video"
+      "zh": "本机影像工作室 · iPhone 和 iPad",
+      "en": "On-device photo & video studio"
     },
     "title": {
-      "zh": "修图时，原片就在旁边。",
-      "en": "Keep the original in sight."
+      "en": "A private photo and video studio for iPhone and iPad",
+      "zh": "留在自己设备上的影像工作室"
     },
     "summary": {
-      "zh": "我想看清一张照片改了哪里，却总得在两张图之间来回切换。于是我给 Lens Duo 做了两个联动的视图。双指放大一次，就能同时检查修改前后的同一处细节。",
-      "en": "When I flip between a photo and an edit, I end up trying to remember tiny details. I built Lens Duo so I could pinch once and see the same patch of both images at the same scale."
+      "en": "I want one photo from a family video. Why send the whole recording to a server? With Lens Duo I can find the frame where everyone is smiling, adjust the light and save a photo right on my phone.",
+      "zh": "从家庭视频里找一张大家都在笑的合照，为什么要把整段视频传给别人？用 Lens Duo，我在手机上就能挑出那一帧、调好光线，另存为照片。"
     },
     "contribution": {
-      "zh": "我把两个视图用在了照片和视频上。可以停在大家都笑的那一帧，对照原图调色，存成一张 PNG。也可以用起跳或击球的瞬间对齐两段视频，导出一支并排慢放的短片。",
-      "en": "I carried that idea into video. I can stop on the frame where everyone is smiling, adjust the color beside the original and save a PNG. For two takes, I can line up a single instant and export a side-by-side replay in slow motion."
+      "zh": "我给原片留了一个位置。调亮人脸时，可以放大看看窗外的云还在不在。拍了两遍的动作，也可以对齐到同一瞬间，慢放后存成一支短片。",
+      "en": "I gave the original its own view. When I brighten a face, I can check the clouds behind it. When I have two takes, I can line them up at one instant and save a single slow-motion replay."
     },
     "decision": {
-      "zh": "一边放原片，一边看修改。竖屏时上下排列，横屏时并排，iPhone Duo 还可以用开合角度缩放。我的下一步是在手机上用自然语言修图，让你能随时从原片刷回不该改动的细节。",
-      "en": "The views stack on an ordinary iPhone and sit side by side in landscape. On iPhone Duo the hinge can control zoom. In my AI Lab experiments, I’m using that second view to check whether an on-device model left the rest of the photo alone."
+      "en": "My next step is to let you describe a change and see exactly where it lands. I’m testing local AI for photo editing and image creation. Eventually I want the same edit to follow a moving subject through a video.",
+      "zh": "下一步，我想让你用一句话说出想改什么，再亲眼核对到底改到了哪里。我在测试本地 AI 修图和图片生成，也希望以后能让同一个调整跟着视频里的主体移动。"
     },
     "boundary": {
-      "zh": "支持 9 种语言，适用于 iOS 18 或 iPadOS 18 及以上版本，普通 iPhone 也能用。照片和视频都在设备上处理。中国大陆 ¥8，美国 $0.99，一次购买，无需账号或订阅。",
-      "en": "Available in nine languages on iPhone and iPad with iOS 18 or iPadOS 18 and later. Photos and videos stay on your device. Pay once in 175 storefronts, including $0.99 in the US and ¥8 in mainland China. No account or subscription."
+      "zh": "支持 9 种语言，适用于 iOS 18 或 iPadOS 18 及以上版本，普通 iPhone 也能用。美国区一次购买 $0.99，其他地区以当地 App Store 为准。无需账号或订阅。AI 实验功能未上架。",
+      "en": "Available in nine languages on iPhone and iPad with iOS 18 or iPadOS 18 and later. One purchase, $0.99 in the US. Local prices vary. No account or subscription. AI experiments are separate from the App Store purchase."
     },
     "image": {
       "src": "/media/projects/lens-duo.webp",
@@ -213,7 +212,9 @@
     "skills": [
       "SwiftUI",
       "AVFoundation",
-      "Core Image"
+      "Core Image",
+      "On-device AI research",
+      "本地 AI 研究"
     ],
     "links": {
       "site": {

@@ -112,6 +112,9 @@ a:hover .article-arrow,a:hover>span[aria-hidden],.home-product:hover h3 span,.th
 .home-work .app-projects {margin-top:33px}
 .product-frame {background:#e6eae6;display:flex;align-items:center;justify-content:center;aspect-ratio:1.85;overflow:hidden}
 .app-projects article+article .product-frame {background:#eae6dc}
+.product-frame.lens-study-cover {position:relative;background:#151612}
+.product-frame.lens-study-cover img {width:100%;height:auto;aspect-ratio:1.85;object-fit:cover;object-position:50% 43%}
+.lens-study-cover span {position:absolute;inset:auto 0 0;padding:2.2rem 1rem .85rem;color:#fff;background:linear-gradient(transparent,#0e100de6);font-weight:550;font-size:.82rem;letter-spacing:.015em}
 .product-frame img {width:88%;height:86%;object-fit:contain;transition:transform .5s}
 .home-product:hover img {transform:scale(1.025)}
 .home-product h3 {margin:27px 0 10px}

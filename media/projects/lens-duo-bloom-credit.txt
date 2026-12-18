@@ -1,0 +1,8 @@
+Two red flowers by iurie.ph, CC0 1.0
+https://commons.wikimedia.org/wiki/File:Two_red_flowers.jpg
+
+Lens Duo AI Lab, a research preview rendered locally on a Mac.
+One point on the front flower. SAM 2.1 Tiny identified the flower. The follow-up “Make it blue” set a color adjustment within that selection. The third image is the saved copy. These are reduced previews of actual outputs. Switching between them does not run a model in your browser.
+
+Model by Meta, converted for Core ML by Apple.
+https://huggingface.co/apple/coreml-sam2.1-tiny

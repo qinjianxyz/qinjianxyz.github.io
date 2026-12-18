@@ -79,8 +79,7 @@
   for (const img of [...document.images]) {
     if (img.getAttribute("src") && img.complete && !img.naturalWidth) recover(img);
   }
-  const slider = document.querySelector(".lens-pair input");
-  if (slider) {
+  for (const slider of document.querySelectorAll(".lens-pair input")) {
     const pair = slider.parentElement;
     function compare() {
       pair.style.setProperty("--split", slider.value + "%");

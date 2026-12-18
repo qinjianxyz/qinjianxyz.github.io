@@ -343,8 +343,9 @@ for (const prefix of ['', 'zh/']) {
   for (const [file, lensLink] of [[homeFile, productSite], [prefix + 'about.html', `/${prefix}work.html#lens-duo`]]) {
     const intro = requireOne(file, classContents((await document(file)).html, 'app-projects'), 'app introduction');
     const links = linksIn(intro?.inner ?? '');
-    if (!intro?.inner.includes('Lens Duo 1.2')) fail(file, 'missing current Lens Duo version');
-    if (!links.includes(lensLink) || !links.includes(productSite + 'lab/') || !links.includes(`/${prefix}work.html#prism-duo`)) fail(file, 'both app links must use the current language');
+    if (!intro?.inner.includes('Lens Duo') || /Lens Duo\s+v?\d+\.\d+|I wanted the same side-by-side/i.test(intro.inner) || !intro.inner.includes(prefix ? '本地' : (file === homeFile ? 'local AI' : 'own device'))) fail(file, 'check Lens Duo positioning and remove release numbers');
+    if (file === homeFile && (!intro.inner.includes('/media/projects/lens-duo-bloom.webp') || !intro.inner.includes(prefix ? '本地 AI 实验 · 研发中' : 'Local AI study · In development'))) fail(file,'the experimental Lens Duo cover needs its disclosure');
+    if ((file === homeFile && !links.includes(productSite + '#vision')) || !links.includes(lensLink) || !links.includes(productSite + 'lab/') || !links.includes(`/${prefix}work.html#prism-duo`)) fail(file, 'both app links must use the current language');
   }
   const workPage = prefix + 'work.html';
   const workHTML = (await document(workPage)).html;
@@ -387,10 +388,15 @@ for (const prefix of ['', 'zh/']) {
   if (prism.includes('apps.apple.com')) fail(workPage,'unverified Prism Duo store link');
   const lens = workHTML.match(/<article\b[^>]*id="lens-duo"[^>]*>([\s\S]*?)<\/article>/)?.[1] ?? '';
   const lensLinks = linksIn(lens);
-  for (const detail of ['Lens Duo 1.2', prefix ? '体验照片对比' : 'Try photo demo', prefix ? '9 种语言' : 'nine languages']) {
+  for (const detail of [prefix ? '研发中，商店版不含此功能' : 'AI editing isn’t included in the App Store purchase',
+                        prefix ? '本地 AI' : 'local AI', prefix ? '体验照片对比' : 'Try photo demo', prefix ? '9 种语言' : 'nine languages']) {
     if (!lens.includes(detail)) fail(workPage, 'missing Lens Duo release detail ' + detail);
   }
-  if (/Lens Duo 1[.]1|Version 1[.]1|1[.]1 版/.test(lens)) fail(workPage, 'obsolete Lens Duo release copy');
+  if (/Lens Duo\s+v?\d+[.]\d+|Version \d+[.]\d+|\d+[.]\d+ 版/i.test(lens)) fail(workPage, 'avoid version numbers in Lens Duo copy');
+  const study = requireOne(workPage, classContents(lens, 'lens-flower'), 'Lens Duo local AI study');
+  for (const file of ['lens-duo-original.webp', 'lens-duo-result.webp', 'lens-duo-bloom-credit.txt']) {
+    if (!study?.inner.includes('/media/projects/' + file)) fail(workPage, 'missing AI study source ' + file);
+  }
   if (!linksIn(workHTML).includes('#lens-duo') || !lens.includes('/media/projects/lens-duo.webp')) fail(workPage, 'missing Lens Duo navigation or screen');
   const pair = requireOne(workPage, classContents(lens, 'lens-photos'), 'Lens Duo photo comparison');
   for (const asset of ['chelsea-a.png', 'chelsea-b.png', 'lens-duo-credit.txt']) {
@@ -402,7 +408,7 @@ for (const prefix of ['', 'zh/']) {
     const src = 'media/projects/' + file;
     if (!sample?.inner.includes('/' + src) || !(await stat(resolve(root, src))).size) fail(workPage, 'missing Lens Duo replay asset ' + file);
   }
-  for (const href of [productSite, productSite + '#film', productSite + '#try', productSite + '#photos', productSite + 'lab/', 'https://apps.apple.com/app/id6845858015']) {
+  for (const href of [productSite, productSite + '#vision', productSite + '#film', productSite + '#try', productSite + '#photos', productSite + 'lab/', 'https://apps.apple.com/app/id6845858015']) {
     if (!lensLinks.includes(href)) fail(workPage, 'missing Lens Duo destination ' + href);
   }
   for (const className of ['desktop-nav', 'mobile-menu']) {
