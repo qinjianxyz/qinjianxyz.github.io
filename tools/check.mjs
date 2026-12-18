@@ -373,6 +373,17 @@ for (const prefix of ['', 'zh/']) {
     if (!linksIn(prism).includes(href)) fail(workPage,'missing Prism Duo link '+href);
   }
   if (!prism.includes('/media/projects/prism-workspace.png') || !prism.includes('Compact') || !prism.includes('Standard')) fail(workPage,'missing Prism Duo capture or model limits');
+  const recording = '/media/projects/prism-sales.mp4';
+  if (!linksIn(prism).includes(recording)) fail(workPage, 'missing development preview movie');
+  if (!prefix) {
+    for (const [name, hash] of [
+      [recording,'a1ed602bc92698100a0a150abafae2ca34e1160ec3d362a7a9b7905ee2d2ef7b'],
+      ['/media/projects/crystal.mp4','921b67f57fb588c303384e0cdaf7875805f92bacb01e99288060d1c198522077'],
+    ]) {
+      if (createHash('sha256').update(await readFile(resolve(root,name.slice(1)))).digest('hex') !== hash)
+        fail(workPage, 'unreviewed Prism Duo movie '+name);
+    }
+  }
   const samplePath = prismBase+(prefix?'zh/':'products/')+'#weekly-units';
   const reportLink = prismBase+(prefix?'zh/':'products/')+'#report';
   if (!linksIn(prism).includes(reportLink) || !prism.includes(prefix?'47 秒模拟器演示 · 1.1 预览':'1.1 simulator preview · 47s'))
