@@ -95,6 +95,31 @@ function socialActions(l) {
     <a class="profile-action profile-message" href="https://t.me/rayq_ai" aria-label="${t(l, "在 Telegram 联系 Ray", "Message Ray on Telegram")}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M2.2 10.9 20.8 3c1.5-.6 2.2.2 1.9 1.7l-3.1 15.1c-.2 1.2-1 1.6-2.1.9L11 16.1c-1-.7-.6-1.2.1-1.9l7.4-7.1c.4-.4 0-.7-.5-.4L7.8 13.2c-.6.4-1.1.4-1.8.2l-3.9-1.1c-1.2-.4-1.2-.9.1-1.4Z"/></svg>Telegram</a>
   </div>`;
 }
+function conversations(l, actions) {
+  const hourlyUSD = 500;
+  const rate = t(l, `每小时 ${hourlyUSD} 美元`, `US$${hourlyUSD} an hour`);
+  return `<section id="consulting" class="wrap conversations" aria-labelledby="conversation-title">
+    <h2 id="conversation-title">${t(l, "聊聊吧", "Let’s talk")}</h2>
+    <div class="conversation-topics">
+      <h3>${t(l, "喝杯咖啡", "Over coffee")}</h3>
+      <p>${t(l,
+        "如果你好奇我怎么从写代码走到做投资，欢迎约我喝杯咖啡。我也想听听你的故事。聊市场、聊生活，或是聊聊你想要的自由，都好。这样的交流不收费。",
+        "If you’re curious about my path from engineering to investing, let’s grab coffee. I’d love to hear your story, too. We can talk about markets, life or what freedom means to you. I don’t charge for coffee chats."
+      )}</p>
+      <h3>${t(l, "一对一咨询", "One-on-one consulting")}</h3>
+      <p>${t(l,
+        "有个具体问题想请我帮忙？先发几句话给我。我们可以专门约时间看看系统设计，商量产品第一版做什么，或是一起想想要不要转行。",
+        "If you’d like my help with a specific decision, send me a few lines. We can set aside time to review a system design, decide what to build first or think through a career move."
+      )}</p>
+      <p data-nosnippet>${t(l,
+        `咨询费为<span>${rate}</span>。约时间前，我们会先确认内容和费用。`,
+        `My rate is <span>${rate}</span>. We’ll agree on the scope and fee before we book.`
+      )}</p>
+    </div>
+    ${actions}
+  </section>`;
+}
+
 function footer(l, path) {
   const theme = path.split(/[./]/)[0];
   const collaborate = theme === "work" || theme === "about";
@@ -104,24 +129,25 @@ function footer(l, path) {
     art: t(l,"哪一句诗留在了你心里？","Which line stayed with you?"),
     outlook: t(l,"哪条证据会让你改判？","What would change your mind?"),
     writing: t(l,"你怎么看？","Where do you see it differently?"),
-    about: t(l,"聊聊你遇到的问题","What’s getting in the way?"),
   })[theme] || t(l,"你最近在研究什么？","What are you studying right now?");
   const invitation = ({
     "": t(l,
       `我想认识对这五个问题有不同判断的投资者，也想和你一起做<a href="${local(l,'about.html')}#mission">让人多一些自由</a>的工具。欢迎发来一份改变了你看法的资料，或聊聊<a href="${local(l,'work.html')}#contact">我们可以一起做的项目</a>。`,
       `I’d like to meet investors who see a gap in my research and people building tools that <a href="${local(l,'about.html')}#mission">give others more freedom</a>. Send me a source that changed your mind or <a href="${local(l,'work.html')}#contact">a project we could work on together</a>.`
     ),
-    work: t(l,"我接咨询，也欢迎一起做项目。最近我尤其关注个人 AI 助手之间的协作、软硬件整合和数据可视化。发个例子给我，讲讲谁在用、卡在哪里、你希望有什么改变。","I take on consulting projects and welcome collaborators. I’m especially interested in how personal AI agents work together, how software controls hardware and how to visualize data. Send me one example of what you’re working on. Who uses it, where do they get stuck, and what would you like them to be able to do?"),
+    work: t(l,
+      `欢迎找我一起做项目，也可以约<a href="${local(l,'about.html')}#consulting">一对一咨询</a>。最近我尤其关注个人 AI 助手之间的协作、软硬件整合和数据可视化。发个例子给我，讲讲谁在用、卡在哪里、你希望有什么改变。`,
+      `I’m open to collaboration and <a href="${local(l,'about.html')}#consulting">one-on-one consulting</a>. I’m especially interested in how personal AI agents work together, how software controls hardware and how to visualize data. Who are you building for? Tell me where they get stuck and what you’d like them to be able to do.`
+    ),
     art: t(l,"可以带着一句诗，来聊聊你读到的画面。","Send me a line of poetry and tell me what you pictured."),
     outlook: t(l,"如果你有另一种解释，欢迎把原始表格或一手资料发给我。","If you read the evidence differently, send me the original table or a source you trust."),
-    about: t(l,"想找我做咨询或一起开发，发来你想解决的问题和已经试过的办法。如果你对我的研究有不同判断，欢迎带上让我重新思考的一份原始资料。","For consulting or a collaboration, tell me what you want to change and what you’ve tried. If you disagree with a research thesis, send me the source that changed your mind."),
   })[theme] || t(l,"我在 X 上写短评。想讨论研究、交流工程问题或洽谈咨询，欢迎在 Telegram 上联系我。","I share short notes on X. For research, engineering or consulting, send me a message on Telegram.");
   const actions = collaborate ? `<div class="profile-actions">
     <a class="profile-action profile-follow" href="https://t.me/rayq_ai">${t(l,"在 Telegram 联系我","Message me on Telegram")} ${arrow}</a>
     <a class="text-link" href="https://x.com/rayq_ai">${t(l,"在 X 关注我","Follow on X")} ${arrow}</a>
   </div>` : socialActions(l);
   return `<footer id="contact">
-    <div class="wrap correspondence"><div><h2>${prompt}</h2><p>${invitation}</p></div>${actions}</div>
+    ${theme === "about" ? conversations(l, actions) : `<div class="wrap correspondence"><div><h2>${prompt}</h2><p>${invitation}</p></div>${actions}</div>`}
     <div class="wrap site-footer">${signature(l)}<span>© 2026 Ray Qin</span>
       <a href="/lens-duo/privacy.html">Lens Duo ${t(l, "隐私", "privacy")}</a>
       <a href="/pulse/privacy.html">Pulse ${t(l, "隐私", "privacy")}</a>
@@ -332,7 +358,7 @@ function about(l) {
       `Rent shapes which jobs you can afford to turn down. A recommendation system shapes which ones you see in the first place. At ZipRecruiter, I worked on <a href="${local(l,'work.html')}#ziprecruiter">job recommendations</a>. At RQS, I study <a href="${local(l,archivePath)}#young-adults">what it costs to move out</a>.`
     )}</p>
     <p>${t(l,"我也珍惜另一种自由。留一个下午陪家人，写几句诗，或是在大家都点头时，再想一想。","I also want the freedom to spend an afternoon with family, write a poem or question an idea everyone else accepts.")}</p>
-    <p id="consulting">${t(l, '我全职做对冲基金管理，也承接<a href="https://t.me/rayq_ai">咨询项目</a>。', 'I work full time as a hedge fund manager and also take on <a href="https://t.me/rayq_ai">consulting projects</a>.')}</p>
+    <p>${t(l, '我全职做对冲基金管理，偶尔也接<a href="#consulting">一对一咨询</a>。', 'I work full time as a hedge fund manager. I also make time for occasional <a href="#consulting">consulting work</a>.')}</p>
     <p class="about-position">${t(l, "我用 RQS 研究和管理自己的资金。RQS 不对外募资，不出售访问权限，也不提供投资建议。", "I built RQS to guide how I invest my own capital. I don’t raise outside money, sell access to RQS, or offer investment advice.")}</p>
 
     <div class="about-links"><a class="text-link" href="${local(l,archivePath)}">${t(l, "我的 RQS 研究", "My RQS research")} →</a>
