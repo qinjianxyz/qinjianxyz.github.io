@@ -159,7 +159,7 @@ function application(l, p) {
   const prism=p.id==="prism-duo";
   const site=esc(p.links.site[l]);
   const lead=prism
-    ? t("如果每周五都要算一次销量，为什么每次都得问 AI？我让 iPhone 写了个小程序。下周换张表，直接跑上周的代码。模型和文件都在手机里，离线也能改。计划美区 $0.99 买断，无需注册、云盘或按次付费。","If I need the same number every Friday, why keep asking AI? I had my iPhone write a little sales tool. Next week I can give it a new file and run the same code. The model runs on my phone. I can work offline. Planned US price of $0.99 once, with no login, cloud drive or usage fees.")
+    ? esc(p.story[l])
     : t("来回切换两张照片，很难记住一根胡须的位置。我做了 Lens Duo，让原片和改图一起放大。比较两段动作时，也能选中同一瞬间，并排慢放。","When I switch between two photos, I lose track of details. I built Lens Duo to zoom in on the same spot in both images. For video, I can line up two takes at the same instant and watch them together.");
   const links=prism
     ? `<a class="text-link" href="${site}">${t("了解 Prism Duo","Visit Prism Duo")} ${arrow}</a>
@@ -184,7 +184,8 @@ function application(l, p) {
        <p>${esc(p.boundary[l])}</p><a class="text-link" href="${site}#film">${t("观看演示","Watch the demo")} ${arrow}</a>`;
   return `<article class="app-case" id="${p.id}">
     <div><p class="eyebrow">${prism?esc(p.eyebrow[l]):t("照片与视频","Photo & video")}</p>
-      <h2>${p.name}</h2><p class="app-lead">${lead}</p><div class="product-links">${links}</div></div>
+      <h2>${p.name}</h2><p class="app-lead">${lead}</p>${prism?`<p class="prism-offer">${esc(p.offer[l])}</p>`:""}
+      <div class="product-links">${links}</div></div>
     ${demo}
     <details class="case-notes" id="${p.id}-tests">
       <summary>${prism?t("模型能力、使用条件与定价","Model, device requirements & pricing"):t("样片与版本说明","Sample files & availability")}</summary>

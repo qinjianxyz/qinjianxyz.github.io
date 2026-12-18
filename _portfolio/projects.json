@@ -18,6 +18,14 @@
       "zh": "“帮我算算这周卖了多少件。” 我做 Prism Duo，想让你问完就能留下一件工具。iPhone 在本机写好程序，你核对过结果，下周五换一组数字，离线就能再算。无需注册、云盘或按次付费。美国区计划定价 $0.99，一次买断。",
       "en": "“Can you add up what I sold this week?” I built Prism Duo so the answer can be a program you own. Your iPhone writes the code and runs it. Check the result, change the numbers next Friday and run it again offline. No login, cloud drive or usage fees. Planned US price of $0.99, paid once."
     },
+    "story": {
+      "zh": "手机里的 40 亿参数模型，能帮我做个下周还会用的工具吗？我让它写程序统计销量。第一版缺了个模块，它读完报错，换了种写法。第一张表算出 613 件，换张表，同一段代码算出 703 件。",
+      "en": "Could a 4B model on my iPhone build a tool I’d use again? I asked it to tally sales. When a module was missing, it read the error and rewrote the code. One script counted 613 items on the first sheet and 703 on the next."
+    },
+    "offer": {
+      "zh": "AI 和代码都能离线运行。美区计划一次买断 $0.99，无需注册、云盘或按次付费。",
+      "en": "The AI and code run offline. Planned US price of $0.99, paid once. No login, cloud drive or usage fees."
+    },
     "contribution": {
       "zh": "我用 Swift 把本机模型、文件和执行工具接到一起。模型可以读项目、提议修改、查看运行错误，再试另一种办法。你能检查改动，决定是否保存。工作区支持 JavaScript、部分 Python 3 和本地网页预览。",
       "en": "I connected an on-device model to a Swift workspace. It can read a project, propose a change and try another approach after a runtime error. You review the change before saving. The workspace runs JavaScript, a Python 3 subset and local web previews."
