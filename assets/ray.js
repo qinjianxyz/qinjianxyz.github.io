@@ -94,7 +94,7 @@
   // Native links and disclosures work without JS, including archive deep links.
   const reveal = () => {
     const section = document.getElementById(location.hash.slice(1));
-    const details = section?.closest("details.earlier-interests, details.archive-item, details.case-notes");
+    const details = section?.closest("details.earlier-interests, details.case-notes");
     if (details && !details.open) {
       details.open = true;
       section.scrollIntoView();
@@ -124,8 +124,16 @@
   if (dialog && typeof dialog.showModal === "function") {
     const image = dialog.querySelector("img");
     const caption = dialog.querySelector("p");
-    const gallery = [...document.querySelectorAll("[data-image]")];
-    if (gallery.length < 2) dialog.querySelector('.dialog-navigation').hidden = true;
+    const items = [...document.querySelectorAll("[data-image]")];
+    let gallery = [];
+    const openGallery = (button, candidates) => {
+      trigger = button;
+      gallery = candidates.filter(item => !item.hidden);
+      if (!gallery.length) return;
+      dialog.querySelector(".dialog-navigation").hidden = gallery.length < 2;
+      show(Math.max(0, gallery.indexOf(button)));
+      dialog.showModal();
+    };
     let position = 0;
     const count = dialog.querySelector(".image-count");
     const show = index => {
@@ -139,21 +147,20 @@
       caption.textContent = item.dataset.caption || "";
       count.textContent = `${position + 1} / ${gallery.length}`;
     };
-    gallery.forEach((button, index) => {
+    items.forEach(button => {
       button.addEventListener("click", event => {
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
-        trigger = button;
-        show(index);
-        dialog.showModal();
+        const group = button.dataset.gallery;
+        const candidates = group ? items.filter(item => item.dataset.gallery === group)
+          : button.closest(".memory-board") ? items.filter(item => item.matches(".memory")) : [button];
+        openGallery(button, candidates);
       });
     });
     const album = document.querySelector(".album-open");
     album?.addEventListener("click", event => {
       event.preventDefault();
-      trigger = album;
-      show(gallery.findIndex(item => !item.hidden));
-      dialog.showModal();
+      openGallery(album, items.filter(item => item.matches(".memory")));
     });
     dialog.querySelector(".image-previous").addEventListener("click", () => show(position - 1));
     dialog.querySelector(".image-next").addEventListener("click", () => show(position + 1));

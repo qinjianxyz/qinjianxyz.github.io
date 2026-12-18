@@ -1,0 +1,228 @@
+// Project text stays readable without JavaScript. Each view has an address.
+const pick = (l, zh, en) => l === "zh" ? zh : en;
+const arrow = '<span aria-hidden="true">↗</span>';
+const esc = value => value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll('"', "&quot;");
+
+function views(label, items) {
+  return `<div class="project-views">
+    <div class="view-options" aria-label="${label}" hidden>
+      ${items.map(({ id, name }) => `<button type="button" id="show-${id}" aria-controls="${id}">${name}</button>`).join("")}
+    </div>
+    ${items.map(({ id, html }) => `<div class="project-view" id="${id}">${html}</div>`).join("")}
+  </div>`;
+}
+
+function picture(l, image, width, height, { group, pins = "", fallback, priority = false } = {}) {
+  const label = pick(l, "查看大图", "View full image");
+  return `<a class="image-button" href="${image.src}" data-image="${image.src}" data-caption="${esc(image.caption[l])}"
+      ${group ? `data-gallery="${group}"` : ""} aria-label="${label} · ${esc(image.alt[l])}">
+    <img src="${image.src}" alt="${esc(image.alt[l])}" width="${width}" height="${height}"
+      ${priority ? 'fetchpriority="high"' : 'loading="lazy"'} ${fallback ? `data-fallback="${fallback}"` : ""}>
+    ${pins}<span class="enlarge-label">${label} ${arrow}</span></a>`;
+}
+
+function vehicle(l, car) {
+  const t = (zh,en) => pick(l,zh,en);
+  const markers = car.parts.map((_,i) =>
+    `<span class="part-pin" aria-hidden="true"><span data-pin="0${i+1}"></span></span>`
+  ).join("");
+  const camera = (photo, w, h, opts) => `<figure class="vehicle-photo">
+    ${picture(l,photo,w,h,{group:"car",pins:markers,...opts})}
+    <figcaption>${esc(photo.caption[l])}</figcaption>
+  </figure>`;
+  return `<article id="autonomous-vehicle" class="vehicle-case wrap">
+    <div class="vehicle-copy">
+      <p class="eyebrow">${car.eyebrow[l]}</p>
+      <h2>${car.title[l]}</h2>
+      <p>${car.summary[l]}</p>
+    </div>
+    ${views(t("小车照片","Vehicle photos"),[
+      { id:"car-side", name:t("车身侧面","Side view"), html:camera(car.image,1400,1050,{priority:true,fallback:"/media/education/autonomous-car-640.jpg"}) },
+      { id:"car-hardware", name:t("装配细节","Hardware detail"), html:camera(car.secondImage,1000,977,{}) },
+    ])}
+    <ol class="car-parts">
+      ${car.parts.map(({label,body},i) => `<li><span aria-hidden="true">0${i+1}</span><div>
+        <h3>${label[l]}</h3><p>${body[l]}</p></div></li>`).join("")}
+    </ol>
+  </article>`;
+}
+
+function career(l) {
+  const t=(zh,en)=>pick(l,zh,en);
+  return `<section class="career" id="ziprecruiter">
+    <div class="wrap">
+      <header><div><p class="eyebrow">${t("高级软件工程师","Senior Software Engineer")}</p><h2>ZipRecruiter</h2></div>
+        <p>${t("2023 年 4 月至 2026 年 4 月","April 2023 – April 2026")}</p>
+      </header>
+      <div class="career-work">
+        <div><h3>${t("让求职者回来接着申请","Getting back to an application")}</h3>
+          <p>${t("求职者在职位页开始申请，过几天可能从邮件回来。我们把 30 多个注册和登录入口接到同一套系统。我设计了共用的 React 和 Next.js 界面，用 Go 实现验证码和自动登录。我们随后下线了三套旧服务。","A job seeker might start on a listing and return through an email days later. I designed the shared React and Next.js screens and the Go services for one-time codes and automatic sign-in. We unified over 30 sign-up and login paths and retired three older services.")}</p>
+        </div>
+        <div><h3>${t("让职位和人互相找到","Finding the right match")}</h3>
+          <p>${t("同样的工作，换一家公司可能就换了个名字。我把关键词、语义相似度和筛选条件结合起来，给求职者推荐职位，也帮雇主寻找相似的候选人。这套检索用在 Suggested Jobs 和 More Candidates Like This 里。","Two companies can give the same job very different titles. I combined keyword search, embedding similarity and filters to retrieve jobs for candidates and candidates for employers. That work shipped in Suggested Jobs and More Candidates Like This.")}</p>
+        </div>
+        <div><h3>${t("让 AI 读懂需求的来龙去脉","Giving coding agents context")}</h3>
+          <p>${t("需求在工单里，例外情况可能只在讨论里提过。我把 Jira、Slack、Notion 和 GitHub 接入开发流程，让 AI 在写代码和测试前能读到这些上下文。我也写了 AI 使用指南，主持了公司第一场 Cursor 工作坊。","A ticket might describe a change while the team discussion explains the exception. I connected Jira, Slack, Notion and GitHub so agents could use both when planning and testing code. I wrote AI usage guidelines and led the company’s first Cursor workshop.")}</p>
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
+
+function lensViews(l, p) {
+  const t=(zh,en)=>pick(l,zh,en);
+  const site=esc(p.links.site[l]);
+  const photos=`<figure class="lens-photos" id="lens-photo-title">
+    <div class="lens-pair">
+      <img width="451" height="300" loading="lazy" src="/media/projects/chelsea-a.png" alt="${t("金色眼睛的虎斑猫","Tabby cat with golden eyes")}">
+      <img width="451" height="300" loading="lazy" src="/media/projects/chelsea-b.png" alt="${t("同一只猫，眼睛改成了蓝色","The same cat with blue irises")}">
+      <input type="range" aria-label="${t("拖动对照原片和改图","Slide to compare the original and the edit")}" min="0" max="100" value="50" hidden>
+    </div>
+    <div class="compare-labels" hidden><span>${t("原片","Original")}</span><span>${t("拖动对比","Slide to compare")}</span><span>${t("实验结果","Lab edit")}</span></div>
+    <figcaption>${t("我在单独的 AI 实验里改了眼睛的颜色。对照两张图，胡须也跟着变了吗？","I changed the eye color in a separate AI experiment. Look at the whiskers. Did they change too?")}
+      <a href="${site}lab/">${t("查看 AI 实验","AI Lab")} ${arrow}</a> · <a href="/media/projects/lens-duo-credit.txt">Chelsea · CC0</a>
+    </figcaption>
+  </figure>`;
+  const video=`<figure class="lens-study">
+    <video controls playsinline muted preload="none" width="1280" height="800" poster="/media/projects/lens-duo-impact.webp"
+      aria-label="${t("两段挥杆动画在第 4 秒同时击球，无声","Silent comparison of two swings with both impacts at four seconds")}">
+      <source src="/media/projects/lens-duo-compare.mp4" type="video/mp4">
+    </video>
+    <figcaption>${t("我把两次挥杆对齐到击球那一帧。慢放到第 4 秒，两边球杆同时触球。","I lined up both swings at impact. Pause the slow-motion replay at four seconds to see both clubs meet the ball.")}
+      <a href="${site}#try">${t("逐帧查看","Step through the replay")} ${arrow}</a></figcaption>
+  </figure>`;
+  return views(t("Lens Duo 示例","Lens Duo examples"),[
+    { id:"lens-photo-example", name:t("照片对比","Compare photos"), html:photos },
+    { id:"lens-example", name:t("同步回放","Sync video"), html:video },
+    { id:"lens-detail", name:t("放大细节","Zoom in"), html:`<figure>${picture(l,p.image,1460,1027)}<figcaption>${esc(p.image.caption[l])} <a href="${site}#photos">${t("更多示例","More examples")} ${arrow}</a></figcaption></figure>` },
+  ]);
+}
+
+// The browser example uses the same simple schema as the downloadable sample.
+// The device run in the next tab is separate evidence. Never infer its results here.
+function salesExample(l, p) {
+  const {sample, next} = p.study;
+  const base = sample.reduce((n,row)=>n+row.units,0);
+  return `<figure class="prism-demo">
+    <div class="prism-sheet" data-sales>
+      <div class="sheet-head"><span>${pick(l,"试改销量","Try your own numbers")}</span><code>sales.csv</code></div>
+      ${sample.map((row,i)=>`<label class="sheet-row">
+        <span>${esc(row[l])}</span>
+        <span aria-hidden="true" class="sheet-track"><span style="width:${row.units/Math.max(...sample.map(r=>r.units))*100}%"></span></span>
+        <input type="text" inputmode="numeric" maxlength="6" autocomplete="off" spellcheck="false" required pattern="[0-9]{1,6}" readonly value="${row.units}" data-key="${row.id}" data-next="${next[i]}" aria-describedby="sales-help">
+      </label>`).join('')}
+      <div class="sheet-sum"><span>${pick(l,"合计件数","Units sold")}</span><output aria-label="${pick(l,"合计件数","Units sold")}" aria-live="polite">${base}</output></div>
+      <div class="sheet-actions" hidden>
+        <button type="button" data-next-table>${pick(l,"换到下周","Next Friday")}</button>
+        <button type="button" data-reset>${pick(l,"重置","Reset")}</button>
+        <button type="button" data-save>${pick(l,"保存 CSV","Save CSV")}</button>
+      </div>
+      <span id="sales-help" hidden>${pick(l,"每行输入 0 到 999999 之间的整数。","Enter a whole number from 0 to 999999 in each row.")}</span>
+    </div>
+    <figcaption>${pick(l,"网页练习用的是示例数据，计算在浏览器内完成，没有运行 AI。切到「真机测试」查看手机的表现。","A browser calculator with sample data. No AI runs here. See Device test for the phone results.")} <a href="${esc(p.links.practice[l])}">${pick(l,"下载示例项目","Get the project")} ${arrow}</a></figcaption>
+  </figure>`;
+}
+function prismViews(l, p) {
+  const t=(zh,en)=>pick(l,zh,en);
+  const study=p.study;
+  const device=`<section class="prism-note">
+    <p class="eyebrow">${esc(study.label[l])}</p>
+    <h3>${esc(study.title[l])}</h3>
+    <dl>${study.runs.map(r=>`<div><dt>${esc(r.label[l])}</dt><dd>${r.units}</dd></div>`).join("")}</dl>
+    <p>${esc(study.body[l])}</p><small>${esc(study.scope[l])}</small>
+    <a class="text-link" href="${esc(p.links.research)}">${t("查看真机记录","Device tests")} ${arrow}</a>
+  </section>`;
+  const voice=`<section class="prism-note">
+    <p class="eyebrow">${t("录音测试 · 2026 年 12 月 13 日","Recorded audio · December 13, 2026")}</p>
+    <h3>${t("三种语言，同一杯茶。","One cup of tea in three languages.")}</h3>
+    <blockquote><span lang="zh">茉莉花茶</span> <i aria-hidden="true">→</i> <span lang="en">Jasmine tea</span></blockquote>
+    <p>${esc(study.conversation[l])}</p>
+    <small>${t("联网的 Duo 在本机处理了三段录音。测试绕过了现场麦克风。","One connected Duo processed the clips locally. The test bypassed the microphone.")}</small>
+    <a class="text-link" href="${esc(p.links.conversation)}">${t("语音测试过程","Read the voice test")} ${arrow}</a>
+  </section>`;
+  return views(t("Prism Duo 示例","Prism Duo examples"),[
+    {id:"prism-tally",name:t("试算销量","Try it"),html:salesExample(l,p)},
+    {id:"prism-weekly",name:t("真机测试","Device test"),html:device},
+    {id:"prism-voice",name:t("语音","Voice"),html:voice},
+    {id:"prism-screen",name:t("工作区","Workspace"),html:`<figure class="prism-example">${picture(l,p.image,2852,2006)}<figcaption>${esc(p.image.caption[l])}</figcaption></figure>`},
+  ]);
+}
+
+function application(l, p) {
+  const t=(zh,en)=>pick(l,zh,en);
+  const prism=p.id==="prism-duo";
+  const site=esc(p.links.site[l]);
+  const lead=prism
+    ? t("我请 iPhone 上的 AI 写了个统计销量的小工具。下周五换张表，离线就能再算。模型和代码都在手机里。计划美区 $0.99 买断，无需注册、云盘或按次付费。","I asked the AI on my iPhone to build a sales tally. Next Friday, I can change the numbers and run it again offline. The model and the code stay on my phone. Planned US price of $0.99 once. No login, cloud drive or usage fees.")
+    : t("来回切换两张照片，很难记住一根胡须的位置。我做了 Lens Duo，让原片和改图一起放大。比较两段动作时，也能选中同一瞬间，并排慢放。","When I switch between two photos, I lose track of details. I built Lens Duo to zoom in on the same spot in both images. For video, I can line up two takes at the same instant and watch them together.");
+  const links=prism
+    ? `<a class="text-link" href="${site}">${t("了解 Prism Duo","Visit Prism Duo")} ${arrow}</a>
+       <a class="text-link" href="${esc(p.links.example)}">${t("试试调色板","Try the palette")} ${arrow}</a>`
+    : `<a class="text-link" href="${esc(p.links.store)}">App Store ${arrow}</a>
+       <a class="text-link" href="${site}">${t("产品官网","Product site")} ${arrow}</a>`;
+  const demo=prism
+    ? prismViews(l,p)
+    : lensViews(l,p);
+  const more=prism
+    ? `<p>${esc(p.status[l])}${t("。你可以把项目导出到「文件」。",". You can export the source to Files.")}</p>
+       <p>${esc(p.contribution[l])}</p><p>${esc(p.decision[l])}</p>
+       <h3>${t("40 亿参数，能做到什么？","What can a 4B model do?")}</h3>
+       <p>${esc(p.boundary[l])}</p><p>${esc(p.study.comparison[l])}</p>
+       <div class="product-links"><a class="text-link" href="${esc(p.links.publisher)}">${t("原版模型数据","Published scores")} ${arrow}</a>
+       <a class="text-link" href="${esc(p.links.ability)}">${t("手机测试","Phone results")} ${arrow}</a></div>
+       <p>${t("再试一个手写的网页项目。乒乓球打到 10 平，下一球该谁发？","Try another editable web project. At 10–10 in table tennis, who serves next?")}</p>
+       <a class="text-link" href="${esc(p.links.rally[l])}">${t("打开手写记分牌","Play the handwritten example")} ${arrow}</a>`
+    : `<p>${t(`在 Lens Duo ${p.version} 里，打开「对比」→「体验照片对比」就能看到这组样片。蓝眼睛来自独立的本机 AI 实验，商店版提供样片对比功能。`,`In Lens Duo ${p.version}, go to Compare → Try photo demo to inspect this pair. The blue eyes came from a separate experiment. AI editing is still in development.`)}</p>
+       <p>${esc(p.boundary[l])}</p><a class="text-link" href="${site}#film">${t("观看演示","Watch the demo")} ${arrow}</a>`;
+  return `<article class="app-case" id="${p.id}">
+    <div><p class="eyebrow">${prism?esc(p.eyebrow[l]):t("照片与视频","Photo & video")}</p>
+      <h2>${p.name}</h2><p class="app-lead">${lead}</p><div class="product-links">${links}</div></div>
+    ${demo}
+    <details class="case-notes" id="${p.id}-tests">
+      <summary>${prism?t("模型能力、使用条件与定价","Model, device requirements & pricing"):t("样片与版本说明","Sample files & availability")}</summary>
+      <div class="case-content">${more}</div>
+    </details></article>`;
+}
+
+function explorations(l, {garden, pulse, os}, local) {
+  const t=(zh,en)=>pick(l,zh,en);
+  return `<section class="further-work wrap" id="archive">
+    <h2>${t("其他探索","More projects")}</h2>
+    <article class="visual-story" id="life-garden">
+      <div><p class="eyebrow">Life Garden</p><h3>${garden.title[l]}</h3><p>${garden.summary[l]}</p><p>${garden.decision[l]}</p></div>
+      <figure>${picture(l,garden.image,1206,2622)}<figcaption>${garden.image.caption[l]}</figcaption></figure>
+    </article>
+    <article class="visual-story" id="pulse">
+      <div><p class="eyebrow">${pulse.eyebrow[l]}</p><h3>${pulse.title[l]}</h3><p>${pulse.summary[l]}</p><p>${pulse.contribution[l]}</p>
+        <a class="text-link" href="${local(l,"outlook.html")}#energy">${t("读我的能源判断","Read my energy thesis")} ${arrow}</a></div>
+      <figure>
+        <div class="pulse-pair">${[pulse.image, pulse.secondImage].map(image => picture(l, image, 750, 1334, {group:"pulse"})).join("")}</div>
+        <figcaption>${t("铁矿石贸易关系（CEPII BACI，2024）和两种炼钢工艺（美国能源部，2015）。","Iron ore trade (CEPII BACI, 2024) and two ways to make steel (US Department of Energy, 2015).")}</figcaption>
+      </figure>
+    </article>
+    <article class="handoff" id="enterprise-os"><div><p class="eyebrow">Enterprise OS</p><h3>${os.title[l]}</h3></div>
+      <div><p>${os.summary[l]} ${os.decision[l]}</p>
+        <a class="text-link" href="${local(l,"about.html")}#personal-ai">${t("我想让个人 AI 助手怎样协作","How I’d like personal agents to work together")} ${arrow}</a></div>
+    </article>
+  </section>`;
+}
+
+export function projectWork(l, projects, local) {
+  const t=(zh,en)=>pick(l,zh,en);
+  const get=id=>projects.find(p=>p.id===id);
+  const car=get("autonomous-vehicle");
+  const menu=[[car.id,t("自动驾驶小车","Track car")],["ziprecruiter","ZipRecruiter"],["prism-duo","Prism Duo"],["lens-duo","Lens Duo"],["archive",t("其他探索","More projects")]];
+  return `<header class="work-mast wrap">
+      <div><p class="eyebrow">${t("硬件与软件","Engineering projects")}</p>
+        <h1>${t("我做的项目","What I <em>build</em>")}<span>${t("。",".")}</span></h1></div>
+      <p>${t("做投资时，我研究什么限制了人的选择。","As an investor, I study what limits people’s choices.")} <span>${t("做工程时，我想给人多一种选择。","As an engineer, I try to give them one more.")}</span></p>
+    </header>
+    <nav class="project-nav wrap" aria-label="${t("跳到项目","Jump to project")}">
+      ${menu.map(([id,name])=>`<a href="#${id}">${name}</a>`).join("")}
+      <a href="#contact">${t("和我合作","Work with me")}</a>
+    </nav>
+    ${vehicle(l,car)}
+    ${career(l)}
+    <div class="app-studies wrap">${application(l,get("prism-duo"))}${application(l,get("lens-duo"))}</div>
+    ${explorations(l,{garden:get("life-garden"),pulse:get("pulse"),os:get("enterprise-os")},local)}`;
+}
