@@ -197,8 +197,8 @@ function appIntro(l) {
   const lensLink = `<a href="${project(lens.id)}">Lens Duo ${esc(lens.version)}</a>`;
   const labLink = `<a href="${esc(lens.links.site[l])}lab/">${t(l, "AI 实验室", "AI Lab")}</a>`;
   const prism = t(l,
-    `我创办了 ${prismLink}，让 iPhone 和 iPad 离线也能调试代码。测试失败时，设备上的 AI 助手提出修改，我逐行核对，再跑一次测试。`,
-    `I founded ${prismLink} to debug software offline on iPhone and iPad. When a test fails, a local AI agent proposes a fix. I review the changes line by line and rerun the test.`
+    `我创办了 ${prismLink}，想让 iPhone 上的 AI 帮人做出能反复使用的工具。比如每周汇总销量，第一次让它写好脚本，以后换数据就行。模型和代码都在设备上运行，不用云盘，也不按次收费。`,
+    `I founded ${prismLink} to see how much useful work AI can do on an iPhone. Give it a recurring job, like adding up weekly sales. It can write a little program you can check, change and run again offline. You keep the code and pay no per-use fees.`
   );
   const comparison = t(l,
     `我做的 ${lensLink} 能把原片和修改后的照片同步放大，也能把两段视频对齐到击球的那一帧，并排慢放。我在${labLink}里用同样的办法检查模型有没有动到不该改的细节。`,
@@ -234,7 +234,8 @@ function home(l) {
       <article><a class="home-product" href="${local(l,'work.html')}#prism-duo">
         <div class="product-frame"><img src="/media/projects/prism-workspace.png" loading="lazy" width="2852" height="2006" alt="${esc(projects[0].image.alt[l])}"></div>
         <h3>Prism Duo ${arrow}</h3></a>
-        <p>${t(l,"我创办 Prism Duo，想在没有网络时也能用 iPhone 和 iPad 调试程序。测试失败时，本地 AI 助手提出修改，我逐行核对，保存后重新跑测试。","I founded Prism Duo to debug software offline on iPhone and iPad. When a test fails, a local AI agent proposes a fix. I check the changes line by line and rerun the test.")}</p>
+        <p>${t(l,"我想让 iPhone 上的 AI 帮你做出能留下来的工具。给它一份销量表，请它写个汇总程序。下周换一份表，再离线跑一次就行。一次买断，不按次收费。","I want the AI on your iPhone to leave you with a tool you own. Ask it for a weekly sales tally. Next week, change the numbers and run the same script offline. One purchase, no usage fees.")}</p>
+        <a class="text-link" href="${local(l,'work.html')}#prism-weekly">${t(l,"看看换表后的结果","See the second run")} →</a>
         <a class="text-link" href="${local(l,'work.html')}#prism-duo-tests">${t(l,"查看真机测试与局限","Device tests and limits")} →</a>
       </article>
       <article><a class="home-product" href="${local(l,'work.html')}#lens-duo">
@@ -278,6 +279,23 @@ function productLinks(l, p) {
     <a class="text-link" href="${site}">${t(l, "产品官网", "Product site")} ${arrow}</a>
     <a class="text-link" href="${site}#film">${t(l, "观看 29 秒演示", "Watch the 29s demo")} ${arrow}</a>
   </div>`;
+}
+function prismStudy(l, p) {
+  if (p.id !== "prism-duo") return "";
+  const study = p.study;
+  return `<section id="prism-weekly" class="prism-weekly" aria-labelledby="prism-record">
+    <div>
+      <p class="case-number">${esc(study.label[l])}</p>
+      <h3 id="prism-record">${esc(study.title[l])}</h3>
+      <p>${esc(study.body[l])}</p>
+      <a class="text-link" href="${esc(p.links.practice[l])}">${t(l,"拿两份文件自己试试","Try the two-file example")} ${arrow}</a>
+    </div>
+    <figure>
+      <div class="prism-path"><code>sales.csv</code><span aria-hidden="true"> → </span><code>report.py</code></div>
+      <dl>${study.runs.map(run=>`<div><dt>${esc(run.label[l])}</dt><dd>${run.units}</dd></div>`).join('')}</dl>
+      <figcaption>${esc(study.scope[l])}</figcaption>
+    </figure>
+  </section>`;
 }
 function lensStudy(l, p) {
   if (p.id !== "lens-duo") return "";
@@ -325,7 +343,7 @@ function work(l) {
       <p class="case-summary">${esc(p.summary[l])}</p>${productLinks(l,p)}</div>
       ${imageButton(l,p)}
     </div>
-    ${lensStudy(l,p)}
+    ${prismStudy(l,p)}${lensStudy(l,p)}
     <details class="case-notes" id="${p.id}-tests"><summary>${t(l,"工程取舍与测试范围","Engineering decisions and test limits")}</summary>
       <div class="case-content">
         <div><h4>${t(l,"我的工作","The work")}</h4><p>${esc(p.contribution[l])}</p></div>

@@ -354,6 +354,14 @@ for (const prefix of ['', 'zh/']) {
     if (!linksIn(prism).includes(href)) fail(workPage,'missing Prism Duo link '+href);
   }
   if (!prism.includes('/media/projects/prism-workspace.png') || !prism.includes('Compact') || !prism.includes('Standard')) fail(workPage,'missing Prism Duo capture or model limits');
+  const samplePath = prismBase+(prefix?'zh/':'products/')+'#weekly-units';
+  if (!linksIn(prism).includes(samplePath) || !prism.includes('id="prism-weekly"') ||
+      !['613','703'].every(n=>prism.includes('<dd>'+n+'</dd>'))) fail(workPage, 'missing Prism Duo reuse example');
+  if (!linksIn(home.html).includes('/'+prefix+'work.html#prism-weekly')) fail(homeFile, 'missing reusable project link');
+  for (const file of [homeFile,prefix+'about.html',workPage,prefix+'search.html']) {
+    if (/debug software offline|fix a bug away from|离线也能调试|没有网络时也能用.*调试程序/.test((await document(file)).html))
+      fail(file,'obsolete Prism Duo introduction');
+  }
   if (!prism.includes('$0.99')) fail(workPage,'missing US launch price');
   if (prism.includes('apps.apple.com')) fail(workPage,'unverified Prism Duo store link');
   const lens = workHTML.match(/<article\b[^>]*id="lens-duo"[^>]*>([\s\S]*?)<\/article>/)?.[1] ?? '';

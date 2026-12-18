@@ -7,28 +7,28 @@
       "en": "Submitted for App Review"
     },
     "eyebrow": {
-      "zh": "本机 AI × 开发工具",
-      "en": "On-device AI × developer tools"
+      "zh": "iPhone 和 iPad 上的本地 AI",
+      "en": "Local AI for iPhone and iPad"
     },
     "title": {
-      "zh": "手机上的编程助手，能读文件、改代码、跑测试。",
-      "en": "A coding agent that can run its own tests on my phone."
+      "zh": "这周写一次，下周接着用。",
+      "en": "A tool I can use again next Friday."
     },
     "summary": {
-      "zh": "离开电脑、断开网络后，我仍然想随手改一个小项目。Prism Duo 在 iPhone 和 iPad 上运行模型和代码。美国区计划一次买断 $0.99，无需注册或订阅。",
-      "en": "I wanted to fix a bug away from my computer, even without a connection. Prism Duo runs the model and the code on iPhone and iPad. I’ve set the US launch price at $0.99, paid once. No account or subscription."
+      "zh": "我做 Prism Duo，是因为有些事我不想每周都从头做一遍。比如把一张销量表交给本地 AI，请它写个汇总工具。下周换一张表，离线再跑一次就行。代码可以导出，不用注册或购买云盘。美国区计划一次买断 $0.99，不按次收费。",
+      "en": "I built Prism Duo for small jobs that come back every week. Ask the AI on your iPhone to turn a sales table into a reusable script. Next Friday, put in new numbers and run it offline. You keep the source. No Prism account or cloud drive required. The planned US price is $0.99 once, with no usage fees."
     },
     "contribution": {
-      "zh": "我用 Swift 把本地模型接到项目文件和测试工具上。助手读取失败的测试，提出修改。我核对差异后批准保存，再看修复后的代码能否通过测试。工作区支持 JavaScript、部分 Python 3，以及 HTML 和 CSS 的本地预览。",
-      "en": "I built the Swift workspace that connects the model to project files and tests. The agent reads an error and proposes an edit. I review the diff, approve the save and see what happens on the next run. I can run JavaScript, try a subset of Python 3 or preview HTML and CSS in the same project."
+      "zh": "我用 Swift 把本机模型、文件和执行工具接到一起。模型可以读项目、提议修改、查看运行错误，再试另一种办法。你能检查改动，决定是否保存。工作区支持 JavaScript、部分 Python 3 和本地网页预览。",
+      "en": "I connected an on-device model to a Swift workspace. It can read a project, propose a change and try another approach after a runtime error. You review the change before saving. The workspace runs JavaScript, a Python 3 subset and local web previews."
     },
     "decision": {
-      "zh": "展开 Duo，左边看助手做了什么，右边核对源码和运行结果。半折放在桌上，水晶出现在折痕处，切到语音交互。普通手机可以切换面板。即使内存不足以加载模型，用户也能继续编辑、运行和导出文件。",
-      "en": "I put the agent beside the editor on an unfolded Duo. Fold it on a desk and a crystal at the hinge becomes the focus of voice mode. Smaller screens switch panes. If memory runs low, the editor, interpreters and export still work without the model."
+      "zh": "普通 iPhone 可以切换面板。展开 Duo，左边是助手，右边是文件和运行结果。半折放上桌，折痕处的水晶会随语音互动。模型依赖可用内存，建议至少 8 GB。即使 AI 加载不了，依然可以编辑、运行和导出文件。",
+      "en": "On an iPhone, you can switch panes. On an open Duo, the agent sits beside your files and results. Fold it on a desk for a voice interface with a crystal at the hinge. I recommend at least 8 GB of memory for AI. Editing, running and exporting still work if the model can’t load."
     },
     "boundary": {
-      "zh": "我在同一台 iPhone Duo 上用 20 道固定任务各测了三轮。Standard 每轮完成 20 道，Compact 每轮完成 7 道。测试程序自动批准修改，另用独立检查验证结果。这组测试还不能预测新项目或其他机型的表现。",
-      "en": "I ran the same 20 tasks three times per model on one iPhone Duo. Standard finished 20 each round. Compact finished seven. The harness approved edits and independent checks verified the results. New projects and other devices may behave differently."
+      "zh": "同一台 Duo 上，Standard 用约 40 亿参数的模型，三轮分别完成 20 道已知任务中的 20 道。实验性的 Compact 用约 8 亿参数，每轮完成 7 道。测试自动批准编辑，另用独立检查验证结果。这组数据反映整套应用在这些任务上的表现，不能推算通用模型的智力排名。",
+      "en": "I gave both models the same 20 known tasks three times on one Duo. Standard, with about 4 billion parameters, finished 20 each round. Experimental Compact, with about 800 million, finished seven. The harness approved edits and separate checks verified the results. These results measure the whole app on a fixed set of tasks. New projects can be harder."
     },
     "image": {
       "src": "/media/projects/prism-workspace.png",
@@ -49,8 +49,8 @@
       "WebKit"
     ],
     "sourceNote": {
-      "zh": "开发版记录与 2026 年 12 月 12 日的真机测试。",
-      "en": "Development build and physical device tests from December 12, 2026."
+      "zh": "12 月 11 日的脚本测试和 12 月 12 日的分档测试均使用 2026 年的 Duo 开发版。",
+      "en": "Development builds on one iPhone Duo, December 11 and 12, 2026."
     },
     "links": {
       "site": {
@@ -58,7 +58,45 @@
         "zh": "https://prism-duo-web.pages.dev/zh/"
       },
       "research": "https://prism-duo-web.pages.dev/research/#devices",
-      "example": "https://prism-duo-web.pages.dev/products/#afterglow"
+      "example": "https://prism-duo-web.pages.dev/products/#afterglow",
+      "practice": {
+        "zh": "https://prism-duo-web.pages.dev/zh/#weekly-units",
+        "en": "https://prism-duo-web.pages.dev/products/#weekly-units"
+      }
+    },
+    "study": {
+      "title": {
+        "zh": "换了表，代码还管用吗？",
+        "en": "Would it work on next week’s numbers?"
+      },
+      "body": {
+        "zh": "第一次，模型选了手机里没有的 Python 模块。它读到报错，改用直接读取文件的办法，算出 613。接着我用一份它没见过的表测试同一个脚本，结果是 703。两次结果都通过了单独核算。",
+        "en": "The first attempt used a Python module the phone didn’t have. The agent read the error and rewrote the script to read the file directly. It counted 613 items. The same script counted 703 on a different table it hadn’t seen. Both totals matched an independent calculation."
+      },
+      "label": {
+        "zh": "iPhone Duo 开发版实测 · 2026 年 12 月 11 日",
+        "en": "iPhone Duo development test · December 11, 2026"
+      },
+      "scope": {
+        "zh": "测试时手机联网，测试程序自动批准了保存。练习项目使用另写的代码和数据。",
+        "en": "The phone was online. Test software approved the edit. The practice project uses fresh code and data."
+      },
+      "runs": [
+        {
+          "label": {
+            "zh": "第一份表",
+            "en": "Original table"
+          },
+          "units": 613
+        },
+        {
+          "label": {
+            "zh": "替换数据后",
+            "en": "New table"
+          },
+          "units": 703
+        }
+      ]
     }
   },
   {
