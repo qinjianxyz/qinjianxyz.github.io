@@ -107,11 +107,12 @@ function salesExample(l, p) {
     <div class="prism-sheet" data-sales>
       <div class="sheet-head"><span>${pick(l,"试改销量","Try your own numbers")}</span><code>sales.csv</code></div>
       ${sample.map((row,i)=>`<label class="sheet-row">
-        <span>${esc(row[l])}</span>
+        <span class="sheet-key">${esc(row[l])}</span>
         <span aria-hidden="true" class="sheet-track"><span style="width:${row.units/Math.max(...sample.map(r=>r.units))*100}%"></span></span>
         <input type="text" inputmode="numeric" maxlength="6" autocomplete="off" spellcheck="false" required pattern="[0-9]{1,6}" readonly value="${row.units}" data-key="${row.id}" data-next="${next[i]}" aria-describedby="sales-help">
       </label>`).join('')}
       <div class="sheet-sum"><span>${pick(l,"合计件数","Units sold")}</span><output aria-label="${pick(l,"合计件数","Units sold")}" aria-live="polite">${base}</output></div>
+      <div class="sheet-delta" id="sales-change" data-delta hidden></div>
       <div class="sheet-actions" hidden>
         <button type="button" data-next-table>${pick(l,"换到下周","Next Friday")}</button>
         <button type="button" data-reset>${pick(l,"重置","Reset")}</button>
@@ -158,11 +159,11 @@ function application(l, p) {
   const prism=p.id==="prism-duo";
   const site=esc(p.links.site[l]);
   const lead=prism
-    ? t("我想让 iPhone 里的 AI 帮我做一个每周都能用的工具。它写了个程序，帮我算这周的销量。下周五换张表，没网也能再算。计划美区 $0.99 买断，无需注册、云盘或按次付费。","I wanted the AI on my iPhone to make something I could use again. It wrote a tool to total my weekly sales. Next Friday I can change the numbers and run it offline. I plan to charge $0.99 once in the US. No account, cloud drive or usage fees.")
+    ? t("如果每周五都要算一次销量，为什么每次都得问 AI？我让 iPhone 写了个小程序。下周换张表，直接跑上周的代码。模型和文件都在手机里，离线也能改。计划美区 $0.99 买断，无需注册、云盘或按次付费。","If I need the same number every Friday, why keep asking AI? I had my iPhone write a little sales tool. Next week I can give it a new file and run the same code. The model runs on my phone. I can work offline. Planned US price of $0.99 once, with no login, cloud drive or usage fees.")
     : t("来回切换两张照片，很难记住一根胡须的位置。我做了 Lens Duo，让原片和改图一起放大。比较两段动作时，也能选中同一瞬间，并排慢放。","When I switch between two photos, I lose track of details. I built Lens Duo to zoom in on the same spot in both images. For video, I can line up two takes at the same instant and watch them together.");
   const links=prism
     ? `<a class="text-link" href="${site}">${t("了解 Prism Duo","Visit Prism Duo")} ${arrow}</a>
-       <a class="text-link" href="${esc(p.links.example)}">${t("试试调色板","Try the palette")} ${arrow}</a>`
+       <a class="text-link" href="${esc(p.links.receipt[l])}">${t("试试带退款的收款单","Try a receipt with refunds")} ${arrow}</a>`
     : `<a class="text-link" href="${esc(p.links.store)}">App Store ${arrow}</a>
        <a class="text-link" href="${site}">${t("产品官网","Product site")} ${arrow}</a>`;
   const demo=prism
@@ -171,6 +172,8 @@ function application(l, p) {
   const more=prism
     ? `<p>${esc(p.status[l])}${t("。你可以把项目导出到「文件」。",". You can export the source to Files.")}</p>
        <p>${esc(p.contribution[l])}</p><p>${esc(p.decision[l])}</p>
+       <p>${t("收款单是一个手写示例。卖出 6 张海报，退款 1 张，还有一笔订单未付款。试着把它标成已收款。下载源码后，可以换成自己的价格。","The receipt is a hand-written example. Six posters sold, one refund and another order still unpaid. Mark the order paid, then download the code to set your own prices.")}</p>
+       <a class="text-link" href="${esc(p.links.example)}">${t("试试调色板","Try the palette")} ${arrow}</a>
        <h3>${t("40 亿参数，能做到什么？","What can a 4B model do?")}</h3>
        <p>${esc(p.boundary[l])}</p><p>${esc(p.study.comparison[l])}</p>
        <div class="product-links"><a class="text-link" href="${esc(p.links.publisher)}">${t("原版模型数据","Published scores")} ${arrow}</a>

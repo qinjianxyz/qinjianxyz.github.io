@@ -63,6 +63,10 @@
         "zh": "https://prism-duo-web.pages.dev/zh/#weekly-units",
         "en": "https://prism-duo-web.pages.dev/products/#weekly-units"
       },
+      "receipt": {
+        "en": "https://prism-duo-web.pages.dev/examples/closeout/?lang=en",
+        "zh": "https://prism-duo-web.pages.dev/examples/closeout/?lang=zh"
+      },
       "rally": {
         "en": "https://prism-duo-web.pages.dev/examples/rally/?lang=en",
         "zh": "https://prism-duo-web.pages.dev/examples/rally/?lang=zh"

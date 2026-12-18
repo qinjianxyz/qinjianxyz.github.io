@@ -188,6 +188,7 @@
 .sheet-row:nth-child(4) .sheet-track span {background:#b0bdea}
 .sheet-sum {border-top:1px solid #ffffff30;padding:18px 0 10px;font-weight:600}
 .sheet-sum output {font:450 clamp(40px,4vw,62px)/1 var(--serif);letter-spacing:-.045em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.sheet-delta {color:#f9ce97;font:14px/1.6 var(--mono);padding:0 0 14px;overflow-wrap:anywhere}
 .sheet-actions {flex-wrap:wrap}
 .sheet-actions button {min-height:44px;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:5px}
 .sheet-actions button:first-child {padding:0 15px;background:var(--white);color:var(--ink);text-decoration:none;border-radius:4px}

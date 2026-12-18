@@ -78,8 +78,8 @@
   </section>
     <div class="app-studies wrap"><article class="app-case" id="prism-duo">
     <div><p class="eyebrow">Local AI for iPhone and iPad</p>
-      <h2>Prism Duo</h2><p class="app-lead">I wanted the AI on my iPhone to make something I could use again. It wrote a tool to total my weekly sales. Next Friday I can change the numbers and run it offline. I plan to charge $0.99 once in the US. No account, cloud drive or usage fees.</p><div class="product-links"><a class="text-link" href="https://prism-duo-web.pages.dev/">Visit Prism Duo <span aria-hidden="true">↗</span></a>
-       <a class="text-link" href="https://prism-duo-web.pages.dev/products/#afterglow">Try the palette <span aria-hidden="true">↗</span></a></div></div>
+      <h2>Prism Duo</h2><p class="app-lead">If I need the same number every Friday, why keep asking AI? I had my iPhone write a little sales tool. Next week I can give it a new file and run the same code. The model runs on my phone. I can work offline. Planned US price of $0.99 once, with no login, cloud drive or usage fees.</p><div class="product-links"><a class="text-link" href="https://prism-duo-web.pages.dev/">Visit Prism Duo <span aria-hidden="true">↗</span></a>
+       <a class="text-link" href="https://prism-duo-web.pages.dev/examples/closeout/?lang=en">Try a receipt with refunds <span aria-hidden="true">↗</span></a></div></div>
     <div class="project-views">
     <div class="view-options" aria-label="Prism Duo examples" hidden>
       <button type="button" id="show-prism-tally" aria-controls="prism-tally">Try it</button><button type="button" id="show-prism-weekly" aria-controls="prism-weekly">Device test</button><button type="button" id="show-prism-voice" aria-controls="prism-voice">Voice</button><button type="button" id="show-prism-screen" aria-controls="prism-screen">Workspace</button>
@@ -88,19 +88,20 @@
     <div class="prism-sheet" data-sales>
       <div class="sheet-head"><span>Try your own numbers</span><code>sales.csv</code></div>
       <label class="sheet-row">
-        <span>Rice</span>
+        <span class="sheet-key">Rice</span>
         <span aria-hidden="true" class="sheet-track"><span style="width:100%"></span></span>
         <input type="text" inputmode="numeric" maxlength="6" autocomplete="off" spellcheck="false" required pattern="[0-9]{1,6}" readonly value="318" data-key="rice" data-next="318" aria-describedby="sales-help">
       </label><label class="sheet-row">
-        <span>Tea</span>
+        <span class="sheet-key">Tea</span>
         <span aria-hidden="true" class="sheet-track"><span style="width:53.459119496855344%"></span></span>
         <input type="text" inputmode="numeric" maxlength="6" autocomplete="off" spellcheck="false" required pattern="[0-9]{1,6}" readonly value="170" data-key="tea" data-next="260" aria-describedby="sales-help">
       </label><label class="sheet-row">
-        <span>Coffee</span>
+        <span class="sheet-key">Coffee</span>
         <span aria-hidden="true" class="sheet-track"><span style="width:39.308176100628934%"></span></span>
         <input type="text" inputmode="numeric" maxlength="6" autocomplete="off" spellcheck="false" required pattern="[0-9]{1,6}" readonly value="125" data-key="coffee" data-next="125" aria-describedby="sales-help">
       </label>
       <div class="sheet-sum"><span>Units sold</span><output aria-label="Units sold" aria-live="polite">613</output></div>
+      <div class="sheet-delta" id="sales-change" data-delta hidden></div>
       <div class="sheet-actions" hidden>
         <button type="button" data-next-table>Next Friday</button>
         <button type="button" data-reset>Reset</button>
@@ -137,6 +138,8 @@
       <summary>Model, device requirements & pricing</summary>
       <div class="case-content"><p>Submitted for App Review. You can export the source to Files.</p>
        <p>I connected an on-device model to a Swift workspace. It can read a project, propose a change and try another approach after a runtime error. You review the change before saving. The workspace runs JavaScript, a Python 3 subset and local web previews.</p><p>On an iPhone, you can switch panes. On an open Duo, the agent sits beside your files and results. Fold it on a desk for a voice interface with a crystal at the hinge. I recommend at least 8 GB of memory for AI. Editing, running and exporting still work if the model can’t load.</p>
+       <p>The receipt is a hand-written example. Six posters sold, one refund and another order still unpaid. Mark the order paid, then download the code to set your own prices.</p>
+       <a class="text-link" href="https://prism-duo-web.pages.dev/products/#afterglow">Try the palette <span aria-hidden="true">↗</span></a>
        <h3>What can a 4B model do?</h3>
        <p>I gave both models the same 20 known tasks three times on one Duo. Standard, with about 4 billion parameters, finished 20 each round. Experimental Compact, with about 800 million, finished seven. The harness approved edits and separate checks verified the results. These results measure the whole app on a fixed set of tasks. New projects can be harder.</p><p>The original 4B model scored close to GPT-OSS-20B on following instructions (89.8 vs. 88.2 on IFEval). On programming, it scored lower (55.8 vs. 74.6 on LiveCodeBench v6). The publisher tested the original models. Prism Duo runs a compressed version with its own tools, so I test what the phone actually finishes.</p>
        <div class="product-links"><a class="text-link" href="https://huggingface.co/Qwen/Qwen3.5-4B#benchmark-results">Published scores <span aria-hidden="true">↗</span></a>

@@ -65,8 +65,16 @@ async function verifyPage(page, route, width) {
     assert.equal(await total.textContent(), '613');
     await tally.locator('[data-next-table]').click();
     assert.equal(await total.textContent(), '703');
+    const delta = tally.locator('[data-delta]');
+    assert(await delta.isVisible());
+    assert.match(await delta.textContent(), /[+]90 · (Tea|茶叶) [+]90/);
+    await tally.locator('[data-key=rice]').fill('228');
+    assert.equal(await total.textContent(), '613');
+    assert.match(await delta.textContent(), / 0 · (Rice|大米) -90 · (Tea|茶叶) [+]90/);
+    await tally.locator('[data-next-table]').click();
     await tally.locator('[data-key=tea]').fill('=2+2');
     assert(await tally.locator('[data-save]').isDisabled());
+    assert(await delta.isHidden());
     await tally.locator('[data-key=tea]').fill('7');
     assert.equal(await total.textContent(), '450');
     const [download] = await Promise.all([

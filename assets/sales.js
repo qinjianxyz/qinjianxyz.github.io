@@ -5,6 +5,11 @@
   const fields = [...sheet.querySelectorAll("input")];
   const total = sheet.querySelector("output");
   const save = sheet.querySelector("[data-save]");
+  const delta = sheet.querySelector("[data-delta]");
+  const initial = fields.map(field => Number(field.defaultValue));
+  const base = initial.reduce((sum, n) => sum + n, 0);
+  const zh = document.documentElement.lang.startsWith("zh");
+  const signed = value => value > 0 ? "+" + value : String(value);
   const update = () => {
     const numbers = fields.map(field => {
       const valid = /^[0-9]{1,6}$/.test(field.value);
@@ -19,7 +24,20 @@
     const invalid = numbers.includes(null);
     save.disabled = invalid;
     sheet.querySelector("#sales-help").hidden = !invalid;
-    total.textContent = invalid ? "—" : String(numbers.reduce((a, n) => a + n, 0));
+    const count = invalid ? null : numbers.reduce((a, n) => a + n, 0);
+    total.textContent = invalid ? "—" : String(count);
+    const changes = [];
+    if (!invalid) fields.forEach((field, i) => {
+      if (numbers[i] === initial[i]) return;
+      const label = field.closest("label").querySelector(".sheet-key").textContent;
+      changes.push(label + " " + signed(numbers[i] - initial[i]));
+    });
+    delta.hidden = !changes.length;
+    delta.textContent = changes.length
+      ? (zh ? "比第一周 " : "From week one ") + signed(count - base) + " · " + changes.join(" · ")
+      : "";
+    if (delta.hidden) total.removeAttribute("aria-describedby");
+    else total.setAttribute("aria-describedby", delta.id);
   };
   fields.forEach(field => {
     field.readOnly = false;
