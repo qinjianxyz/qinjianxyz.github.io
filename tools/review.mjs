@@ -22,6 +22,7 @@ const pages = [
   ['work.html#enterprise-os','Enterprise OS · Working with agents'],
   ['work.html#contact','Work with Ray'],
   ['about.html#mission','About Ray · Why I do this'],
+  ['about.html#consulting','About Ray · Coffee and consulting'],
   ['about.html#personal-ai','Personal AI agents'],
   [notePath, 'RQS housing note'],
   ['#art', 'Home · Poetry and art'],

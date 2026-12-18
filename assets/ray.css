@@ -88,8 +88,8 @@ a:hover .article-arrow,a:hover>span[aria-hidden],.home-product:hover h3 span,.th
 .hero-intro {max-width:46ch;margin:20px 0 27px;color:#3f4e4a;font-size:clamp(16px,1.17vw,18px);line-height:1.65;text-wrap:pretty}
 .hero-intro:lang(zh-CN) {max-width:25em;line-height:1.86}
 .hero-intro a {white-space:nowrap}
-.hero-intro a,.app-projects p a,.about-hero p a,.page-home .correspondence p a {color:var(--green);font-weight:600;text-decoration:underline;text-decoration-color:#7d9585;text-underline-offset:4px;text-decoration-thickness:1px}
-.hero-intro a:hover,.app-projects p a:hover,.about-hero p a:hover,.page-home .correspondence p a:hover {color:var(--accent);text-decoration-color:currentColor}
+.hero-intro a,.app-projects p a,.about-hero p a,.correspondence p a {color:var(--green);font-weight:600;text-decoration:underline;text-decoration-color:#7d9585;text-underline-offset:4px;text-decoration-thickness:1px}
+.hero-intro a:hover,.app-projects p a:hover,.about-hero p a:hover,.correspondence p a:hover {color:var(--accent);text-decoration-color:currentColor}
 .profile-actions {display:flex;gap:13px;flex-wrap:wrap}
 .profile-action,.button {
   display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 22px;
@@ -378,9 +378,27 @@ body:has(.image-dialog[open]) {overflow:hidden}
 .home-vehicle h3 {margin-top:9px}
 .home-vehicle>span {color:var(--green);font-size:23px}
 .about-links {display:flex;gap:0 24px;flex-wrap:wrap}
-.page-about .correspondence .profile-actions {align-items:center}
+.conversations {
+  display:grid;grid-template-columns:1fr 1.8fr;align-items:start;
+  row-gap:21px;column-gap:9%;padding-block:calc(var(--space) * .83)
+}
+.conversations .profile-actions {align-items:center;align-self:start}
+.conversation-topics {grid-area:1/2/3/3}
+.conversation-topics h3 {font-size:clamp(24px,2vw,29px)}
+.conversation-topics p {max-width:67ch;color:var(--muted);line-height:1.7;margin-top:10px;text-wrap:pretty}
+.conversation-topics p+h3 {margin-top:24px}
+.conversation-topics [data-nosnippet] span {white-space:nowrap}
+@media (min-width:961px) {
+  .conversations {grid-template-rows:auto 1fr}
+}
+@media (max-width:1100px) {
+  .conversations {column-gap:5%}
+}
 @media(max-width:960px) {
-  :is(.page-work,.page-about) .correspondence {flex-direction:column;align-items:start;gap:20px}
+  .page-work .correspondence {flex-direction:column;align-items:start;gap:20px}
+  .conversations {grid-template-columns:1fr}
+  .conversation-topics {grid-area:auto}
+  .conversation-topics p {max-width:72ch}
 }
 @media(max-width:760px) {
   .home-vehicle {grid-template-columns:96px minmax(0,1fr);gap:15px;margin:12px 0 24px}
