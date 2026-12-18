@@ -49,6 +49,8 @@ Each artwork detail preserves the Chinese poem, identifies its author and source
 
 The 16 `/en/` core URLs redirect to the matching English root pages, preserving queries and anchors. Chinese pages have canonical `/zh/` URLs. Old root article links with a `t` translation anchor resolve to the corresponding English `p` paragraph; switching to Chinese restores the translated paragraph. `x-default` points to English. Product privacy/support pages are legacy documents outside the generated bilingual core; this revision does not claim to translate them.
 
+The Prism Duo site plays two public media files from this site so phone browsers can request individual byte ranges. Keep the existing crystal render and the 47-second development preview in `media/projects/` stable. The preview uses synthetic sales data, an iPhone simulator, automated taps and original music. Coordinate any replacement with the product website and its caption tracks. The static checks pin both movies.
+
 ## Build, check, and preview
 
 Run from the repository root:

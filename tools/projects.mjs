@@ -200,6 +200,8 @@ function application(l, p) {
   const more=prism
     ? `<p>${esc(p.status[l])}${t("。你可以把项目导出到「文件」。",". You can export the source to Files.")}</p>
        <p>${esc(p.contribution[l])}</p><p>${esc(p.decision[l])}</p>
+       <p>${t("我在 1.1 开发版里给它加了一个引导式报表。让 AI 选好公式，把下一周的销量放进副本，最后可以单独保存 PDF。录屏来自 iPhone 17 模拟器，自动点击，模型在 Mac 本地运行。","For the 1.1 preview I added a guided report. The AI selects a formula, the app runs it on a copy of the next week’s sales, and you can save just the PDF. I recorded the iPhone 17 simulator with automated taps and a local model on my Mac.")}</p>
+       <a class="text-link" href="/media/projects/prism-sales.mp4" download>${t("下载 47 秒演示 · MP4","Download the 47s demo · MP4")} ↓</a>
        <p>${t("收款单是一个手写示例。卖出 6 张海报，退款 1 张，还有一笔订单未付款。试着把它标成已收款。下载源码后，可以换成自己的价格。","The receipt is a hand-written example. Six posters sold, one refund and another order still unpaid. Mark the order paid, then download the code to set your own prices.")}</p>
        <a class="text-link" href="${esc(p.links.receipt[l])}">${t("试试带退款的收款单","Try a receipt with refunds")} ${arrow}</a>
        <a class="text-link" href="${esc(p.links.example)}">${t("试试调色板","Try the palette")} ${arrow}</a>
