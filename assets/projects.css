@@ -217,3 +217,17 @@
 .prism-stage video {display:block;max-width:340px;height:auto;border-radius:7px;background:#080913;aspect-ratio:1}
 .prism-stage figcaption {margin-top:8px;max-width:42ch;text-wrap:pretty}
 .prism-offer {margin-top:12px;font-size:.94rem;line-height:1.52;text-wrap:pretty}
+
+.prism-showcase {min-width:0}
+.prism-model {margin-top:22px;padding-top:20px;border-top:1px solid var(--line);min-width:0}
+.prism-model h3 {font:450 clamp(24px,2vw,31px)/1.15 var(--serif);letter-spacing:-.03em}
+.prism-model p {font-size:15px;line-height:1.6;color:var(--muted);text-wrap:pretty;margin-top:10px}
+.prism-model table {width:100%;margin-top:14px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.prism-model caption {text-align:left;font-size:14px;font-weight:550;padding-bottom:8px}
+.prism-model th,.prism-model td {text-align:right;border-top:1px solid var(--line);padding:9px 0 9px 5px;vertical-align:middle}
+.prism-model th {font-size:clamp(12px,1.3vw,14px);font-weight:500}
+.prism-model th:first-child {text-align:left;padding-left:0}
+.prism-model th span {display:block;font-size:12px;line-height:1.35;color:var(--muted)}
+.prism-model td {font-size:18px}
+.prism-model td:first-of-type {color:var(--green);font-weight:600}
+.prism-model .product-links {margin-top:8px}

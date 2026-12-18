@@ -154,6 +154,21 @@ function prismViews(l, p) {
   ]);
 }
 
+function modelComparison(l,p) {
+  const t=(zh,en)=>pick(l,zh,en);
+  return `<section class="prism-model">
+    <h3>${t("手机里的 AI 有多聪明？","How capable is the AI?")}</h3>
+    <p>${esc(p.study.comparison[l])}</p>
+    <table>
+      <caption>${t("原版模型公开成绩","Published model scores")}</caption>
+      <thead><tr><th scope="col">${t("测试","Task")}</th><th scope="col">Qwen3.5-4B</th><th scope="col">GPT-OSS-20B</th></tr></thead>
+      <tbody>${p.study.scores.map(row=>`<tr><th scope="row">${esc(row[l])}<span>${esc(row.suite)}</span></th><td>${row.base}</td><td>${row.reference}</td></tr>`).join("")}</tbody>
+    </table>
+    <div class="product-links"><a class="text-link" href="${esc(p.links.publisher)}">${t("原版模型数据","Published scores")} ${arrow}</a>
+       <a class="text-link" href="${esc(p.links.ability)}">${t("手机实测","Phone results")} ${arrow}</a></div>
+  </section>`;
+}
+
 function application(l, p) {
   const t=(zh,en)=>pick(l,zh,en);
   const prism=p.id==="prism-duo";
@@ -174,10 +189,8 @@ function application(l, p) {
        <p>${esc(p.contribution[l])}</p><p>${esc(p.decision[l])}</p>
        <p>${t("收款单是一个手写示例。卖出 6 张海报，退款 1 张，还有一笔订单未付款。试着把它标成已收款。下载源码后，可以换成自己的价格。","The receipt is a hand-written example. Six posters sold, one refund and another order still unpaid. Mark the order paid, then download the code to set your own prices.")}</p>
        <a class="text-link" href="${esc(p.links.example)}">${t("试试调色板","Try the palette")} ${arrow}</a>
-       <h3>${t("40 亿参数，能做到什么？","What can a 4B model do?")}</h3>
-       <p>${esc(p.boundary[l])}</p><p>${esc(p.study.comparison[l])}</p>
-       <div class="product-links"><a class="text-link" href="${esc(p.links.publisher)}">${t("原版模型数据","Published scores")} ${arrow}</a>
-       <a class="text-link" href="${esc(p.links.ability)}">${t("手机测试","Phone results")} ${arrow}</a></div>
+       <h3>${t("手机上实际跑得怎样？","What worked on my phone?")}</h3>
+       <p>${esc(p.boundary[l])}</p>
        <p>${t("再试一个手写的网页项目。乒乓球打到 10 平，下一球该谁发？","Try another editable web project. At 10–10 in table tennis, who serves next?")}</p>
        <a class="text-link" href="${esc(p.links.rally[l])}">${t("打开手写记分牌","Play the handwritten example")} ${arrow}</a>`
     : `<p>${t(`在 Lens Duo ${p.version} 里，打开「对比」→「体验照片对比」就能看到这组样片。蓝眼睛来自独立的本机 AI 实验，商店版提供样片对比功能。`,`In Lens Duo ${p.version}, go to Compare → Try photo demo to inspect this pair. The blue eyes came from a separate experiment. AI editing is still in development.`)}</p>
@@ -186,7 +199,7 @@ function application(l, p) {
     <div><p class="eyebrow">${prism?esc(p.eyebrow[l]):t("照片与视频","Photo & video")}</p>
       <h2>${p.name}</h2><p class="app-lead">${lead}</p>${prism?`<p class="prism-offer">${esc(p.offer[l])}</p>`:""}
       <div class="product-links">${links}</div></div>
-    ${demo}
+    ${prism?`<div class="prism-showcase">${demo}${modelComparison(l,p)}</div>`:demo}
     <details class="case-notes" id="${p.id}-tests">
       <summary>${prism?t("模型能力、使用条件与定价","Model, device requirements & pricing"):t("样片与版本说明","Sample files & availability")}</summary>
       <div class="case-content">${more}</div>

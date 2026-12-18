@@ -19,12 +19,12 @@
       "en": "“Can you add up what I sold this week?” I built Prism Duo so the answer can be a program you own. Your iPhone writes the code and runs it. Check the result, change the numbers next Friday and run it again offline. No login, cloud drive or usage fees. Planned US price of $0.99, paid once."
     },
     "story": {
-      "zh": "手机里的 40 亿参数模型，能帮我做个下周还会用的工具吗？我让它写程序统计销量。第一版缺了个模块，它读完报错，换了种写法。第一张表算出 613 件，换张表，同一段代码算出 703 件。",
-      "en": "Could a 4B model on my iPhone build a tool I’d use again? I asked it to tally sales. When a module was missing, it read the error and rewrote the code. One script counted 613 items on the first sheet and 703 on the next."
+      "zh": "我问 iPhone，“这周一共卖了多少件？” 它写了个小程序。第一版缺了一个模块，它读完报错，换了种写法。我换上另一周的数据，同一段程序就算出了新结果。",
+      "en": "I asked my iPhone, “How many items did I sell this week?” It wrote a program, hit a missing module and rewrote the code. To get next week’s total, I just swapped in a new file."
     },
     "offer": {
-      "zh": "AI 和代码都能离线运行。美区计划一次买断 $0.99，无需注册、云盘或按次付费。",
-      "en": "The AI and code run offline. Planned US price of $0.99, paid once. No login, cloud drive or usage fees."
+      "zh": "程序归你，想用多少次都行。AI 和代码都能在本机离线运行。美区计划一次买断 $0.99，无需账号、云盘或按次付费。",
+      "en": "Keep the program. Run it as often as you like. The AI and code work offline. Planned US price of $0.99, paid once. No account, cloud drive or usage fees."
     },
     "contribution": {
       "zh": "我用 Swift 把本机模型、文件和执行工具接到一起。模型可以读项目、提议修改、查看运行错误，再试另一种办法。你能检查改动，决定是否保存。工作区支持 JavaScript、部分 Python 3 和本地网页预览。",
@@ -146,9 +146,25 @@
         125
       ],
       "comparison": {
-        "en": "The original 4B model scored close to GPT-OSS-20B on following instructions (89.8 vs. 88.2 on IFEval). On programming, it scored lower (55.8 vs. 74.6 on LiveCodeBench v6). The publisher tested the original models. Prism Duo runs a compressed version with its own tools, so I test what the phone actually finishes.",
-        "zh": "按模型发布方的数据，40 亿参数原版在指令遵循测试 IFEval 上得分 89.8，与 GPT-OSS-20B 的 88.2 接近。在编程测试 LiveCodeBench v6 上，前者是 55.8，后者是 74.6。手机运行的是压缩版，还配有本地工具。我更关心它在手机上能完成哪些具体任务。"
-      }
+        "zh": "按发布方的测试，40 亿参数的原版模型在遵循指令上接近 GPT-OSS-20B，写代码的差距更大。手机上跑的是压缩版。",
+        "en": "In the publisher’s tests, the original 4B model came close to GPT-OSS-20B at following instructions. The larger model was stronger at coding. The phone runs a compressed version."
+      },
+      "scores": [
+        {
+          "zh": "遵循指令",
+          "en": "Instructions",
+          "suite": "IFEval",
+          "base": 89.8,
+          "reference": 88.2
+        },
+        {
+          "zh": "编程",
+          "en": "Coding",
+          "suite": "LiveCodeBench v6",
+          "base": 55.8,
+          "reference": 74.6
+        }
+      ]
     }
   },
   {

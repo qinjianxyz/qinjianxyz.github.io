@@ -78,10 +78,10 @@
   </section>
     <div class="app-studies wrap"><article class="app-case" id="prism-duo">
     <div><p class="eyebrow">Local AI for iPhone and iPad</p>
-      <h2>Prism Duo</h2><p class="app-lead">Could a 4B model on my iPhone build a tool I’d use again? I asked it to tally sales. When a module was missing, it read the error and rewrote the code. One script counted 613 items on the first sheet and 703 on the next.</p><p class="prism-offer">The AI and code run offline. Planned US price of $0.99, paid once. No login, cloud drive or usage fees.</p>
+      <h2>Prism Duo</h2><p class="app-lead">I asked my iPhone, “How many items did I sell this week?” It wrote a program, hit a missing module and rewrote the code. To get next week’s total, I just swapped in a new file.</p><p class="prism-offer">Keep the program. Run it as often as you like. The AI and code work offline. Planned US price of $0.99, paid once. No account, cloud drive or usage fees.</p>
       <div class="product-links"><a class="text-link" href="https://prism-duo-web.pages.dev/">Visit Prism Duo <span aria-hidden="true">↗</span></a>
        <a class="text-link" href="https://prism-duo-web.pages.dev/examples/closeout/?lang=en">Try a receipt with refunds <span aria-hidden="true">↗</span></a></div></div>
-    <div class="project-views">
+    <div class="prism-showcase"><div class="project-views">
     <div class="view-options" aria-label="Prism Duo examples" hidden>
       <button type="button" id="show-prism-tally" aria-controls="prism-tally">Try it</button><button type="button" id="show-prism-weekly" aria-controls="prism-weekly">Device test</button><button type="button" id="show-prism-voice" aria-controls="prism-voice">Voice</button><button type="button" id="show-prism-screen" aria-controls="prism-screen">Workspace</button>
     </div>
@@ -134,17 +134,25 @@
     <img src="/media/projects/prism-workspace.png" alt="The left pane shows a rejected edit, a file read and a successful run. The right pane shows total.py calculating 390 × 12 + 59." width="2852" height="2006"
       loading="lazy" >
     <span class="enlarge-label">View full image <span aria-hidden="true">↗</span></span></a><figcaption>iPhone Duo development build. After a relaunch, the agent recovered the bonus of 59 from the project conversation and calculated 4,739.</figcaption></figure></div>
-  </div>
+  </div><section class="prism-model">
+    <h3>How capable is the AI?</h3>
+    <p>In the publisher’s tests, the original 4B model came close to GPT-OSS-20B at following instructions. The larger model was stronger at coding. The phone runs a compressed version.</p>
+    <table>
+      <caption>Published model scores</caption>
+      <thead><tr><th scope="col">Task</th><th scope="col">Qwen3.5-4B</th><th scope="col">GPT-OSS-20B</th></tr></thead>
+      <tbody><tr><th scope="row">Instructions<span>IFEval</span></th><td>89.8</td><td>88.2</td></tr><tr><th scope="row">Coding<span>LiveCodeBench v6</span></th><td>55.8</td><td>74.6</td></tr></tbody>
+    </table>
+    <div class="product-links"><a class="text-link" href="https://huggingface.co/Qwen/Qwen3.5-4B#benchmark-results">Published scores <span aria-hidden="true">↗</span></a>
+       <a class="text-link" href="https://prism-duo-web.pages.dev/research/#ability">Phone results <span aria-hidden="true">↗</span></a></div>
+  </section></div>
     <details class="case-notes" id="prism-duo-tests">
       <summary>Model, device requirements & pricing</summary>
       <div class="case-content"><p>Submitted for App Review. You can export the source to Files.</p>
        <p>I connected an on-device model to a Swift workspace. It can read a project, propose a change and try another approach after a runtime error. You review the change before saving. The workspace runs JavaScript, a Python 3 subset and local web previews.</p><p>On an iPhone, you can switch panes. On an open Duo, the agent sits beside your files and results. Fold it on a desk for a voice interface with a crystal at the hinge. I recommend at least 8 GB of memory for AI. Editing, running and exporting still work if the model can’t load.</p>
        <p>The receipt is a hand-written example. Six posters sold, one refund and another order still unpaid. Mark the order paid, then download the code to set your own prices.</p>
        <a class="text-link" href="https://prism-duo-web.pages.dev/products/#afterglow">Try the palette <span aria-hidden="true">↗</span></a>
-       <h3>What can a 4B model do?</h3>
-       <p>I gave both models the same 20 known tasks three times on one Duo. Standard, with about 4 billion parameters, finished 20 each round. Experimental Compact, with about 800 million, finished seven. The harness approved edits and separate checks verified the results. These results measure the whole app on a fixed set of tasks. New projects can be harder.</p><p>The original 4B model scored close to GPT-OSS-20B on following instructions (89.8 vs. 88.2 on IFEval). On programming, it scored lower (55.8 vs. 74.6 on LiveCodeBench v6). The publisher tested the original models. Prism Duo runs a compressed version with its own tools, so I test what the phone actually finishes.</p>
-       <div class="product-links"><a class="text-link" href="https://huggingface.co/Qwen/Qwen3.5-4B#benchmark-results">Published scores <span aria-hidden="true">↗</span></a>
-       <a class="text-link" href="https://prism-duo-web.pages.dev/research/#ability">Phone results <span aria-hidden="true">↗</span></a></div>
+       <h3>What worked on my phone?</h3>
+       <p>I gave both models the same 20 known tasks three times on one Duo. Standard, with about 4 billion parameters, finished 20 each round. Experimental Compact, with about 800 million, finished seven. The harness approved edits and separate checks verified the results. These results measure the whole app on a fixed set of tasks. New projects can be harder.</p>
        <p>Try another editable web project. At 10–10 in table tennis, who serves next?</p>
        <a class="text-link" href="https://prism-duo-web.pages.dev/examples/rally/?lang=en">Play the handwritten example <span aria-hidden="true">↗</span></a></div>
     </details></article><article class="app-case" id="lens-duo">
