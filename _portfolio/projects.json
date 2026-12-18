@@ -19,11 +19,11 @@
       "en": "“Can you add up what I sold this week?” I built Prism Duo so the answer can be a program you own. Your iPhone writes the code and runs it. Check the result, change the numbers next Friday and run it again offline. No login, cloud drive or usage fees. Planned US price of $0.99, paid once."
     },
     "story": {
-      "zh": "我问 iPhone，“这周一共卖了多少件？” 它写了个小程序。第一版缺了一个模块，它读完报错，换了种写法。我换上另一周的数据，同一段程序就算出了新结果。",
-      "en": "I asked my iPhone, “How many items did I sell this week?” It wrote a program, hit a missing module and rewrote the code. To get next week’s total, I just swapped in a new file."
+      "zh": "我做 Prism Duo 时，想看看 iPhone 上的 AI 能不能把每周都要做的活接过去。我让它写程序算销量。第一版缺少一个模块，它读完报错，换了种写法。下周我只要换张表。",
+      "en": "I built Prism Duo for jobs I’d rather explain once. I asked the AI on my iPhone to add up a week of sales. It wrote a script, hit a missing module and fixed it. The next week I just changed the file."
     },
     "offer": {
-      "zh": "程序归你，想用多少次都行。AI 和代码都能在本机离线运行。美区计划一次买断 $0.99，无需账号、云盘或按次付费。",
+      "zh": "程序归你。AI 和代码都能在本机离线运行，无需账号或云盘。美区计划定价 $0.99，一次买断，不限使用次数。",
       "en": "Keep the program. Run it as often as you like. The AI and code work offline. Planned US price of $0.99, paid once. No account, cloud drive or usage fees."
     },
     "contribution": {
@@ -67,6 +67,10 @@
       },
       "research": "https://prism-duo-web.pages.dev/research/#devices",
       "example": "https://prism-duo-web.pages.dev/products/#afterglow",
+      "report": {
+        "en": "https://prism-duo-web.pages.dev/products/#report",
+        "zh": "https://prism-duo-web.pages.dev/zh/#report"
+      },
       "practice": {
         "zh": "https://prism-duo-web.pages.dev/zh/#weekly-units",
         "en": "https://prism-duo-web.pages.dev/products/#weekly-units"

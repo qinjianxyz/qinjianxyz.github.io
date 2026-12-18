@@ -374,6 +374,9 @@ for (const prefix of ['', 'zh/']) {
   }
   if (!prism.includes('/media/projects/prism-workspace.png') || !prism.includes('Compact') || !prism.includes('Standard')) fail(workPage,'missing Prism Duo capture or model limits');
   const samplePath = prismBase+(prefix?'zh/':'products/')+'#weekly-units';
+  const reportLink = prismBase+(prefix?'zh/':'products/')+'#report';
+  if (!linksIn(prism).includes(reportLink) || !prism.includes(prefix?'47 秒模拟器演示 · 1.1 预览':'1.1 simulator preview · 47s'))
+    fail(workPage,'missing localized simulator preview or version');
   if (!linksIn(prism).includes(samplePath) || !prism.includes('id="prism-weekly"') ||
       !['613','703'].every(n=>prism.includes('<dd>'+n+'</dd>'))) fail(workPage, 'missing Prism Duo reuse example');
   if (!linksIn(home.html).includes('/'+prefix+'work.html#prism-weekly')) fail(homeFile, 'missing reusable project link');
