@@ -1,6 +1,6 @@
 # Ray Qin — RQS research, engineering, and poetry
 
-Ray Qin’s bilingual personal site introduces his work in hedge fund management and his public economic research at RQS. The first screen pairs a five-photo viewer with a primary Follow on X button and a Telegram contact button.
+Ray Qin’s bilingual personal site introduces his investment research, consulting and engineering work. The opening landscape, five-photo album and links to X and Telegram lead into the five research theses. RQS is Ray’s personal research system. Consulting inquiries go to Ray directly. There is no public investment product.
 
 The English and Chinese homepages present five working theses in Ray’s voice. A short paragraph under each headline explains the reasoning and what he watches. The headline links to the corresponding research passage for the full argument, what would change his mind, and primary sources. A US housing note follows the five theses. Engineering projects, essays, and Jian Qin’s poetry and art collection have separate links on the homepage. The local review viewer opens the English homepage at desktop and phone sizes.
 
@@ -14,6 +14,9 @@ The website is static. Its small generator and checks use Node.js standard-libra
 | `tools/outlook.mjs`, `assets/theses.css`, `assets/theses.js` | Bilingual public research theses, homepage introduction, primary sources and research layout |
 | `tools/housing-note.mjs`, `assets/outlook.css` | Bilingual housing note, national Census estimates, table definitions and calculation |
 | `tools/art.mjs` | Bilingual art overview, homepage collection link, and artwork detail templates |
+| `tools/site-index.mjs`, `assets/search.js`, `assets/search.css` | Public bilingual index, local filtering, shareable queries and no-script browsing |
+| `tools/browser-qa.py`, `tools/social-cards.py` | Optional Chrome checks and local export of social previews |
+| `assets/fonts/` | Self-hosted Latin fonts DM Sans and Newsreader, with both SIL Open Font Licenses |
 | `_portfolio/articles.json` | Original article paragraphs, publication timestamps, source links, bilingual summaries, and separately labeled Chinese reading translations |
 | `_portfolio/projects.json` | Project descriptions, contributions, status, limits, and image captions |
 | `_portfolio/artworks.json` | Five supplied artworks: original poems, reading translations, author/source attribution, commentary, source links, and original-image hashes |
@@ -24,11 +27,12 @@ The website is static. Its small generator and checks use Node.js standard-libra
 
 Edit the source and regenerate; do not maintain separate hand-edited versions of the generated pages. Commit the generated HTML alongside its source because GitHub Pages serves the checked-in files. The generator also updates the legacy English URL redirects and `sitemap.xml`.
 
-The current build contains 30 core pages, 15 in each language.
+The current build contains 32 core pages, 16 in each language.
 
 | Page | Chinese interface | English interface |
 | --- | --- | --- |
 | Home | `/zh/` | `/` |
+| Search | `/zh/search.html` | `/search.html` |
 | RQS research archive | `/zh/outlook.html` | `/outlook.html` |
 | Household formation note | `/zh/outlook/2026-11-18-household-formation.html` | `/outlook/2026-11-18-household-formation.html` |
 | Work and capabilities | `/zh/work.html` | `/work.html` |
@@ -42,7 +46,7 @@ English is the default at the root. The Chinese link is always visible in the he
 
 Each artwork detail preserves the Chinese poem, identifies its author and source separately from the visual work, and labels its English reading translation. Both languages retain access to the complete original PNG. The five artworks are `snow-upon-the-bow-and-blade`, `a-star-within-the-sleeve`, `when-the-world-turns-white`, `ninety-thousand-li`, and `three-blessings-one-peach-tree`. The artwork inventory records SHA-256 hashes and pixel dimensions for the originals; small JPEG derivatives serve the overview. These are user-supplied works, so an X post is not required as their source.
 
-The 13 old `/en/` core URLs redirect to the matching English root pages, preserving queries and anchors. Chinese pages have canonical `/zh/` URLs. Old root article links with a `t` translation anchor resolve to the corresponding English `p` paragraph; switching to Chinese restores the translated paragraph. `x-default` points to English. Product privacy/support pages are legacy documents outside the generated bilingual core; this revision does not claim to translate them.
+The 16 `/en/` core URLs redirect to the matching English root pages, preserving queries and anchors. Chinese pages have canonical `/zh/` URLs. Old root article links with a `t` translation anchor resolve to the corresponding English `p` paragraph; switching to Chinese restores the translated paragraph. `x-default` points to English. Product privacy/support pages are legacy documents outside the generated bilingual core; this revision does not claim to translate them.
 
 ## Build, check, and preview
 
@@ -63,6 +67,20 @@ For all five artworks, it checks both overview entries and detail pages, exact o
 
 These checks do not prove browser rendering, keyboard interactions, accessibility, external-link availability, or editorial quality. Inspect complete desktop and phone previews, including small-screen overflow, navigation, photo dialogs, article reading, focus behavior, and reduced motion. Keep the actual QA results and review screenshots outside the published content; this README does not claim those checks have passed or that this revision has been deployed.
 
+## Optional Chrome review
+
+Use a local Python environment with Playwright and Google Chrome installed. These tools run independently of the static site. The review server binds only to loopback. The checks open fresh browser contexts and save the screenshots and JSON report under ignored `artifacts/browser-qa/`. To include automated accessibility checks, supply the local file from the axe-core package.
+
+```bash
+python3 tools/browser-qa.py
+python3 tools/browser-qa.py --axe path/to/axe.min.js
+python3 tools/browser-qa.py --only concurrent
+```
+
+The suite opens both languages at five viewport sizes, decodes the images and sharing cards, checks support policy layouts and exercises research links, search, galleries, reading positions, photo comparison and video playback. It tests six simultaneous cold page loads in three rounds, simulates network failures, throttles a mobile visit and checks the site with JavaScript disabled. The copy-link test captures the intended text without writing to the system clipboard. Manually inspect typography, artwork, page transitions and editorial claims before publication.
+
+After changing a headline or adding an essay, build the HTML first. Run `python3 tools/social-cards.py` to preview the 1200 × 630 layouts under `artifacts/social/`. Inspect both languages, then run `python3 tools/social-cards.py --write` and the static check. Only the finished cards under `media/social/` belong in the public site.
+
 ## Content and image boundaries
 
 The work page distinguishes past engineering experience, internal tools, research prototypes, development prototypes, and internal testing. Preserve these boundaries when editing:
@@ -77,7 +95,9 @@ Selected retained assets:
 
 | Public asset | Provenance and interpretation |
 | --- | --- |
-| `media/education/{ray-speaking,autonomous-car,trail-running,ray-outdoors,strength}.jpg` | Original personal/project photographs from the deployed baseline; the collage uses separate `-640.jpg` derivatives |
+| `media/education/{ray-speaking,autonomous-car,trail-running,ray-outdoors,strength}.jpg` | Original personal and project photographs. The album uses WebP thumbnails with a separate 640 px JPEG fallback. |
+| `media/education/ridge.webp`, `media/education/mist-small.webp` | AI-generated decorative landscape and a smaller fallback, separate from the signed poetry collection |
+| `media/art/*-screen.webp` | Full-resolution WebP versions for mobile reading. The image viewer opens the original PNG. |
 | `media/projects/anvil.jpg` | Retained Anvil development preview |
 | `media/work/life-garden.png` | Retained Life Garden development screen with fictional records |
 | `media/pulse/world-iron-ore.png` | Native Pulse QA capture: `native-world-reset/selected-goods-2601-normal.png` |
@@ -92,13 +112,13 @@ Everything committed to this public repository is public, including generator in
 
 GitHub Pages publishes the repository root of `main`. Generation is local; Pages does not run `tools/build.mjs`. Do not import or run the retired private Studio export over this repository.
 
-The redesign starts from deployed commit `101471de6c7355a376334e61f578c31a627193f9`. Before implementation, the live homepage, Work, About, and Pulse stylesheet were byte-checked against that commit. The complete earlier landing remains recoverable in Git; no duplicate repository, backup ZIP, or extra worktree is required.
+The original protected assets are checked against commit `101471de6c7355a376334e61f578c31a627193f9`. The checker permits exactly one presentation fix in the Pulse privacy page so the long support URL can wrap on narrow screens. It checks the entire policy against the original with that CSS rule applied.
 
 Keep these baseline files unchanged during this revision:
 
 - The five original personal/project photographs listed above.
 - Archived résumé files `media/Ray_Qin_Resume.pdf`, `media/Ray_Qin_Resume.docx`, and `media/Ray_Resume.pdf`.
-- `pulse/privacy.html`, `pulse/support.html`, `life-garden/privacy.html`, and `life-garden/support.html`.
+- The full Pulse and Life Garden policy and support text. Keep the Lens Duo support and privacy pages accessible at their current URLs.
 
 Develop on the review branch, regenerate, run the static gate, and inspect the desktop and phone previews. Ray reviews the actual result before merging to `main`; merging publishes the change. Recheck remote `main` before release, preserve intervening work, and verify the resulting live site after deployment. Record release and QA evidence separately.
 

@@ -22,7 +22,7 @@ export const housingSources = observations.map(row => rawTable(row.year));
 
 const labels = {
   en: {
-    title: "How long from leaving home to buying a first home?",
+    title: "Does a higher renter share mean young adults buy later?",
     sampleLabel: "Research note · US housing", sampleScope: "U.S. occupied homes · householder aged 25–34", sampleYear: "Survey year",
     summary: `Among U.S. households headed by someone aged 25–34, the estimated renter share rose by ${difference} percentage points from 2024 to 2025. I would track demand for occupied rentals separately from first-home sales. Measuring the wait to buy requires following people.`,
     back: "All RQS research", published: "Original note", date: "18 November 2026",
@@ -55,7 +55,7 @@ const labels = {
     write: "Message me on Telegram", period: "Data through survey year 2025",
   },
   zh: {
-    title: "离开父母家，到买下第一套房，中间隔了多久？",
+    title: "租房占比上升，年轻人就更晚买房吗？",
     sampleLabel: "研究札记 · 美国住房", sampleScope: "美国有人居住的住房 · 户主 25 至 34 岁", sampleYear: "调查年",
     summary: `2024 到 2025 年，美国户主年龄为 25 至 34 岁的家庭中，租住比例的估计值上升了 ${difference} 个百分点。判断住房需求，我会把实际租住的房屋和首次购房成交分开看。买房究竟等了多久，还要跟踪同一批人。`,
     back: "全部 RQS 研究", published: "初稿", date: "2026 年 11 月 18 日",
@@ -96,13 +96,13 @@ export function housingMeta(lang) {
 
 export function housingSample(lang, local) {
   const t = labels[lang];
-  return `<aside class="rqs-sample" aria-labelledby="housing-sample-title">
+  return `<section class="rqs-sample" aria-labelledby="housing-sample-title">
     <div class="sample-invite"><p class="outlook-meta">${t.sampleLabel}</p>
       <h3 id="housing-sample-title"><a href="${local(lang, notePath)}">${t.title} <span aria-hidden="true">→</span></a></h3></div>
     <table class="sample-table"><caption>${t.sampleScope} · <span class="sample-source">ACS B25007</span></caption>
       <thead><tr><th scope="col">${t.sampleYear}</th><th scope="col">${t.share}</th></tr></thead>
       <tbody>${observations.map(row => `<tr><th scope="row">${row.year}</th><td>${formatRenterShare(row)}</td></tr>`).join("")}</tbody>
-    </table></aside>`;
+    </table></section>`;
 }
 
 function tenureTable(t) {

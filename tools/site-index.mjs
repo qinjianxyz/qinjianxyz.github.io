@@ -1,0 +1,63 @@
+import { archivePath, topics } from "./outlook.mjs";
+import { housingMeta, notePath } from "./housing-note.mjs";
+
+export function siteIndex(l, { articles, projects, artworks, fireInterview, personalAgents }, { esc, t, local }) {
+  const other = l === "zh" ? "en" : "zh";
+  const essayTitle = (a, lang) => lang === "zh" ? a.translations?.zh?.title || a.title : a.title;
+  const interview = t(l, "FIRE 中文访谈", "FIRE · A conversation in Mandarin");
+  const groups = [
+    {
+      title: t(l, "RQS 研究", "RQS research"), path: archivePath,
+      entries: [
+        ...topics.map(topic => [
+          archivePath + "#" + topic.id, topic[l].headline, topic[l].question,
+          [topic[l].name, topic[l].homeReading, topic[other].name, topic[other].question, topic[other].homeReading],
+        ]),
+        [notePath, housingMeta(l).title, t(l, "美国住房资料札记 · 美国人口普查局 ACS B25007", "US housing field note · Census ACS B25007"),
+          [housingMeta(other).title, "租房 首购 renter homebuyer"]],
+      ],
+    },
+    {
+      title: t(l, "文章与访谈", "Essays & interviews"), path: "writing.html",
+      entries: [
+        ["writing.html#fire-interview", fireInterview.title[l], interview,
+          [fireInterview.title[other], "financial independence early retirement 财务独立 提前退休"]],
+        ...articles.map(a => ["writing/" + a.slug + ".html", essayTitle(a, l), a.summary[l], [essayTitle(a, other), a.summary[other]]]),
+      ],
+    },
+    {
+      title: t(l, "工程经历与项目", "Engineering projects"), path: "work.html",
+      entries: [
+        ["work.html#ziprecruiter", "ZipRecruiter", t(l, "认证系统、推荐与检索", "Authentication, recommendation and retrieval"),
+          ["职业经历 认证 推荐 检索 authentication recommendation retrieval"]],
+        ...projects.map(p => ["work.html#" + p.id, p.name, p.status[l] + " · " + p.title[l], [p.title[other], p.status[other], p.summary[l], p.summary[other], ...p.skills]]),
+      ],
+    },
+    {
+      title: t(l, "秦剑的诗与画", "Poetry & art by Jian Qin"), path: "art.html",
+      entries: artworks.map(a => ["art/" + a.slug + ".html", a.title[l], a.sourceTitle[l] + " · " + a.author[l],
+        [a.title[other], a.author[other], a.sourceTitle[other], a.theme[l], a.theme[other], ...a.poemLines, ...a.translationLines]]),
+    },
+    {
+      title: t(l, "关于我", "About Ray"), path: "about.html",
+      entries: [
+        ["about.html", "Ray Qin · 秦剑", t(l, "投资研究、教育与工程经历", "Investment research, education and engineering"),
+          ["hedge fund manager RQS 对冲基金经理 北京 UC San Diego San Domenico"]],
+        ["about.html#consulting", t(l, "咨询项目", "Consulting projects"), t(l,"在 Telegram 上联系我","Contact me on Telegram"), ["consulting contact Telegram 咨询 合作 联系"]],
+        ["about.html#personal-ai", personalAgents[l], t(l, "我对不同人的个人 AI 助手协作的兴趣", "My interest in cooperation between people’s personal AI agents"),
+          [personalAgents[other], "personal AI agent collaboration cooperation 个人 AI 智能体 助手 协作 合作"]],
+      ],
+    },
+  ];
+
+  return `<div class="site-index wrap"><header class="index-heading">
+    <h1>${t(l, "站内查找", "Site index")}</h1>
+    <form id="index-search" role="search" hidden><label for="site-query">${t(l, "搜索标题、主题或诗句", "Search by title, topic, or a line of poetry")}</label>
+      <div class="index-input"><input type="search" id="site-query" name="q" autocomplete="off" enterkeyhint="search" aria-controls="index-results">
+        <button type="reset" hidden>${t(l, "清除", "Clear")}</button></div>
+      <p id="index-status" role="status" aria-live="polite"></p>
+    </form></header><div id="index-results">
+    ${groups.map(group => `<section class="index-group"><h2><a href="${local(l, group.path)}">${esc(group.title)}</a></h2><ul>
+      ${group.entries.map(([path, title, description, aliases]) => `<li data-terms="${esc(aliases.join(" "))}"><a href="${local(l, path)}">${esc(title)}</a><p>${esc(description)}</p></li>`).join("")}
+    </ul></section>`).join("")}</div></div>`;
+}

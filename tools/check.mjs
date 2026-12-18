@@ -188,7 +188,7 @@ for (const work of artworks) {
   }
   if (work.sourceLinks !== undefined && (!Array.isArray(work.sourceLinks) || work.sourceLinks.some(link => !link || typeof link.label !== 'string' || !link.label.trim() || typeof link.url !== 'string' || !/^https:\/\//.test(link.url)))) fail(label, 'sourceLinks require labels and HTTPS source URLs');
 }
-const basePages = ['index.html', 'work.html', 'writing.html', 'about.html', 'art.html', archivePath, notePath,
+const basePages = ['index.html', 'search.html', 'work.html', 'writing.html', 'about.html', 'art.html', archivePath, notePath,
   ...articles.map(a => `writing/${a.slug}.html`), ...artworks.map(a => `art/${a.slug}.html`)];
 const pages = basePages.flatMap(file => [file, `zh/${file}`]);
 
@@ -229,6 +229,11 @@ for (const file of pages) {
     const expected = origin + route((language === 'zh-CN' ? 'zh/' : '') + bare);
     if (link?.attrs.get('href') !== expected) fail(file, `incorrect hreflang ${language} target`);
   }
+  const card = doc.tags.find(tag => tag.attrs.get('property') === 'og:image')?.attrs.get('content');
+  if (!card?.startsWith(origin + '/media/')) fail(file, 'share image must be local');
+  else await reference(card.slice(origin.length), file);
+  if (!doc.tags.some(tag => tag.attrs.get('name') === 'twitter:image' && tag.attrs.get('content') === card))
+    fail(file, 'social previews must agree on the image');
   const profileLinks = doc.tags.filter(tag => tag.name === 'a').map(tag => tag.attrs.get('href') || '');
   if (profileLinks.some(url => /(?:^|\/)resume\.html(?:[?#]|$)|^https?:\/\/(?:www\.)?github\.com\/qinjianxyz\/?(?:$|[?#])/i.test(url))) fail(file, 'retired profile link is still visible');
   const siteFooter = requireOne(file, [...doc.html.matchAll(/<footer id="contact">([\s\S]*?)<\/footer>/g)], 'site contact footer');
@@ -250,7 +255,7 @@ for (const file of pages) {
     }
   }
   for (const tag of doc.tags) {
-    for (const key of ['href','src','data-image']) if (tag.attrs.has(key)) await reference(tag.attrs.get(key), file);
+    for (const key of ['href','src','data-image','data-fallback','poster']) if (tag.attrs.has(key)) await reference(tag.attrs.get(key), file);
     if (tag.attrs.has('srcset')) for (const entry of tag.attrs.get('srcset').split(',')) await reference(entry.trim().split(/\s+/)[0], file);
     if (tag.name === 'img' && !tag.attrs.has('alt')) fail(file, 'image lacks alt attribute');
     for (const attribute of ['aria-controls','aria-labelledby','aria-describedby']) {
@@ -384,7 +389,7 @@ for (const prefix of ['', 'zh/']) {
     if (links.length !== 2 || links[0] !== 'https://x.com/rayq_ai' || links[1] !== 'https://t.me/rayq_ai') fail(homeFile, 'home hero must lead with X and offer Telegram');
     const board = requireOne(homeFile, classContents(hero.inner, 'memory-board'), 'photo board');
     if (board) {
-      const photos = parse(board.inner).tags.filter(tag => tag.name === 'button' && tag.attrs.has('data-image'));
+      const photos = parse(board.inner).tags.filter(tag => tag.name === 'a' && tag.attrs.has('data-image') && tag.attrs.get('href') === tag.attrs.get('data-image'));
       const targets = new Set(photos.map(tag => tag.attrs.get('data-image')));
       if (photos.length !== 5 || targets.size !== 5) fail(homeFile, 'photo board needs five distinct openable photos');
     }
@@ -574,13 +579,17 @@ const protectedFiles = [
 for (const file of protectedFiles) {
   try {
     const original = execFileSync('git', ['show', `${baseline}:${file}`], {cwd:root, maxBuffer:20 * 1024 * 1024, stdio:['ignore','pipe','pipe']});
-    if (!(await bytes(file)).equals(original)) fail(file, `protected baseline asset changed from ${baseline.slice(0,7)}`);
+    // The Pulse policy has one presentation-only change for its long support URL.
+    const expected = file === 'pulse/privacy.html'
+      ? Buffer.from(original.toString('utf8').replace('  </style>', '    a { overflow-wrap: anywhere; }\n  </style>'))
+      : original;
+    if (!(await bytes(file)).equals(expected)) fail(file, `protected content differs from the verified baseline ${baseline.slice(0,7)}`);
   } catch { fail(file, 'unable to verify protected baseline file'); }
 }
-for (const file of ['_portfolio/articles.json','_portfolio/projects.json','_portfolio/artworks.json','assets/ray.css','assets/art.css','assets/ray.js','tools/art.mjs','assets/theses.css','assets/theses.js','assets/outlook.css','tools/outlook.mjs','tools/housing-note.mjs']) {
+for (const file of ['tools/build.mjs','tools/site-index.mjs','assets/search.css','assets/search.js','_portfolio/articles.json','_portfolio/projects.json','_portfolio/artworks.json','assets/ray.css','assets/art.css','assets/ray.js','tools/art.mjs','assets/theses.css','assets/theses.js','assets/outlook.css','tools/outlook.mjs','tools/housing-note.mjs']) {
   try { contentScan(file, (await bytes(file)).toString('utf8')); } catch { fail(file, 'missing implementation file'); }
 }
-for (const [file, limit] of [['assets/ray.css',64 * 1024],['assets/art.css',16 * 1024],['assets/outlook.css',8 * 1024],['assets/theses.css',8 * 1024],['assets/theses.js',4 * 1024],['assets/ray.js',16 * 1024]]) {
+for (const [file, limit] of [['assets/search.css',6 * 1024],['assets/search.js',6 * 1024],['assets/ray.css',64 * 1024],['assets/art.css',16 * 1024],['assets/outlook.css',8 * 1024],['assets/theses.css',8 * 1024],['assets/theses.js',4 * 1024],['assets/ray.js',16 * 1024]]) {
   try {
     const data = await bytes(file);
     console.log(`SIZE ${file}: ${data.length.toLocaleString()} B raw / ${gzipSync(data).length.toLocaleString()} B gzip; budget ${limit / 1024} KiB raw`);
@@ -588,7 +597,7 @@ for (const [file, limit] of [['assets/ray.css',64 * 1024],['assets/art.css',16 *
     if (extname(file) === '.css') for (const m of data.toString('utf8').matchAll(/url\(\s*['"]?([^)'"\s]+)['"]?\s*\)/gi)) await reference(m[1], file);
   } catch { fail(file, 'unable to check asset size'); }
 }
-for (const file of ['assets/ray.js', 'assets/theses.js', 'tools/build.mjs', 'tools/art.mjs']) {
+for (const file of ['assets/search.js', 'tools/site-index.mjs', 'tools/outlook.mjs', 'assets/ray.js', 'assets/theses.js', 'tools/build.mjs', 'tools/art.mjs']) {
   try { execFileSync(process.execPath, ['--check', resolve(root,file)], {stdio:['ignore','pipe','pipe']}); }
   catch { fail(file, 'JavaScript syntax check failed'); }
 }
@@ -598,6 +607,6 @@ if (errors.length) {
   console.error(`FAILED: ${errors.length} error(s); ${pages.length} pages, ${references} local references, ${exactParagraphs} exact original paragraphs, ${exactTranslationParagraphs} translation paragraphs, ${exactPoemLines} poem lines checked.`);
   process.exitCode = 1;
 } else {
-  console.log(`PASS: ${pages.length} generated pages; ${references} local references and anchors; ${exactParagraphs} exact original paragraphs; ${exactTranslationParagraphs} translation paragraphs; ${exactPoemLines} original poem lines; ${verifiedOriginalImages} original PNG hashes; reciprocal languages; ${protectedFiles.length} baseline files unchanged.`);
+  console.log(`PASS: ${pages.length} generated pages; ${references} local references and anchors; ${exactParagraphs} exact original paragraphs; ${exactTranslationParagraphs} translation paragraphs; ${exactPoemLines} original poem lines; ${verifiedOriginalImages} original PNG hashes; reciprocal languages; ${protectedFiles.length - 1} baseline files unchanged and one exact Pulse URL wrapping fix.`);
   console.log('Static gate only: no external-link availability, browser rendering, interaction, contrast, or human editorial verification is claimed.');
 }

@@ -9,6 +9,10 @@ const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&q
 const pages = [
   ['', 'Home'],
   [archivePath, 'RQS research index'],
+  ['outlook.html#ai','RQS · AI and capital'],
+  ['search.html','Bilingual search'],
+  ['work.html#lens-photo-example','Lens Duo · Interactive comparison'],
+  ['about.html#personal-ai','Personal AI agents'],
   [notePath, 'RQS housing note'],
   ['#art', 'Home · Poetry and art'],
   ['#selected-work', 'Home · Engineering'],
