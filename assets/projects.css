@@ -200,6 +200,20 @@
 .prism-demo figcaption {margin-top:12px}
 @media(max-width:410px) {.sheet-actions:not([hidden]) {gap:5px 12px}.sheet-sum {flex-wrap:wrap}.sheet-actions button:first-child {padding-inline:9px}}
 @media(prefers-reduced-motion:no-preference) {.sheet-track span {transition:width .22s ease}}
+.pantry-example {margin-top:22px;border-block:1px solid var(--line)}
+.pantry-example summary {list-style:none;cursor:pointer;display:flex;gap:10px;align-items:center;min-height:58px;font-weight:550;color:var(--green);line-height:1.35}
+.pantry-example summary::-webkit-details-marker {display:none}
+.pantry-example summary::before {content:"+";font-size:21px}
+.pantry-example[open] summary::before {content:"−"}
+.pantry-example summary span+span {margin-left:auto;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--muted);font-size:14px}
+.pantry-example[open] summary {margin-bottom:14px}
+.pantry-example p {text-wrap:pretty;line-height:1.6}
+.pantry-example dl {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-block:15px;padding:17px 12px;background:var(--surface);text-align:center;border-radius:6px}
+.pantry-example dl div+div {border-left:1px solid var(--line)}
+.pantry-example dt {color:var(--muted);font-size:14px}
+.pantry-example dd {font:450 clamp(30px,3vw,45px)/1 var(--serif);margin:9px 0 0;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.pantry-example dl div:first-child dd {color:var(--green)}
+.pantry-example small {display:block;font-size:14px;line-height:1.55;margin:4px 0 20px;color:var(--muted)}
 .prism-note {background:var(--surface);padding:clamp(18px,2.4vw,32px);border-radius:6px}
 .prism-note h3,.app-case .case-content h3 {font-size:clamp(23px,2.2vw,31px);line-height:1.12;margin:14px 0 10px}
 .prism-note dl {display:grid;grid-template-columns:1fr 1fr;gap:15px;padding-block:15px;border-block:1px solid var(--line);margin:18px 0}
