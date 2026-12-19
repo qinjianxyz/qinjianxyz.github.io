@@ -10,7 +10,7 @@ fs.mkdirSync(output, { recursive: true });
 const origin = 'http://127.0.0.1:8127';
 const types = {
   '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png',
-  '.jpg': 'image/jpeg', '.mp4': 'video/mp4', '.json': 'application/json', '.webp': 'image/webp', '.svg': 'image/svg+xml',
+  '.jpg': 'image/jpeg', '.mp4': 'video/mp4', '.vtt': 'text/vtt', '.json': 'application/json', '.webp': 'image/webp', '.svg': 'image/svg+xml',
 };
 const server = http.createServer((req, res) => {
   let pathname;
@@ -60,6 +60,26 @@ async function verifyPage(page, route, width) {
   await page.screenshot({ path: path.join(output, width + '-' + lang + '-' + label + '.png'), fullPage: true });
   if (label === 'work') {
     const project = page.locator('#prism-duo');
+    const film = project.locator('#prism-prices');
+    const video = film.locator('video');
+    assert(await video.evaluate(el => el.paused && el.controls && !el.autoplay && el.preload === 'none' && el.readyState === 0));
+    assert.equal(await video.locator('track[default]').getAttribute('srclang'), lang === 'zh' ? 'zh-Hans' : 'en');
+    assert.equal(await video.locator('track').count(), 3);
+    await film.locator('summary').focus();
+    await page.keyboard.press('Enter');
+    assert(await video.isVisible());
+    assert(await film.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+    await film.screenshot({path:path.join(output,width+'-'+lang+'-price.png')});
+    if (width === 390) {
+      await video.evaluate(async el=>{el.muted=true;await el.play()});
+      await page.waitForFunction(()=> {
+        const v=document.querySelector('#prism-prices video');
+        return v.currentTime > 0 && [...v.textTracks].some(track=>track.mode==='showing' && track.cues?.length===12);
+      });
+      assert(await video.evaluate(el=>el.videoWidth===1920 && el.videoHeight===1080 && el.duration===75));
+    }
+    await film.locator('summary').click();
+    await page.waitForFunction(()=>document.querySelector('#prism-prices video').paused);
     const results = project.locator('#prism-duo-tests');
     await results.locator('summary').focus();
     await page.keyboard.press('Enter');
