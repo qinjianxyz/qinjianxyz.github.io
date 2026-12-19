@@ -19,8 +19,12 @@
       "en": "“Can you add up what I sold this week?” I built Prism Duo so the answer can be a program you own. Your iPhone writes the code and runs it. Check the result, change the numbers next Friday and run it again offline. No login, cloud drive or usage fees. Planned US price of $0.99, paid once."
     },
     "story": {
-      "zh": "我做 Prism Duo 时，想看看 iPhone 上的 AI 能不能把每周都要做的活接过去。我让它写程序算销量。第一版缺少一个模块，它读完报错，换了种写法。下周我只要换张表。",
-      "en": "I built Prism Duo for jobs I’d rather explain once. I asked the AI on my iPhone to add up a week of sales. It wrote a script, hit a missing module and fixed it. The next week I just changed the file."
+      "zh": "我想知道，跟手机说一次需求，能不能把每周的重复工作交给它？我让 iPhone 上的 AI 写个程序统计销量。第一版缺少一个模块，它读了报错，换了种写法。换张新表，同一个程序照样能算。",
+      "en": "I built Prism Duo for jobs I’d rather explain once. I asked the AI on my iPhone to add up a week of sales. Its first script needed a missing module. It read the error, rewrote the script and got the right total on a second file, too."
+    },
+    "pantry": {
+      "zh": "如果你在食物银行帮忙，光知道这周收到了 131 份还不够。我想知道，为什么豌豆多了 63 份，总数反而比上次少了 8 份？",
+      "en": "Imagine you volunteer at a food pantry. This week you can give out 131 servings. You got 63 extra servings of peas. How did you end up eight servings short of last week?"
     },
     "offer": {
       "zh": "程序归你。AI 和代码都能在本机离线运行，无需账号或云盘。美区计划定价 $0.99，一次买断，不限使用次数。",
@@ -74,6 +78,10 @@
       "practice": {
         "zh": "https://prism-duo-web.pages.dev/zh/#weekly-units",
         "en": "https://prism-duo-web.pages.dev/products/#weekly-units"
+      },
+      "pantry": {
+        "en": "https://prism-duo-web.pages.dev/#pantry",
+        "zh": "https://prism-duo-web.pages.dev/zh/#pantry"
       },
       "receipt": {
         "en": "https://prism-duo-web.pages.dev/examples/closeout/?lang=en",

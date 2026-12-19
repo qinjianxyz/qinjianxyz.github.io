@@ -384,6 +384,9 @@ for (const prefix of ['', 'zh/']) {
         fail(workPage, 'unreviewed Prism Duo movie '+name);
     }
   }
+  if (!linksIn(prism).includes(prismBase+prefix+'#pantry') || !prism.includes('id="prism-pantry"') ||
+      !['+63','−60','−11'].every(n=>prism.includes('<dd>'+n+'</dd>')) || !prism.includes('139 → 131') ||
+      !prism.includes(prefix?'合成语音':'synthetic speech')) fail(workPage, 'missing localized export or simulator disclosure');
   const samplePath = prismBase+(prefix?'zh/':'products/')+'#weekly-units';
   const reportLink = prismBase+(prefix?'zh/':'products/')+'#report';
   if (!linksIn(prism).includes(reportLink) || !prism.includes(prefix?'47 秒模拟器演示 · 1.1 预览':'1.1 simulator preview · 47s'))

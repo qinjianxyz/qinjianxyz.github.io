@@ -182,6 +182,18 @@ function modelComparison(l,p) {
   </section>`;
 }
 
+function pantryExample(l, p) {
+  const t=(zh,en)=>pick(l,zh,en);
+  return `<details class="pantry-example" id="prism-pantry">
+    <summary><span>${t("少了哪 8 份？","Where did eight servings go?")}</span><span aria-hidden="true">139 → 131</span></summary>
+    <p>${esc(p.pantry[l])}</p>
+    <dl>${[[t("豌豆","Peas"),"+63"],[t("豆子","Beans"),"−60"],[t("大米","Rice"),"−11"]].map(([k,n])=>`<div><dt>${k}</dt><dd>${n}</dd></div>`).join("")}</dl>
+    <p>${t("豆子和大米合计少了 71 份。你可以拿走这段 Python 和两份样表，自己核算。","Beans and rice were down 71 servings between them. You can check the math yourself with the Python script and both tables.")}</p>
+    <a class="text-link" href="${esc(p.links.pantry[l])}">${t("查看程序、样表和 PDF","Get the code, tables and PDF")} ${arrow}</a>
+    <small>${t("1.1 开发预览，数据为虚构。Mac 上的 iPhone 17 模拟器接收合成语音和键入指令。本地 AI 在模板内选择计算表达式，应用另行核算，测试自动批准修改。","1.1 development preview with fictional data. An iPhone 17 simulator on my Mac received synthetic speech and typed instructions. Local AI chose the calculation in a template. The app checked it independently. Approval was automated.")}</small>
+  </details>`;
+}
+
 function application(l, p) {
   const t=(zh,en)=>pick(l,zh,en);
   const prism=p.id==="prism-duo";
@@ -218,7 +230,7 @@ function application(l, p) {
     <div><p class="eyebrow">${esc(p.eyebrow[l])}</p>
       <h2>${p.name}</h2><p class="app-lead">${lead}</p>${prism?`<p class="prism-offer">${esc(p.offer[l])}</p>`:""}
       <div class="product-links">${links}</div></div>
-    ${prism?`<div class="prism-showcase">${demo}${modelComparison(l,p)}</div>`:demo}
+    ${prism?`<div class="prism-showcase">${demo}${pantryExample(l,p)}${modelComparison(l,p)}</div>`:demo}
     <details class="case-notes" id="${p.id}-tests">
       <summary>${prism?t("模型能力、使用条件与定价","Model, device requirements & pricing"):t("在售功能与研究方向","What’s available and what’s next")}</summary>
       <div class="case-content">${more}</div>

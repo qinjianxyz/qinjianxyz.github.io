@@ -60,6 +60,18 @@ async function verifyPage(page, route, width) {
   await page.screenshot({ path: path.join(output, width + '-' + lang + '-' + label + '.png'), fullPage: true });
   if (label === 'work') {
     const project = page.locator('#prism-duo');
+    const pantry = project.locator('#prism-pantry');
+    const disclosure = pantry.locator('summary');
+    await disclosure.focus();
+    await page.keyboard.press('Enter');
+    assert(await pantry.locator('dl').isVisible());
+    assert.deepEqual(await pantry.locator('dd').allTextContents(), ['+63', '−60', '−11']);
+    assert.equal(await pantry.locator('a').getAttribute('href'),
+      'https://prism-duo-web.pages.dev/' + (lang === 'en' ? '' : 'zh/') + '#pantry');
+    assert(await pantry.evaluate(el => el.scrollWidth <= el.clientWidth + 1));
+    await pantry.screenshot({path:path.join(output,width+'-'+lang+'-pantry.png')});
+    await page.keyboard.press('Enter');
+    assert(await pantry.locator('dl').isHidden());
     const tally = project.locator('[data-sales]');
     const total = tally.locator('output');
     assert.equal(await total.textContent(), '613');
