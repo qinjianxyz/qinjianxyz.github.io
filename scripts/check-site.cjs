@@ -70,13 +70,31 @@ async function verifyPage(page, route, width) {
     assert(await video.isVisible());
     assert(await film.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
     await film.screenshot({path:path.join(output,width+'-'+lang+'-price.png')});
-    if (width === 390) {
+    if (width === 390 || width === 320) {
       await video.evaluate(async el=>{el.muted=true;await el.play()});
       await page.waitForFunction(()=> {
         const v=document.querySelector('#prism-prices video');
         return v.currentTime > 0 && [...v.textTracks].some(track=>track.mode==='showing' && track.cues?.length===12);
       });
       assert(await video.evaluate(el=>el.videoWidth===1920 && el.videoHeight===1080 && el.duration===75));
+      // Keep captions between the wordmark and the right-hand phone recording.
+      await video.evaluate(v => {
+        for (const t of v.textTracks) if (t.mode === 'disabled') t.mode='hidden';
+      });
+      await page.waitForFunction(() => [...document.querySelector('#prism-prices video').textTracks]
+        .every(track => track.cues?.length === 12));
+      const clipped = await video.evaluate(v => {
+        const ctx = document.createElement('canvas').getContext('2d');
+        ctx.font = Math.ceil(v.clientHeight * .05) + 'px Arial';
+        return [...v.textTracks].flatMap(track => [...track.cues].flatMap(cue => {
+          const lines=cue.text.split('\n');
+          const fits = cue.position >= 24 && cue.position + cue.size <= 62 &&
+            cue.line === 2 && !cue.snapToLines && lines.length <= 3 &&
+            lines.every(line => ctx.measureText(line).width <= v.clientWidth * cue.size / 100);
+          return fits ? [] : [track.language + ' ' + cue.id + ' ' + cue.text];
+        }));
+      });
+      assert.deepEqual(clipped, []);
     }
     await film.locator('summary').click();
     await page.waitForFunction(()=>document.querySelector('#prism-prices video').paused);

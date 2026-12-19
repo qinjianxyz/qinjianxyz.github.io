@@ -1,49 +1,72 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:07.000
-Two prints, three clips and a return. Enter the three rows.
+00:00:00.000 --> 00:00:07.000 line:2% position:25%,line-left size:37% align:start
+Enter two prints,
+three clips and
+one return.
 
 2
-00:00:07.000 --> 00:00:13.000
-Adding the prices alone gives 25.59. The quantities matter.
+00:00:07.000 --> 00:00:13.000 line:2% position:25%,line-left size:37% align:start
+The prices add up
+to 25.59. How many
+of each sold?
 
 3
-00:00:13.000 --> 00:00:22.000
-Multiply price by quantity. The return counts as −1. Expect 15.27.
+00:00:13.000 --> 00:00:22.000 line:2% position:25%,line-left size:37% align:start
+Price × quantity.
+Use −1 for a return.
+Expect 15.27.
 
 4
-00:00:22.000 --> 00:00:28.000
-Local AI picks a formula for a Python template.
+00:00:22.000 --> 00:00:28.000 line:2% position:25%,line-left size:37% align:start
+Local AI picks
+a formula for the
+Python template.
 
 5
-00:00:28.000 --> 00:00:34.000
-Check three inputs against a separate calculation. Save and run.
+00:00:28.000 --> 00:00:34.000 line:2% position:25%,line-left size:37% align:start
+Check three totals.
+Save the script
+and run it.
 
 6
-00:00:34.000 --> 00:00:41.000
-Try 12.29 per print in a copy. The original price was 12.30.
+00:00:34.000 --> 00:00:41.000 line:2% position:25%,line-left size:37% align:start
+In a copy, change
+the price per print
+from 12.30 to 12.29.
 
 7
-00:00:41.000 --> 00:00:46.000
-Two prints. Two cents less. The result is 15.25.
+00:00:41.000 --> 00:00:46.000 line:2% position:25%,line-left size:37% align:start
+Two prints cost
+two cents less.
+Total 15.25.
 
 8
-00:00:46.000 --> 00:00:50.000
-Undo and check for 15.27.
+00:00:46.000 --> 00:00:50.000 line:2% position:25%,line-left size:37% align:start
+Undo the edit.
+Back to 15.27.
 
 9
-00:00:50.000 --> 00:00:58.000
-Try one print and five clips in a new table.
+00:00:50.000 --> 00:00:58.000 line:2% position:25%,line-left size:37% align:start
+Try one print and
+five clips in a
+new table.
 
 10
-00:00:58.000 --> 00:01:05.000
-The saved script returns 16.95. That is 1.68 more.
+00:00:58.000 --> 00:01:05.000 line:2% position:25%,line-left size:37% align:start
+The same script
+gives 16.95.
+That’s 1.68 more.
 
 11
-00:01:05.000 --> 00:01:10.000
-Preview the PDF. Include group names only if you want to share them.
+00:01:05.000 --> 00:01:10.000 line:2% position:25%,line-left size:37% align:start
+Preview the PDF.
+Choose whether to
+share group names.
 
 12
-00:01:10.000 --> 00:01:15.000
-Close the preview. The saved project still totals 15.27.
+00:01:10.000 --> 00:01:15.000 line:2% position:25%,line-left size:37% align:start
+Close the preview.
+The saved total
+is still 15.27.
