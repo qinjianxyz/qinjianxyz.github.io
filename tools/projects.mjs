@@ -218,11 +218,12 @@ function quoteExample(l, p) {
           aria-describedby="quote-caption" src="/media/projects/prism-quote.mp4">
           ${[["en","English"],["zh-Hans","简体中文"],["es","Español"]].map(([lang,label])=>`<track kind="captions" src="/media/projects/prism-quote.${lang}.vtt" srclang="${lang}" label="${label}"${lang===(l==="zh"?"zh-Hans":"en")?" default":""}>`).join("")}
         </video>
-        <figcaption id="quote-caption">${t("20 秒英文短片，只有配乐。","20s · Instrumental music only.")}</figcaption>
+        <figcaption id="quote-caption">${t("20 秒网页演示，使用在 Mac 上的 iPhone 17 模拟器中导出的代码。英文画面，只有配乐。","20s · Browser demo using code exported from an iPhone 17 simulator on my Mac. Music only.")}</figcaption>
       </figure>
     </div>
-    <p>${t("改为五小时，报价变成 355 美元。浏览器用刚才那份代码再算了一遍，两项测试仍然通过。","At five hours the quote comes to $355. The same code runs again without another prompt. Both tests still pass.")}</p>
-    <small>${t("Prism Duo 1.1 开发预览。模型在 Mac 上的 iPhone 17 模拟器中运行，测试程序自动批准修改。网页运行导出的 JavaScript，不调用 AI。","Prism Duo 1.1 preview. A local model ran in the iPhone 17 simulator on my Mac. Test software approved the change. The browser runs the exported JavaScript without AI.")}</small>
+    <p>${t("视频里，我只改了工时，报价变成了 355 美元。接着我在 iPhone Duo 上试了另一单包装设计。5 小时，每小时 70 美元，加 30 美元开工费。手机用保存的公式重算，生成了一份 380 美元的报价单。第二单没有再问 AI。","In the video, a fifth hour brings the quote to $355. Then I tried a packaging job on iPhone Duo. Five hours at $70 an hour plus $30 for setup came to $380. The phone checked the saved formula and made a one-page PDF without another AI request.")}</p>
+    <a class="text-link" href="${esc(p.links.quoteSample)}">${t("看真机报价单 · 英文 PDF","Open the $380 quote · PDF")} ${arrow}</a>
+    <small>${t("Prism Duo 1.1 开发预览。包装设计是虚构的示例。真机上的本地 AI 修好了公式，测试程序自动批准修改。网页只运行导出的代码，不调用 AI。","Prism Duo 1.1 preview. For the fictional packaging job, a local model on iPhone Duo fixed the formula and test software approved the change. The browser runs the exported code without AI.")}</small>
   </details>`;
 }
 

@@ -379,7 +379,7 @@ for (const prefix of ['', 'zh/']) {
     if(!prism.includes(term))fail(workPage,'missing receipt information '+term);
   }
   const quote = prism.match(/<details[^>]*id="prism-quote"[^>]*>([\s\S]*?)<\/details>/)?.[1] ?? '';
-  for (const term of ['$260 → $290','/media/projects/prism-quote.mp4','quote-caption',prefix?'355 美元':'$355','1.1','iPhone 17','Mac',prefix?'自动批准':'approved',prefix?'不调用 AI':'without AI']){
+  for (const term of ['$260 → $290','/media/projects/prism-quote.mp4','quote-caption',prefix?'355 美元':'$355',prefix?'380 美元':'$380','1.1','iPhone Duo','packaging-380.pdf',prefix?'自动批准':'approved',prefix?'不调用 AI':'without AI']){
     if(!quote.includes(term))fail(workPage,'missing quote context '+term);
   }
   const prices = '/media/projects/prism-prices.mp4';
