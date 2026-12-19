@@ -118,8 +118,26 @@ async function verifyPage(page, route, width) {
     assert.equal(await quote.locator('a').getAttribute('href'),
       'https://prism-duo-web.pages.dev/examples/quote/?lang=' + lang);
     assert(await quote.evaluate(el => el.scrollWidth <= el.clientWidth + 1));
+    const clip=quote.locator('video');
+    assert(await clip.evaluate(v=>v.preload==='none'&&v.paused&&v.controls&&!v.autoplay&&v.readyState===0));
+    assert.equal(await clip.locator('track[default]').getAttribute('srclang'),lang==='zh'?'zh-Hans':lang);
+    assert.equal(await clip.locator('track').count(),3);
     await quote.screenshot({path:path.join(output,width+'-'+lang+'-quote.png')});
+    if (width===390||width===1440) {
+      await clip.evaluate(async v=>{v.muted=true;await v.play()});
+      await page.waitForFunction(()=>{
+        const v=document.querySelector('#prism-quote video');
+        return v.currentTime>0 && [...v.textTracks].some(t=>t.mode==='showing'&&t.cues?.length===10);
+      });
+      assert(await clip.evaluate(v=>v.duration===20&&v.videoWidth===1080&&v.videoHeight===1920));
+      await clip.evaluate(v=>{for (const track of v.textTracks) if(track.mode==='disabled')track.mode='hidden'});
+      await page.waitForFunction(()=>[...document.querySelector('#prism-quote video').textTracks].every(t=>t.cues?.length===10));
+      const spans=await clip.evaluate(v=>[...v.textTracks].flatMap(t=>[...t.cues].map(c=>[c.startTime,c.endTime])));
+      assert.deepEqual(spans,Array.from({length:30},(_,n)=>[2*(n%10),2*(n%10+1)]));
+      if(width===390) await clip.screenshot({path:path.join(output,lang+'-playing.png')});
+    }
     await quote.locator('summary').press('Enter');
+    await page.waitForFunction(()=>document.querySelector('#prism-quote video').paused);
     assert(await quote.locator('a').isHidden());
     await page.goto(origin + route + '#prism-quote');
     await quote.locator('a').waitFor({state:'visible', timeout:5000});
