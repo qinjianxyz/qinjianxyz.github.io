@@ -60,6 +60,20 @@ async function verifyPage(page, route, width) {
   await page.screenshot({ path: path.join(output, width + '-' + lang + '-' + label + '.png'), fullPage: true });
   if (label === 'work') {
     const project = page.locator('#prism-duo');
+    const results = project.locator('#prism-duo-tests');
+    await results.locator('summary').focus();
+    await page.keyboard.press('Enter');
+    const receipt = results.locator('a[href*="/examples/closeout/"]');
+    assert(await receipt.isVisible());
+    assert.equal(await receipt.getAttribute('href'),
+      'https://prism-duo-web.pages.dev/examples/closeout/?lang=' + (lang === 'en' ? 'en' : 'zh'));
+    const projectFiles = results.locator('a[href$="#closeout"]');
+    assert.equal(await projectFiles.getAttribute('href'),
+      'https://prism-duo-web.pages.dev/' + (lang === 'en' ? 'products/' : 'zh/') + '#closeout');
+    assert((await results.innerText()).includes('89.95'));
+    assert(await results.evaluate(el => el.scrollWidth <= el.clientWidth + 1));
+    await page.keyboard.press('Enter');
+    assert(await receipt.isHidden());
     const pantry = project.locator('#prism-pantry');
     const disclosure = pantry.locator('summary');
     await disclosure.focus();

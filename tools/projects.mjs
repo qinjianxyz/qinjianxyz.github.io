@@ -214,8 +214,11 @@ function application(l, p) {
        <p>${esc(p.contribution[l])}</p><p>${esc(p.decision[l])}</p>
        <p>${t("我在 1.1 开发版里给它加了一个引导式报表。让 AI 选好公式，把下一周的销量放进副本，最后可以单独保存 PDF。录屏来自 iPhone 17 模拟器，自动点击，模型在 Mac 本地运行。","For the 1.1 preview I added a guided report. The AI selects a formula, the app runs it on a copy of the next week’s sales, and you can save just the PDF. I recorded the iPhone 17 simulator with automated taps and a local model on my Mac.")}</p>
        <a class="text-link" href="/media/projects/prism-sales.mp4" download>${t("下载 47 秒演示 · MP4","Download the 47s demo · MP4")} ↓</a>
-       <p>${t("收款单是一个手写示例。卖出 6 张海报，退款 1 张，还有一笔订单未付款。试着把它标成已收款。下载源码后，可以换成自己的价格。","The receipt is a hand-written example. Six posters sold, one refund and another order still unpaid. Mark the order paid, then download the code to set your own prices.")}</p>
+       <h3>${t("一张便宜一美分，少收多少？","A penny off each poster. How much did you lose?")}</h3>
+       <p>${t("卖了六张海报，退回一张，明信片还没收款。我手写了这张网页收款单。打开降价开关，实收应该从 90.00 变成 89.95 美元。你也可以换个退货数量，存下自己的 data.csv。","Six posters sold, one came back and the postcards are still unpaid. I wrote a little receipt you can try here. Take a cent off each poster. You should see $90.00 fall to $89.95. Try another return and save your own data.csv.")}</p>
+       <p>${t("再用 Prism Duo 1.1 开发版导出的 Python 程序复算。程序来自 Mac 上的 iPhone 17 模拟器，本地模型在模板里选择了计算公式，应用核对了三组输入，测试自动确认了保存。网页本身不调用 AI。","Check your numbers with a Python script exported from the Prism Duo 1.1 preview. In the iPhone 17 simulator on my Mac, local AI chose a formula in a template. The app checked three inputs and the test approved the save. The web receipt runs without AI.")}</p>
        <a class="text-link" href="${esc(p.links.receipt[l])}">${t("试试带退款的收款单","Try a receipt with refunds")} ${arrow}</a>
+       <a class="text-link" href="${esc(p.links.receiptCheck[l])}">${t("拿程序复算","Check it with Python")} ${arrow}</a>
        <a class="text-link" href="${esc(p.links.example)}">${t("试试调色板","Try the palette")} ${arrow}</a>
        <h3>${t("手机上实际跑得怎样？","What worked on my phone?")}</h3>
        <p>${esc(p.boundary[l])}</p>

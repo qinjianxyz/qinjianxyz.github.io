@@ -368,11 +368,15 @@ for (const prefix of ['', 'zh/']) {
   const prism = workHTML.match(/<article\b[^>]*id="prism-duo"[^>]*>([\s\S]*?)<\/article>/)?.[1] ?? '';
   const prismBase = 'https://prism-duo-web.pages.dev/';
   for (const href of [prismBase+prefix,prismBase+'products/#afterglow',prismBase+'research/#devices',
+    prismBase+(prefix?'zh/':'products/')+'#closeout',
     prismBase+'research/#context',prismBase+'research/#ability',prismBase+'examples/closeout/?lang='+(prefix?'zh':'en'),
     prismBase+'examples/rally/?lang='+(prefix?'zh':'en')]) {
     if (!linksIn(prism).includes(href)) fail(workPage,'missing Prism Duo link '+href);
   }
   if (!prism.includes('/media/projects/prism-workspace.png') || !prism.includes('Compact') || !prism.includes('Standard')) fail(workPage,'missing Prism Duo capture or model limits');
+  for(const term of ['data.csv','89.95',prefix?'网页本身不调用 AI':'web receipt runs without AI']){
+    if(!prism.includes(term))fail(workPage,'missing receipt information '+term);
+  }
   const recording = '/media/projects/prism-sales.mp4';
   if (!linksIn(prism).includes(recording)) fail(workPage, 'missing development preview movie');
   if (!prefix) {
