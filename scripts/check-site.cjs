@@ -114,9 +114,12 @@ async function verifyPage(page, route, width) {
     assert(await receipt.isHidden());
     const quote = project.locator('#prism-quote');
     await quote.locator('summary').press('Enter');
-    assert(await quote.locator('a').isVisible());
-    assert.equal(await quote.locator('a').getAttribute('href'),
+    assert(await quote.locator('a[href*="?lang="]').isVisible());
+    assert.equal(await quote.locator('a[href*="?lang="]').getAttribute('href'),
       'https://prism-duo-web.pages.dev/examples/quote/?lang=' + lang);
+    const pdf = quote.locator('a[href$=".pdf"]');
+    assert.equal(await pdf.getAttribute('href'),'https://prism-duo-web.pages.dev/examples/quote/packaging-380.pdf');
+    assert(await pdf.isVisible());
     assert(await quote.evaluate(el => el.scrollWidth <= el.clientWidth + 1));
     const clip=quote.locator('video');
     assert(await clip.evaluate(v=>v.preload==='none'&&v.paused&&v.controls&&!v.autoplay&&v.readyState===0));
@@ -138,9 +141,9 @@ async function verifyPage(page, route, width) {
     }
     await quote.locator('summary').press('Enter');
     await page.waitForFunction(()=>document.querySelector('#prism-quote video').paused);
-    assert(await quote.locator('a').isHidden());
+    assert(await quote.locator('a[href*="?lang="]').isHidden());
     await page.goto(origin + route + '#prism-quote');
-    await quote.locator('a').waitFor({state:'visible', timeout:5000});
+    await quote.locator('a[href*="?lang="]').waitFor({state:'visible', timeout:5000});
     assert.equal(await page.locator('.language-link').evaluate(a=>a.hash),'#prism-quote');
     await quote.locator('summary').press('Enter');
     const pantry = project.locator('#prism-pantry');
