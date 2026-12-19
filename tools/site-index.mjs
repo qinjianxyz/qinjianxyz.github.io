@@ -49,7 +49,7 @@ export function siteIndex(l, { articles, projects, artworks, fireInterview, pers
         ["about.html", "Ray Qin · 秦剑", t(l, "投资研究、教育与工程经历", "Investment research, education and engineering"),
           ["hedge fund manager RQS 对冲基金经理 北京 UC San Diego San Domenico"]],
         ["about.html#mission", t(l, "我为什么做这些事", "Why I do this"), t(l,"选择自己生活的自由","The freedom to choose how to live"), ["mission freedom 自由 使命 初衷"]],
-        ["about.html#consulting", t(l, "喝杯咖啡与一对一咨询", "Coffee chats & consulting"), t(l, "交流经历或一起推敲具体问题", "Swap stories or work through a specific question"), ["coffee chat consulting rate pricing fee contact Telegram 咖啡 聊天 咨询 收费 价格 费用 合作 联系"]],
+        ["about.html#consulting", t(l, "喝杯咖啡与一对一咨询", "Coffee chats & consulting"), t(l, "免费交流、合作实验与付费咨询", "Free coffee chats, a joint experiment and paid consulting"), ["coffee chat consulting rate pricing fee contact Telegram engineering review design decision career 咖啡 聊天 咨询 收费 价格 费用 合作 联系 工程 系统设计 职业选择"]],
         ["about.html#personal-ai", personalAgents[l], t(l, "我对不同人的个人 AI 助手协作的兴趣", "My interest in cooperation between people’s personal AI agents"),
           [personalAgents[other], "personal AI agent collaboration cooperation 个人 AI 智能体 助手 协作 合作"]],
       ],

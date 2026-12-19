@@ -99,17 +99,28 @@ function conversations(l, actions) {
   const hourlyUSD = 500;
   const rate = t(l, `每小时 ${hourlyUSD} 美元`, `US$${hourlyUSD} an hour`);
   return `<section id="consulting" class="wrap conversations" aria-labelledby="conversation-title">
-    <h2 id="conversation-title">${t(l, "聊聊吧", "Let’s talk")}</h2>
+    <div class="conversation-intro">
+      <h2 id="conversation-title">${t(l, "聊聊吧", "Let’s talk")}</h2>
+      <p>${t(l,
+        "请只用公开的例子。我不提供投资建议。",
+        "Please use public examples. I don’t offer investment advice."
+      )}</p>
+    </div>
     <div class="conversation-topics">
       <h3>${t(l, "喝杯咖啡", "Over coffee")}</h3>
       <p>${t(l,
-        "如果你好奇我怎么从写代码走到做投资，欢迎约我喝杯咖啡。我也想听听你的故事。聊市场、聊生活，或是聊聊你想要的自由，都好。这样的交流不收费。",
-        "If you’re curious about my path from engineering to investing, let’s grab coffee. I’d love to hear your story, too. We can talk about markets, life or what freedom means to you. I don’t charge for coffee chats."
+        "喝咖啡聊天不收费。聊市场、从工程转到投资，或财务自由后的生活都好。",
+        "I don’t charge for coffee chats. Ask me about markets, my move from engineering to investing or financial freedom."
+      )}</p>
+      <h3>${t(l, "一起做个实验", "A joint experiment")}</h3>
+      <p>${t(l,
+        `读同一张公开报表时，能不能让<a href="${local(l,'work.html')}#contact">各自的 AI 助手</a>找出分歧从哪一行开始？`,
+        `Could <a href="${local(l,'work.html')}#contact">our AI agents</a> trace a disagreement to a single row in a public table?`
       )}</p>
       <h3>${t(l, "一对一咨询", "One-on-one consulting")}</h3>
       <p>${t(l,
-        "有个具体问题想请我帮忙？先发几句话给我。我们可以专门约时间看看系统设计，商量产品第一版做什么，或是一起想想要不要转行。",
-        "If you’d like my help with a specific decision, send me a few lines. We can set aside time to review a system design, decide what to build first or think through a career move."
+        `可以聊系统设计、产品取舍或职业选择。比如，第一版可以先不做哪个功能？`,
+        `We can weigh a system design, product or career decision. What could you cut from a first release?`
       )}</p>
       <p data-nosnippet>${t(l,
         `咨询费为<span>${rate}</span>。约时间前，我们会先确认内容和费用。`,
@@ -117,6 +128,21 @@ function conversations(l, actions) {
       )}</p>
     </div>
     ${actions}
+    <aside id="prism-example" aria-labelledby="test-title">
+      <p class="eyebrow">Prism Duo · ${t(l,"2026 年 12 月 11 日","December 11, 2026")}</p>
+      <h3 id="test-title">${t(l,"一次开发测试，两份文件","One development test, two files")}</h3>
+      <p>${t(l,
+        "在一台联网的 iPhone Duo 上，标准模型在本地运行，测试程序自动批准修改。脚本修正后，换一份文件再跑一次。两份表的合计都算对了，分别为 613 件和 703 件。",
+        "One iPhone Duo was online. The Standard model ran locally and test software approved edits. After a fix, the same script correctly counted 613 units in one file and 703 after we swapped files."
+      )}</p>
+      <p>${t(l,
+        "这次没有测试定时执行、离线可靠性或客户使用效果。公开记录未注明开发版构建号。练习表另行制作，原始测试文件的公开授权不明。",
+        "We didn’t test scheduled runs, offline reliability or customer outcomes. The public notes omit the build number. Practice data is separate. Permission to share the original files is unknown."
+      )}</p>
+      <p class="test-links"><a href="${local(l,'work.html')}#prism-weekly">${t(l,"两次计算","Both runs")}</a>
+        <a href="https://prism-duo-web.pages.dev/research/#results">${t(l,"测试条件（英文）","Test conditions")}</a>
+        <a href="https://prism-duo-web.pages.dev/products/#weekly-units">${t(l,"练习表（英文）","Practice data")}</a></p>
+    </aside>
   </section>`;
 }
 
@@ -132,12 +158,12 @@ function footer(l, path) {
   })[theme] || t(l,"你最近在研究什么？","What are you studying right now?");
   const invitation = ({
     "": t(l,
-      `我想认识对这五个问题有不同判断的投资者，也想和你一起做<a href="${local(l,'about.html')}#mission">让人多一些自由</a>的工具。欢迎发来一份改变了你看法的资料，或聊聊<a href="${local(l,'work.html')}#contact">我们可以一起做的项目</a>。`,
-      `I’d like to meet investors who see a gap in my research and people building tools that <a href="${local(l,'about.html')}#mission">give others more freedom</a>. Send me a source that changed your mind or <a href="${local(l,'work.html')}#contact">a project we could work on together</a>.`
+      `你对哪条判断有不同看法？欢迎发来公开的原表和你的解读。如果你想做一件<a href="${local(l,'about.html')}#mission">让人多一种选择</a>的事，欢迎和我<a href="${local(l,'work.html')}#contact">一起做项目</a>。也可以约我<a href="${local(l,'about.html')}#consulting">喝咖啡或咨询</a>。`,
+      `Which thesis would you challenge? Send me a public table and your reading of it. If you’re building something that <a href="${local(l,'about.html')}#mission">gives people more choice</a>, let’s <a href="${local(l,'work.html')}#contact">work together</a>. You can also reach me for <a href="${local(l,'about.html')}#consulting">coffee or consulting</a>.`
     ),
     work: t(l,
-      `欢迎找我一起做项目，也可以约<a href="${local(l,'about.html')}#consulting">一对一咨询</a>。最近我尤其关注个人 AI 助手之间的协作、软硬件整合和数据可视化。发个例子给我，讲讲谁在用、卡在哪里、你希望有什么改变。`,
-      `I’m open to collaboration and <a href="${local(l,'about.html')}#consulting">one-on-one consulting</a>. I’m especially interested in how personal AI agents work together, how software controls hardware and how to visualize data. Who are you building for? Tell me where they get stuck and what you’d like them to be able to do.`
+      `我想邀请你一起做个实验。让两个 AI 助手读同一张公开表格，再比对引用的行和各自的假设。发来表格链接和你的解读就好。也欢迎聊<a href="#autonomous-vehicle">软硬件协作</a>、<a href="#pulse">数据可视化</a>，或约<a href="${local(l,'about.html')}#consulting">一对一咨询</a>。`,
+      `I’d like to see how two personal AI agents read the same public table. Which rows do they cite? Where do their assumptions differ? Send the link and your reading. I’m also open to <a href="#autonomous-vehicle">hardware projects</a>, <a href="#pulse">data visualization</a> and <a href="${local(l,'about.html')}#consulting">one-on-one consulting</a>.`
     ),
     art: t(l,"可以带着一句诗，来聊聊你读到的画面。","Send me a line of poetry and tell me what you pictured."),
     outlook: t(l,"如果你有另一种解释，欢迎把原始表格或一手资料发给我。","If you read the evidence differently, send me the original table or a source you trust."),
@@ -254,10 +280,16 @@ function home(l) {
       <div class="hero-copy">
         <h1>${en ? 'I’m <em>Ray Qin</em><span>.</span>' : '我是 Ray Qin<span>。</span>'}</h1>
         <p class="hero-role">${t(l, "一名有工程背景的对冲基金经理。", "Hedge fund manager. Engineer by training.")}</p>
-        <p class="hero-intro">${t(l,
-          `我用自己搭建的研究系统 RQS 管理个人资金。从年轻人何时能搬出父母家，到 AI 创造的价值留给谁，我长期追踪这<a href="#outlook">五个问题</a>。我也承接<a href="${local(l,'about.html')}#consulting">咨询项目</a>。`,
-          `I built RQS to guide how I invest my own capital. I’m testing <a href="#outlook">five theses</a> about the world economy, from the cost of moving out to the returns on AI. I also take on <a href="${local(l,'about.html')}#consulting">consulting projects</a>.`
-        )}</p>
+        <div class="hero-intro">
+          <p>${t(l,
+            `我用自己搭建的研究系统 RQS 管理个人资金。我的<a href="#outlook">五个判断</a>从住房谈起。年轻人推迟买房，是因为更晚搬出父母家，还是搬出去后租得更久？`,
+            `I built RQS to guide how I invest my own capital. The first of my <a href="#outlook">five theses</a> starts with housing. When young adults buy later, do they live with their parents longer or spend more years renting?`
+          )}</p>
+          <div class="hero-paths">
+            <a href="${local(l,'work.html')}#ziprecruiter">${t(l,"我在 ZipRecruiter 的工作","My work at ZipRecruiter")}</a>
+            <a href="${local(l,'about.html')}#consulting">${t(l,"约聊或咨询","Coffee & consulting")}</a>
+          </div>
+        </div>
         ${socialActions(l)}
       </div>
       ${board(l)}
@@ -363,7 +395,7 @@ function about(l) {
     )}</p>
     <p>${t(l,"我也珍惜另一种自由。留一个下午陪家人，写几句诗，或是在大家都点头时，再想一想。","I also want the freedom to spend an afternoon with family, write a poem or question an idea everyone else accepts.")}</p>
     <p>${t(l, '我全职做对冲基金管理，偶尔也接<a href="#consulting">一对一咨询</a>。', 'I work full time as a hedge fund manager. I also make time for occasional <a href="#consulting">consulting work</a>.')}</p>
-    <p class="about-position">${t(l, "我用 RQS 研究和管理自己的资金。RQS 不对外募资，不出售访问权限，也不提供投资建议。", "I built RQS to guide how I invest my own capital. I don’t raise outside money, sell access to RQS, or offer investment advice.")}</p>
+    <p class="about-position">${t(l, "我用 RQS 研究和管理自己的资金。我不对外募资，不出售 RQS 的访问权限，也不提供投资建议。", "I built RQS to guide how I invest my own capital. I don’t raise outside money, sell access to RQS, or offer investment advice.")}</p>
 
     <div class="about-links"><a class="text-link" href="${local(l,archivePath)}">${t(l, "我的 RQS 研究", "My RQS research")} →</a>
       <a class="text-link" href="${local(l,'work.html')}#contact">${t(l,"和我合作","Ways to work with me")} →</a></div>

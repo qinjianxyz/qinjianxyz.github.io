@@ -88,6 +88,12 @@ a:hover .article-arrow,a:hover>span[aria-hidden],.home-product:hover h3 span,.th
 .hero-intro {max-width:46ch;margin:20px 0 27px;color:#3f4e4a;font-size:clamp(16px,1.17vw,18px);line-height:1.65;text-wrap:pretty}
 .hero-intro:lang(zh-CN) {max-width:25em;line-height:1.86}
 .hero-intro a {white-space:nowrap}
+.hero-paths,.test-links {display:flex;align-items:baseline;flex-wrap:wrap;gap:0 1.35em}
+.hero-paths {margin-top:10px;font-size:clamp(14px,1.1vw,16px)}
+.hero-paths a,.test-links a {display:inline-flex;align-items:center;min-height:34px}
+.hero-intro:has(.hero-paths) {margin-bottom:17px}
+.conversations a:not(.profile-action,.text-link) {color:var(--green);font-weight:600;text-decoration:underline;text-decoration-color:#7d9585;text-underline-offset:4px}
+.conversations a:not(.profile-action,.text-link):hover {color:var(--accent)}
 .hero-intro a,.app-projects p a,.about-hero p a,.correspondence p a {color:var(--green);font-weight:600;text-decoration:underline;text-decoration-color:#7d9585;text-underline-offset:4px;text-decoration-thickness:1px}
 .hero-intro a:hover,.app-projects p a:hover,.about-hero p a:hover,.correspondence p a:hover {color:var(--accent);text-decoration-color:currentColor}
 .profile-actions {display:flex;gap:13px;flex-wrap:wrap}
@@ -386,6 +392,31 @@ body:has(.image-dialog[open]) {overflow:hidden}
   row-gap:21px;column-gap:9%;padding-block:calc(var(--space) * .83)
 }
 .conversations .profile-actions {align-items:center;align-self:start}
+.conversation-intro p {margin-top:13px;color:var(--muted);max-width:36ch;text-wrap:pretty}
+#prism-example {grid-area:3/1/4/-1;border-top:1px solid #cfd2c4;margin-top:10px;padding-top:24px;
+  display:grid;grid-template-columns:1fr 1.8fr;gap:6px 9%;color:var(--muted);font-size:15px;line-height:1.6}
+#prism-example h3 {font-size:24px;color:var(--ink);text-wrap:pretty}
+#prism-example p:not(.eyebrow) {grid-column:2;max-width:72ch;text-wrap:pretty}
+#prism-example p:nth-of-type(2) {grid-row:1/3}
+#prism-example .eyebrow {align-self:end}
+@media(max-width:1100px){#prism-example {column-gap:5%}}
+@media(max-width:960px){
+  #prism-example {display:block;grid-area:auto}
+  #prism-example h3 {margin-block:9px 12px}
+  #prism-example p+p {margin-top:9px}
+}
+@media(max-width:760px){
+  .conversation-intro p,.conversation-topics p {font-size:15px}
+  .hero-paths {column-gap:16px;margin-top:6px}
+  .conversations .conversation-topics p+h3 {margin-top:18px}
+}
+@media(max-width:380px){
+  #consulting {padding-block:24px;row-gap:15px}
+  .conversations .conversation-topics p {line-height:1.55;margin-top:7px}
+  .conversations .conversation-topics p+h3 {margin-top:15px}
+  .conversation-intro p {margin-top:8px}
+  .conversations .profile-action {padding-inline:13px}
+}
 .conversation-topics {grid-area:1/2/3/3}
 .conversation-topics h3 {font-size:clamp(24px,2vw,29px)}
 .conversation-topics p {max-width:67ch;color:var(--muted);line-height:1.7;margin-top:10px;text-wrap:pretty}
