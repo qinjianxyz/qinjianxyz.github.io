@@ -83,6 +83,10 @@
         "en": "https://prism-duo-web.pages.dev/#pantry",
         "zh": "https://prism-duo-web.pages.dev/zh/#pantry"
       },
+      "receiptCheck": {
+        "en": "https://prism-duo-web.pages.dev/products/#closeout",
+        "zh": "https://prism-duo-web.pages.dev/zh/#closeout"
+      },
       "receipt": {
         "en": "https://prism-duo-web.pages.dev/examples/closeout/?lang=en",
         "zh": "https://prism-duo-web.pages.dev/examples/closeout/?lang=zh"
