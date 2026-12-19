@@ -1,0 +1,49 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.000
+Two prints, three clips and a return. Enter the three rows.
+
+2
+00:00:07.000 --> 00:00:13.000
+Adding the prices alone gives 25.59. The quantities matter.
+
+3
+00:00:13.000 --> 00:00:22.000
+Multiply price by quantity. The return counts as −1. Expect 15.27.
+
+4
+00:00:22.000 --> 00:00:28.000
+Local AI picks a formula for a Python template.
+
+5
+00:00:28.000 --> 00:00:34.000
+Check three inputs against a separate calculation. Save and run.
+
+6
+00:00:34.000 --> 00:00:41.000
+Try 12.29 per print in a copy. The original price was 12.30.
+
+7
+00:00:41.000 --> 00:00:46.000
+Two prints. Two cents less. The result is 15.25.
+
+8
+00:00:46.000 --> 00:00:50.000
+Undo and check for 15.27.
+
+9
+00:00:50.000 --> 00:00:58.000
+Try one print and five clips in a new table.
+
+10
+00:00:58.000 --> 00:01:05.000
+The saved script returns 16.95. That is 1.68 more.
+
+11
+00:01:05.000 --> 00:01:10.000
+Preview the PDF. Include group names only if you want to share them.
+
+12
+00:01:10.000 --> 00:01:15.000
+Close the preview. The saved project still totals 15.27.

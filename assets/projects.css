@@ -233,6 +233,10 @@
 .prism-offer {margin-top:12px;font-size:.94rem;line-height:1.52;text-wrap:pretty}
 
 .prism-showcase {min-width:0}
+#prism-prices video {display:block;height:auto;aspect-ratio:16/9;border-radius:8px;background:#0b0c14}
+#prism-prices figcaption {font-size:14px;color:var(--muted);margin-bottom:14px}
+#prism-prices .product-links {margin-bottom:10px}
+#prism-prices+.pantry-example {margin-top:0;border-top:none}
 .prism-model {margin-top:22px;padding-top:20px;border-top:1px solid var(--line);min-width:0}
 .prism-model h3 {font:450 clamp(24px,2vw,31px)/1.15 var(--serif);letter-spacing:-.03em}
 .prism-model p {font-size:15px;line-height:1.6;color:var(--muted);text-wrap:pretty;margin-top:10px}

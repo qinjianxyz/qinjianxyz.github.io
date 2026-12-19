@@ -51,3 +51,20 @@ for (const group of document.querySelectorAll(".project-views")) {
   reveal();
   window.addEventListener("hashchange", reveal);
 }
+
+// A direct link opens the player. Playback always needs a user gesture.
+const prices = document.getElementById("prism-prices");
+if (prices) {
+  const showFilm = () => {
+    if (location.hash !== "#prism-prices") return;
+    prices.open = true;
+    prices.scrollIntoView({block:"start"});
+    const language = document.querySelector(".language-link");
+    if (language) language.hash = location.hash;
+  };
+  prices.addEventListener("toggle", () => {
+    if (!prices.open) prices.querySelector("video")?.pause();
+  });
+  showFilm();
+  window.addEventListener("hashchange", showFilm);
+}

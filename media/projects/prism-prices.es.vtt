@@ -1,0 +1,49 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.000
+Dos láminas, tres pinzas y una devolución. Introduce las tres filas.
+
+2
+00:00:07.000 --> 00:00:13.000
+Los precios suman 25.59. Faltan las cantidades.
+
+3
+00:00:13.000 --> 00:00:22.000
+Multiplica el precio por la cantidad. La devolución cuenta como −1. El total esperado es 15.27.
+
+4
+00:00:22.000 --> 00:00:28.000
+La IA local elige una fórmula para una plantilla de Python.
+
+5
+00:00:28.000 --> 00:00:34.000
+Compara tres resultados con un cálculo independiente. Guarda y ejecuta.
+
+6
+00:00:34.000 --> 00:00:41.000
+Prueba un precio de 12.29 en una copia. Antes era de 12.30.
+
+7
+00:00:41.000 --> 00:00:46.000
+Dos láminas. Dos centavos menos. El total es 15.25.
+
+8
+00:00:46.000 --> 00:00:50.000
+Deshaz el cambio. El total vuelve a 15.27.
+
+9
+00:00:50.000 --> 00:00:58.000
+Prueba una lámina y cinco pinzas en otra tabla.
+
+10
+00:00:58.000 --> 00:01:05.000
+El mismo programa devuelve 16.95. Son 1.68 más.
+
+11
+00:01:05.000 --> 00:01:10.000
+Revisa el PDF. Incluye los nombres de los grupos solo si quieres compartirlos.
+
+12
+00:01:10.000 --> 00:01:15.000
+Cierra la vista previa. El proyecto sigue dando 15.27.

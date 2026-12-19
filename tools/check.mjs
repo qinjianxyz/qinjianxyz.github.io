@@ -377,10 +377,14 @@ for (const prefix of ['', 'zh/']) {
   for(const term of ['data.csv','89.95',prefix?'网页本身不调用 AI':'web receipt runs without AI']){
     if(!prism.includes(term))fail(workPage,'missing receipt information '+term);
   }
+  const prices = '/media/projects/prism-prices.mp4';
+  if(!linksIn(prism).includes(prices) || !prism.includes('id="prism-prices"') || !prism.includes('15.25') ||
+      !prism.includes('16.95') || !prism.includes('1.68')) fail(workPage,'missing simulator price example');
   const recording = '/media/projects/prism-sales.mp4';
   if (!linksIn(prism).includes(recording)) fail(workPage, 'missing development preview movie');
   if (!prefix) {
     for (const [name, hash] of [
+      [prices,'4f5b90737cf46574afb7cd31bbd3afe9dc2f6b2550b2f7268e6395c12788746b'],
       [recording,'a1ed602bc92698100a0a150abafae2ca34e1160ec3d362a7a9b7905ee2d2ef7b'],
       ['/media/projects/crystal.mp4','921b67f57fb588c303384e0cdaf7875805f92bacb01e99288060d1c198522077'],
     ]) {

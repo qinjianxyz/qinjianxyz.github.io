@@ -182,6 +182,27 @@ function modelComparison(l,p) {
   </section>`;
 }
 
+function priceFilm(l, p) {
+  const t=(zh,en)=>pick(l,zh,en);
+  const tracks=[["en","English"],["zh-Hans","简体中文"],["es","Español"]];
+  return `<details class="pantry-example" id="prism-prices">
+    <summary><span>${t("单价改一分，结果会变多少？","What changes when a price drops by 1¢?")}</span><span aria-hidden="true">${t("75 秒","75s")}</span></summary>
+    <figure>
+      <video controls playsinline preload="none" width="1920" height="1080" poster="/media/projects/prism-prices.jpg"
+        aria-label="${t("Prism Duo 1.1 开发预览，调整单价后复用 Python 程序","Prism Duo 1.1 preview. Change a price and reuse a Python script.")}"
+        aria-describedby="price-film-caption" src="/media/projects/prism-prices.mp4">
+        ${tracks.map(([lang,label])=>`<track kind="captions" srclang="${lang}" label="${label}" src="/media/projects/prism-prices.${lang}.vtt"${lang===t("zh-Hans","en")?" default":""}>`).join("")}
+      </video>
+      <figcaption id="price-film-caption">${t("1.1 开发预览。iPhone 17 模拟器连续录屏，自动点击，模型在 Mac 本地运行。标题和音乐为后期添加。","1.1 development preview. Continuous iPhone 17 simulator recording with automated taps and a local model on my Mac. Titles and music added.")}</figcaption>
+    </figure>
+    <p>${t("两张版画，单价各减一分。总额从 15.27 变成 15.25。撤销这次调整，换一组订单，同一个程序算出 16.95。你能在 PDF 里看到多出来的 1.68 是怎么来的。","Two prints at a cent less each bring the total from 15.27 to 15.25. Undo the edit, swap in new orders and the same script returns 16.95. The PDF shows where the extra 1.68 came from.")}</p>
+    <div class="product-links">
+      <a class="text-link" href="/media/projects/prism-prices.mp4" download>${t("下载视频","Download MP4")} ↓</a>
+      <a class="text-link" href="${esc(p.links.receiptCheck[l])}">${t("试算另一张账单","Try a different receipt")} ${arrow}</a>
+    </div>
+  </details>`;
+}
+
 function pantryExample(l, p) {
   const t=(zh,en)=>pick(l,zh,en);
   return `<details class="pantry-example" id="prism-pantry">
@@ -233,7 +254,7 @@ function application(l, p) {
     <div><p class="eyebrow">${esc(p.eyebrow[l])}</p>
       <h2>${p.name}</h2><p class="app-lead">${lead}</p>${prism?`<p class="prism-offer">${esc(p.offer[l])}</p>`:""}
       <div class="product-links">${links}</div></div>
-    ${prism?`<div class="prism-showcase">${demo}${pantryExample(l,p)}${modelComparison(l,p)}</div>`:demo}
+    ${prism?`<div class="prism-showcase">${demo}${priceFilm(l,p)}${pantryExample(l,p)}${modelComparison(l,p)}</div>`:demo}
     <details class="case-notes" id="${p.id}-tests">
       <summary>${prism?t("模型能力、使用条件与定价","Model, device requirements & pricing"):t("在售功能与研究方向","What’s available and what’s next")}</summary>
       <div class="case-content">${more}</div>
