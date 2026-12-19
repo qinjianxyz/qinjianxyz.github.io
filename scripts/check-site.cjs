@@ -98,6 +98,12 @@ async function verifyPage(page, route, width) {
     }
     await film.locator('summary').click();
     await page.waitForFunction(()=>document.querySelector('#prism-prices video').paused);
+    const comparison = project.locator('.prism-model');
+    const labels = comparison.locator('a[href$="#labels"]');
+    assert.equal(await labels.getAttribute('href'),'https://prism-duo-web.pages.dev/research/#labels');
+    assert(await comparison.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+    await labels.click({trial:true});
+    if(width===390||width===1440)await comparison.screenshot({path:path.join(output,width+'-'+lang+'-comparison.png')});
     const results = project.locator('#prism-duo-tests');
     await results.locator('summary').focus();
     await page.keyboard.press('Enter');

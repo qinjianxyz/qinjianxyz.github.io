@@ -369,7 +369,7 @@ for (const prefix of ['', 'zh/']) {
   const prismBase = 'https://prism-duo-web.pages.dev/';
   for (const href of [prismBase+prefix,prismBase+'products/#afterglow',prismBase+'research/#devices',
     prismBase+(prefix?'zh/':'products/')+'#closeout',
-    prismBase+'research/#context',prismBase+'research/#ability',prismBase+'examples/closeout/?lang='+(prefix?'zh':'en'),
+    prismBase+'research/#context',prismBase+'research/#ability',prismBase+'research/#labels',prismBase+'examples/closeout/?lang='+(prefix?'zh':'en'),
     prismBase+'examples/quote/?lang='+(prefix?'zh':'en'),
     prismBase+'examples/rally/?lang='+(prefix?'zh':'en')]) {
     if (!linksIn(prism).includes(href)) fail(workPage,'missing Prism Duo link '+href);
@@ -377,6 +377,9 @@ for (const prefix of ['', 'zh/']) {
   if (!prism.includes('/media/projects/prism-workspace.png') || !prism.includes('Compact') || !prism.includes('Standard')) fail(workPage,'missing Prism Duo capture or model limits');
   for(const term of ['data.csv','89.95',prefix?'网页本身不调用 AI':'web receipt runs without AI']){
     if(!prism.includes(term))fail(workPage,'missing receipt information '+term);
+  }
+  for(const term of ['70',prefix?'11 公斤':'11 kg',prefix?'12 月 18 日':'December 18',prefix?'锁屏':'locked',prefix?'新版开发包':'newer development build']){
+    if(!prism.includes(term))fail(workPage,'missing shipping example or dated phone results');
   }
   const quote = prism.match(/<details[^>]*id="prism-quote"[^>]*>([\s\S]*?)<\/details>/)?.[1] ?? '';
   for (const term of ['$260 → $290','/media/projects/prism-quote.mp4','quote-caption',prefix?'355 美元':'$355',prefix?'380 美元':'$380','1.1','iPhone Duo','packaging-380.pdf',prefix?'自动批准':'approved',prefix?'不调用 AI':'without AI']){

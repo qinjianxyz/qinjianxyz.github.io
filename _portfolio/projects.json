@@ -42,9 +42,13 @@
       "zh": "普通 iPhone 可以切换面板。展开 Duo，左边是助手，右边是文件和运行结果。半折放上桌，折痕处的水晶会随语音互动。模型依赖可用内存，建议至少 8 GB。即使 AI 加载不了，依然可以编辑、运行和导出文件。",
       "en": "On an iPhone, you can switch panes. On an open Duo, the agent sits beside your files and results. Fold it on a desk for a voice interface with a crystal at the hinge. I recommend at least 8 GB of memory for AI. Editing, running and exporting still work if the model can’t load."
     },
+    "dispatch": {
+      "zh": "假设仓库换了规则，11 公斤的包裹要从 2 号装卸口改去 3 号。手机里的 AI 能改好草稿，又保留原版吗？重新打开项目，两版代码都在。两档模型各跑了一次自动测试，每版都检查了 70 组重量和箱数。你可以在网页上用八笔示例订单试试。",
+      "en": "In a test shop, an 11 kg parcel needs to move from bay 2 to bay 3. Could the AI on my iPhone change its draft without losing the original? After reopening the project, I could compare both versions. An automated test tried 70 combinations of weight and box count per version with each model. See what changes for eight sample orders in your browser."
+    },
     "boundary": {
-      "zh": "同一台 Duo 上，Standard 用约 40 亿参数的模型，三轮分别完成 20 道已知任务中的 20 道。实验性的 Compact 用约 8 亿参数，每轮完成 7 道。测试自动批准编辑，另用独立检查验证结果。这组数据反映整套应用在这些任务上的表现，不能推算通用模型的智力排名。",
-      "en": "I gave both models the same 20 known tasks three times on one Duo. Standard, with about 4 billion parameters, finished 20 each round. Experimental Compact, with about 800 million, finished seven. The harness approved edits and separate checks verified the results. These results measure the whole app on a fixed set of tasks. New projects can be harder."
+      "zh": "12 月 12 日，我在一台 Duo 上用 20 道已知任务测了三轮，Standard 每轮通过 20 道，Compact 每轮通过 7 道。12 月 18 日用新版开发包复测，Compact 三轮都通过了 20 道。Standard 复测时手机锁屏，整组结果未计入。测试自动批准修改，再独立检查保存的文件。这衡量的是整套应用的表现。内存更小的真机还要单独测。",
+      "en": "On December 12, I ran 20 familiar tasks three times on one Duo. Standard passed all 20 each time and Compact passed seven. On December 18, a newer development build passed all 20 in each round with Compact. The phone locked during the Standard retest, so I excluded it. Approvals were automated and a separate test checked the saved work. These runs measure the whole app. I still need to test Compact on a lower-memory phone."
     },
     "image": {
       "src": "/media/projects/prism-workspace.png",
@@ -74,6 +78,7 @@
         "zh": "https://prism-duo-web.pages.dev/zh/"
       },
       "research": "https://prism-duo-web.pages.dev/research/#devices",
+      "dispatch": "https://prism-duo-web.pages.dev/research/#labels",
       "example": "https://prism-duo-web.pages.dev/products/#afterglow",
       "report": {
         "en": "https://prism-duo-web.pages.dev/products/#report",
