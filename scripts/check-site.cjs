@@ -112,6 +112,19 @@ async function verifyPage(page, route, width) {
     assert(await results.evaluate(el => el.scrollWidth <= el.clientWidth + 1));
     await page.keyboard.press('Enter');
     assert(await receipt.isHidden());
+    const quote = project.locator('#prism-quote');
+    await quote.locator('summary').press('Enter');
+    assert(await quote.locator('a').isVisible());
+    assert.equal(await quote.locator('a').getAttribute('href'),
+      'https://prism-duo-web.pages.dev/examples/quote/?lang=' + lang);
+    assert(await quote.evaluate(el => el.scrollWidth <= el.clientWidth + 1));
+    await quote.screenshot({path:path.join(output,width+'-'+lang+'-quote.png')});
+    await quote.locator('summary').press('Enter');
+    assert(await quote.locator('a').isHidden());
+    await page.goto(origin + route + '#prism-quote');
+    await quote.locator('a').waitFor({state:'visible', timeout:5000});
+    assert.equal(await page.locator('.language-link').evaluate(a=>a.hash),'#prism-quote');
+    await quote.locator('summary').press('Enter');
     const pantry = project.locator('#prism-pantry');
     const disclosure = pantry.locator('summary');
     await disclosure.focus();

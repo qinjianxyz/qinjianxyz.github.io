@@ -52,19 +52,23 @@ for (const group of document.querySelectorAll(".project-views")) {
   window.addEventListener("hashchange", reveal);
 }
 
-// A direct link opens the player. Playback always needs a user gesture.
-const prices = document.getElementById("prism-prices");
-if (prices) {
-  const showFilm = () => {
-    if (location.hash !== "#prism-prices") return;
-    prices.open = true;
-    prices.scrollIntoView({block:"start"});
+// Shared links open the example in either language. Playback needs a gesture.
+const examples = document.querySelectorAll("#prism-duo details[id]");
+if (examples.length) {
+  const revealExample = () => {
+    const target = [...examples].find(el => "#" + el.id === location.hash);
+    if (!target) return;
+    target.open = true;
+    target.scrollIntoView({block:"start"});
     const language = document.querySelector(".language-link");
     if (language) language.hash = location.hash;
   };
-  prices.addEventListener("toggle", () => {
-    if (!prices.open) prices.querySelector("video")?.pause();
-  });
-  showFilm();
-  window.addEventListener("hashchange", showFilm);
+  for (const example of examples) {
+    const video = example.querySelector("video");
+    if (video) example.addEventListener("toggle", () => {
+      if (!example.open) video.pause();
+    });
+  }
+  revealExample();
+  window.addEventListener("hashchange", revealExample);
 }
