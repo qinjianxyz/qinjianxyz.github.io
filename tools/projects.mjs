@@ -203,6 +203,16 @@ function priceFilm(l, p) {
   </details>`;
 }
 
+function quoteExample(l, p) {
+  const t=(zh,en)=>pick(l,zh,en);
+  return `<details class="pantry-example" id="prism-quote">
+    <summary><span>${t("这份报价漏了 30 美元","The missing $30")}</span><span aria-hidden="true">$260 → $290</span></summary>
+    <p>${esc(p.quote[l])}</p>
+    <a class="text-link" href="${esc(p.links.quote[l])}">${t("改工时、撤销修复、带走代码","Try the fix and keep the code")} ${arrow}</a>
+    <small>${t("Prism Duo 1.1 开发预览。模型在 Mac 上的 iPhone 17 模拟器中运行，测试程序自动批准修改。网页运行导出的 JavaScript，不调用 AI。","Prism Duo 1.1 preview. A local model ran in the iPhone 17 simulator on my Mac. Test software approved the change. The browser runs the exported JavaScript without AI.")}</small>
+  </details>`;
+}
+
 function pantryExample(l, p) {
   const t=(zh,en)=>pick(l,zh,en);
   return `<details class="pantry-example" id="prism-pantry">
@@ -254,7 +264,7 @@ function application(l, p) {
     <div><p class="eyebrow">${esc(p.eyebrow[l])}</p>
       <h2>${p.name}</h2><p class="app-lead">${lead}</p>${prism?`<p class="prism-offer">${esc(p.offer[l])}</p>`:""}
       <div class="product-links">${links}</div></div>
-    ${prism?`<div class="prism-showcase">${demo}${priceFilm(l,p)}${pantryExample(l,p)}${modelComparison(l,p)}</div>`:demo}
+    ${prism?`<div class="prism-showcase">${demo}${priceFilm(l,p)}${quoteExample(l,p)}${pantryExample(l,p)}${modelComparison(l,p)}</div>`:demo}
     <details class="case-notes" id="${p.id}-tests">
       <summary>${prism?t("模型能力、使用条件与定价","Model, device requirements & pricing"):t("在售功能与研究方向","What’s available and what’s next")}</summary>
       <div class="case-content">${more}</div>

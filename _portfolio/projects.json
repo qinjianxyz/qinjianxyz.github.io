@@ -22,6 +22,10 @@
       "zh": "我想知道，跟手机说一次需求，能不能把每周的重复工作交给它？我让 iPhone 上的 AI 写个程序统计销量。第一版缺少一个模块，它读了报错，换了种写法。换张新表，同一个程序照样能算。",
       "en": "I built Prism Duo for jobs I’d rather explain once. I asked the AI on my iPhone to add up a week of sales. Its first script needed a missing module. It read the error, rewrote the script and got the right total on a second file, too."
     },
+    "quote": {
+      "zh": "设计师做了四个小时，每小时 65 美元。计算器给出 260 美元，乘法没错，却忘了算一次性的开工费。我让 Prism Duo 修改一份副本，保留原来的两项测试。换成五小时试试，开工费还是只收一次。",
+      "en": "Four hours of design work at $65 an hour comes to $260. The math is right, but the calculator forgot the setup fee. I asked Prism Duo to fix a copy and keep both original tests. Try five hours. The fee should still appear just once."
+    },
     "pantry": {
       "zh": "如果你在食物银行帮忙，光知道这周收到了 131 份还不够。我想知道，为什么豌豆多了 63 份，总数反而比上次少了 8 份？",
       "en": "Imagine you volunteer at a food pantry. This week you can give out 131 servings. You got 63 extra servings of peas. How did you end up eight servings short of last week?"
@@ -78,6 +82,10 @@
       "practice": {
         "zh": "https://prism-duo-web.pages.dev/zh/#weekly-units",
         "en": "https://prism-duo-web.pages.dev/products/#weekly-units"
+      },
+      "quote": {
+        "zh": "https://prism-duo-web.pages.dev/examples/quote/?lang=zh",
+        "en": "https://prism-duo-web.pages.dev/examples/quote/?lang=en"
       },
       "pantry": {
         "en": "https://prism-duo-web.pages.dev/#pantry",
