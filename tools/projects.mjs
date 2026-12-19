@@ -171,6 +171,9 @@ function modelComparison(l,p) {
   const t=(zh,en)=>pick(l,zh,en);
   return `<section class="prism-model">
     <h3>${t("手机里的 AI 有多聪明？","How capable is the AI?")}</h3>
+    <p>${esc(p.dispatch[l])}</p>
+    <div class="product-links"><a class="text-link" href="${esc(p.links.dispatch)}">${t("找出要重印的四张标签（英文）","Find the four labels to reprint")} ${arrow}</a></div>
+    <h3>${t("小模型和大模型怎么比？","How do the models compare?")}</h3>
     <p>${esc(p.study.comparison[l])}</p>
     <table>
       <caption>${t("原版模型公开成绩","Published model scores")}</caption>

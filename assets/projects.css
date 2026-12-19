@@ -241,6 +241,7 @@
 .prism-story figcaption {font-size:14px;color:var(--muted);margin-bottom:14px}
 #prism-prices .product-links {margin-bottom:10px}
 .prism-model {margin-top:22px;padding-top:20px;border-top:1px solid var(--line);min-width:0;
+  .product-links + h3 {margin-top:24px;padding-top:22px;border-top:1px solid var(--line)}
   h3 {font:450 clamp(24px,2vw,31px)/1.15 var(--serif);letter-spacing:-.03em}
   p {font-size:15px;line-height:1.6;color:var(--muted);text-wrap:pretty;margin-top:10px}
   table {width:100%;margin-top:14px;border-collapse:collapse;font-variant-numeric:tabular-nums}
