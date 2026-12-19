@@ -185,7 +185,7 @@ function modelComparison(l,p) {
 function priceFilm(l, p) {
   const t=(zh,en)=>pick(l,zh,en);
   const tracks=[["en","English"],["zh-Hans","简体中文"],["es","Español"]];
-  return `<details class="pantry-example" id="prism-prices">
+  return `<details class="prism-story" id="prism-prices">
     <summary><span>${t("单价改一分，结果会变多少？","What changes when a price drops by 1¢?")}</span><span aria-hidden="true">${t("75 秒","75s")}</span></summary>
     <figure>
       <video controls playsinline preload="none" width="1920" height="1080" poster="/media/projects/prism-prices.jpg"
@@ -205,17 +205,30 @@ function priceFilm(l, p) {
 
 function quoteExample(l, p) {
   const t=(zh,en)=>pick(l,zh,en);
-  return `<details class="pantry-example" id="prism-quote">
+  return `<details class="prism-story" id="prism-quote">
     <summary><span>${t("这份报价漏了 30 美元","The missing $30")}</span><span aria-hidden="true">$260 → $290</span></summary>
-    <p>${esc(p.quote[l])}</p>
-    <a class="text-link" href="${esc(p.links.quote[l])}">${t("改工时、撤销修复、带走代码","Try the fix and keep the code")} ${arrow}</a>
+    <div class="quote-film">
+      <div>
+        <p>${esc(p.quote[l])}</p>
+        <a class="text-link" href="${esc(p.links.quote[l])}">${t("试算报价，下载代码","Try it and keep the code")} ${arrow}</a>
+      </div>
+      <figure>
+        <video controls playsinline preload="none" width="1080" height="1920" poster="/media/projects/prism-quote.jpg"
+          aria-label="${t("少算了 30 美元，英文网页示例","The missing $30, a browser demonstration")}"
+          aria-describedby="quote-caption" src="/media/projects/prism-quote.mp4">
+          ${[["en","English"],["zh-Hans","简体中文"],["es","Español"]].map(([lang,label])=>`<track kind="captions" src="/media/projects/prism-quote.${lang}.vtt" srclang="${lang}" label="${label}"${lang===(l==="zh"?"zh-Hans":"en")?" default":""}>`).join("")}
+        </video>
+        <figcaption id="quote-caption">${t("20 秒英文短片，只有配乐。","20s · Instrumental music only.")}</figcaption>
+      </figure>
+    </div>
+    <p>${t("改为五小时，报价变成 355 美元。浏览器用刚才那份代码再算了一遍，两项测试仍然通过。","At five hours the quote comes to $355. The same code runs again without another prompt. Both tests still pass.")}</p>
     <small>${t("Prism Duo 1.1 开发预览。模型在 Mac 上的 iPhone 17 模拟器中运行，测试程序自动批准修改。网页运行导出的 JavaScript，不调用 AI。","Prism Duo 1.1 preview. A local model ran in the iPhone 17 simulator on my Mac. Test software approved the change. The browser runs the exported JavaScript without AI.")}</small>
   </details>`;
 }
 
 function pantryExample(l, p) {
   const t=(zh,en)=>pick(l,zh,en);
-  return `<details class="pantry-example" id="prism-pantry">
+  return `<details class="prism-story" id="prism-pantry">
     <summary><span>${t("少了哪 8 份？","Where did eight servings go?")}</span><span aria-hidden="true">139 → 131</span></summary>
     <p>${esc(p.pantry[l])}</p>
     <dl>${[[t("豌豆","Peas"),"+63"],[t("豆子","Beans"),"−60"],[t("大米","Rice"),"−11"]].map(([k,n])=>`<div><dt>${k}</dt><dd>${n}</dd></div>`).join("")}</dl>
