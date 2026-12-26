@@ -9,6 +9,7 @@ export function siteIndex(l, { articles, projects, artworks, fireInterview, pers
     {
       title: t(l, "RQS 研究", "RQS research"), path: archivePath,
       entries: [
+        [archivePath + "#method", t(l, "我怎样找错误的价格", "How I look for a wrong price"), t(l, "四个问题，和到目前为止的检验结果", "Four questions, and what the tests show so far"), ["RQS valuation mispricing market track record 估值 错误定价 市场 检验"]],
         ...topics.map(topic => [
           archivePath + "#" + topic.id, topic[l].headline, topic[l].question,
           [topic[l].name, topic[l].homeReading, topic[other].name, topic[other].question, topic[other].homeReading],
@@ -28,6 +29,8 @@ export function siteIndex(l, { articles, projects, artworks, fireInterview, pers
     {
       title: t(l, "工程经历与项目", "Engineering projects"), path: "work.html",
       entries: [
+        ["work.html#rqs", "RQS", t(l, "我自己使用的 Mac 研究系统", "The Mac research system I use to invest"), ["research system Mac valuation 研究系统 估值 投资"]],
+        ["work.html#taoyuan-mandarin", "Taoyuan Mandarin", t(l, "写给英语母语者的中文课 · 研发中", "A Mandarin course for English speakers · In development"), ["世外桃源 中文 汉语 学习 learn Chinese Mandarin iPhone"]],
         ...["autonomous-vehicle","ziprecruiter","prism-duo","lens-duo","life-garden","pulse","enterprise-os"].map(id => {
           if (id === "ziprecruiter") return ["work.html#ziprecruiter", "ZipRecruiter", t(l, "高级软件工程师 · 登录、推荐与 AI 开发", "Senior Software Engineer · Sign-in, recommendations & AI"),
             ["职业经历 高级软件工程师 认证 推荐 检索 求职 authentication recommendation retrieval Cursor React Next.js gRPC Go senior software engineer"]];

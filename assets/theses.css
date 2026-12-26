@@ -89,3 +89,21 @@
   details.thesis-detail::details-content {content-visibility:visible}
   .research-tools button,.research-actions {display:none}
 }
+
+.topic-index>span {white-space:nowrap}
+.rqs-method {padding-block:10px 56px}
+.rqs-method h2,.rqs-record h2 {font:450 clamp(26px,2.4vw,34px)/1.15 var(--serif);letter-spacing:-.02em}
+.rqs-method ol {list-style:none;padding:0;margin:26px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:28px 3.2%}
+.rqs-method li {border-top:1px solid #7e8a7f;padding-top:16px}
+.rqs-method h3 {font:450 21px/1.25 var(--serif);margin-bottom:8px}
+.rqs-method li p,.rqs-record dd,.record-note {font:400 15px/1.6 var(--sans);color:var(--muted)}
+.rqs-method h2:lang(zh-CN),.rqs-record h2:lang(zh-CN),.rqs-method h3:lang(zh-CN) {font-weight:600;letter-spacing:0}
+.method-rule {border-inline-start:2px solid var(--accent);padding-left:16px;max-width:62ch}
+.rqs-record {display:grid;grid-template-columns:1fr 2fr;gap:28px 5%;padding-block:56px var(--space);border-top:1px solid var(--line)}
+.record-lead {font:450 22px/1.35 var(--serif);color:var(--accent)}
+.rqs-record dl>div {display:grid;grid-template-columns:1fr 1.4fr;gap:6px 24px;padding:16px 0;border-bottom:1px solid var(--line)}
+.rqs-record dt {font-weight:600}
+.rqs-record dd {margin:0}
+.record-note {margin-top:16px}
+@media (max-width:900px) {.rqs-method ol {grid-template-columns:1fr 1fr}.rqs-record {grid-template-columns:1fr}}
+@media (max-width:560px) {.rqs-method ol,.rqs-record dl>div {grid-template-columns:1fr}}

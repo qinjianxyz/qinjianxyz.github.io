@@ -261,18 +261,18 @@ function appIntro(l) {
   const prismLink = `<a href="${project('prism-duo')}">Prism Duo</a>`;
   const lensLink = `<a href="${project(lens.id)}">Lens Duo</a>`;
   const labLink = `<a href="${esc(lens.links.site[l])}lab/">${t(l, "AI 实验室", "AI Lab")}</a>`;
-  const prism = t(l,
-    `我创办了 ${prismLink}，想让 iPhone 上的 AI 帮人做出能反复使用的工具。比如每周汇总销量，第一次让它写好脚本，以后换数据就行。模型和代码都在设备上运行，不用云盘，也不按次收费。`,
-    `I founded ${prismLink} to see how much useful work AI can do on an iPhone. Give it a recurring job, like adding up weekly sales. It can write a little program you can check, change and run again offline. You keep the code and pay no per-use fees.`
+  const taoyuan = `<a href="${project('taoyuan-mandarin')}">Taoyuan Mandarin</a>`;
+  const now = t(l,
+    `现在，我的工程时间放在两件事上。一件是 RQS，另一件是 ${taoyuan}，写给英语母语者的中文课。中文是我的母语，很多我觉得理所当然的地方，很少有人对初学者讲清楚。`,
+    `My engineering time now goes to two things. One is RQS. The other is ${taoyuan}, a Mandarin course for English speakers. Mandarin is my first language, and much of what I take for granted is rarely explained to a beginner.`
   );
-  const comparison = t(l,
-    `我做 ${lensLink}，是想让私人照片和视频从选片到导出都留在自己的设备上。我还在${labLink}里试一件事。能不能只说一句话，让本地模型把一朵花变蓝，旁边那朵一丝不动？`,
-    `I’m building ${lensLink} so I can edit personal photos and videos on my own device. In the ${labLink} I’m testing how far I can take that idea. Can I ask a model to change the color of one flower and trust it to leave the one beside it alone?`
+  const earlier = t(l,
+    `之前我做了 ${prismLink}，让 iPhone 上的 AI 写出能反复使用的小工具，还做了 ${lensLink}，让照片和视频留在自己的设备上编辑。${labLink}里保留着当时的本地 AI 实验。`,
+    `Before that I made ${prismLink}, which lets the AI on an iPhone write small tools you can reuse, and ${lensLink}, for editing photos and videos on your own device. The ${labLink} keeps the local AI experiments from that work.`
   );
-  return `<div class="app-projects"><p>${prism}</p><p>${comparison}</p></div>`;
+  return `<div class="app-projects"><p>${now}</p><p>${earlier}</p></div>`;
 }
 function home(l) {
-  const lens = projects.find(p => p.id === "lens-duo");
   const en = l === "en";
   return `<section class="hero">
     <img class="landscape" src="/media/education/ridge.webp" data-fallback="/media/education/mist-small.webp" width="1942" height="809" alt="" fetchpriority="high">
@@ -282,10 +282,11 @@ function home(l) {
         <p class="hero-role">${t(l, "一名有工程背景的对冲基金经理。", "Hedge fund manager. Engineer by training.")}</p>
         <div class="hero-intro">
           <p>${t(l,
-            `我用自己搭建的研究系统 RQS 管理个人资金。我的<a href="#outlook">五个判断</a>从住房谈起。年轻人推迟买房，是因为更晚搬出父母家，还是搬出去后租得更久？`,
-            `I built RQS to guide how I invest my own capital. The first of my <a href="#outlook">five theses</a> starts with housing. When young adults buy later, do they live with their parents longer or spend more years renting?`
+            `价格是全世界一起给出的估值。我寻找它出错的地方，再弄清人们为什么会错。为了用自己的钱投资，我搭建了研究系统 RQS，目前在检验<a href="#outlook">五个判断</a>。`,
+            `A price is the whole world’s estimate of what something is worth. I look for places where that estimate is wrong, and for the reason people got it wrong. I built RQS to do this with my own capital, and I’m testing <a href="#outlook">five theses</a>.`
           )}</p>
           <div class="hero-paths">
+            <a href="${local(l,'outlook.html')}#method">${t(l,"我怎样找错误的价格","How I look for a wrong price")}</a>
             <a href="${local(l,'work.html')}#ziprecruiter">${t(l,"我在 ZipRecruiter 的工作","My work at ZipRecruiter")}</a>
             <a href="${local(l,'about.html')}#consulting">${t(l,"约聊或咨询","Coffee & consulting")}</a>
           </div>
@@ -297,39 +298,33 @@ function home(l) {
   </section>
   ${outlookHome(l, local)}
   <section class="home-work wrap" id="selected-work" aria-labelledby="projects">
-    <header class="section-heading"><div><p class="eyebrow">${t(l,"工程实践","Engineering")}</p>
+    <header class="section-heading"><div><p class="eyebrow">${t(l,"我最看重的四件事","The work I’m proudest of")}</p>
       <h2 id="projects">${t(l,"我做的项目","Selected projects")}</h2></div>
       <a class="text-link" href="${local(l, "work.html")}">${t(l, "全部项目", "All projects")} ${arrow}</a>
     </header>
-    <a class="home-vehicle" href="${local(l,'work.html')}#autonomous-vehicle">
-      <img src="/media/education/autonomous-car-640.jpg" data-fallback="/media/education/autonomous-car.jpg" width="640" height="480" alt="" loading="lazy">
-      <div><p class="eyebrow">${t(l,"UC San Diego · 软硬件协同","UC San Diego · Hardware & software")}</p>
-      <h3>${t(l,"让一辆小车看见车道、转动前轮","How I got a small car to follow a lane")}</h3></div>
-      <span aria-hidden="true">↗</span>
-    </a>
     <div class="app-projects">
-      <article><a class="home-product" href="${local(l,'work.html')}#prism-duo">
-        <div class="product-frame prism-print">
-          <div><span>${t(l,"本周销量","Units sold")}</span><strong>613 <i aria-hidden="true">→</i> 703</strong>
-          <span>${t(l,"两张表，同一个程序","Two Fridays, one script")}</span></div>
-        </div>
-        <h3>Prism Duo ${arrow}</h3></a>
-        <p>${t(l,"我请 iPhone 上的 AI 写了个统计销量的小程序，又拿一张它从没见过的表试了一次。你也可以动手改改数字。程序在手机上就能反复使用，一次买断，不按次收费。","I asked the AI on my iPhone to write a sales tally. Then I gave the same program a second table it had never seen. Try changing the numbers yourself. The app runs offline, with one purchase and no usage fees.")}</p>
-        <a class="text-link" href="${local(l,'work.html')}#prism-weekly">${t(l,"看看换表后的结果","See the second run")} →</a>
-        <a class="text-link" href="${local(l,'work.html')}#prism-duo-tests">${t(l,"查看真机测试与局限","Device tests and limits")} →</a>
+      <article><a class="home-product" href="${local(l,'work.html')}#autonomous-vehicle">
+        <div class="product-frame photo-cover"><img src="/media/education/autonomous-car.jpg" data-fallback="/media/education/autonomous-car-640.jpg" width="1400" height="1050" alt="${t(l,"装有摄像头和车载电脑的 1∶8 小车","A 1:8 scale car carrying a camera and an onboard computer")}" loading="lazy"></div>
+        <h3>${t(l,"自动驾驶小车","A self-driving car")} ${arrow}</h3></a>
+        <p>${t(l,"在 UC San Diego，我把摄像头、车载视觉模型和转向接到一起，让一辆 1∶8 小车自己沿车道行驶。","At UC San Diego I connected a camera, an onboard vision model and the steering so a 1:8 scale car could follow a lane by itself.")}</p>
       </article>
-      <article><a class="home-product" href="${local(l,'work.html')}#lens-duo">
-        <div class="product-frame lens-study-cover">
-          <img src="/media/projects/lens-duo-bloom.webp" width="1024" height="712" alt="${t(l,'本机实验把正面的花变成蓝色，后面的花仍是粉红色。','A blue hollyhock in front of pink blooms. A local experiment recolored the front flower.')}" loading="lazy">
-          <span>${t(l,"本地 AI 实验 · 研发中","Local AI study · In development")}</span>
-        </div>
-        <h3>Lens Duo ${arrow}</h3></a>
-        <p>${t(l,"我想让照片和视频的创作都能留在自己的设备上。今天，你可以从家庭视频里挑出一张合照，不用上传原片。我还在试着让本地 AI 只把一朵花变蓝，旁边的花一丝不动。","I’m building a private photo and video studio for iPhone and iPad. Today you can pull a photo from a family video without uploading a frame. In the lab I’m testing how local AI can change one flower and leave the others alone.")}</p>
-        <a class="text-link" href="${esc(lens.links.site[l])}">${t(l,"产品官网","Product site")} ${arrow}</a>
-        <a class="text-link" href="${esc(lens.links.site[l])}#vision">${t(l,"看花朵实验","Try the flower study")} ${arrow}</a>
-        <a class="text-link" href="${esc(lens.links.site[l])}lab/">${t(l,"AI 实验室","AI Lab")} ${arrow}</a>
+      <article><a class="home-product" href="${local(l,'work.html')}#ziprecruiter">
+        <div class="product-frame career-cover"><strong>30+</strong><span>${t(l,"个登录入口，接到同一套系统","sign-in paths, one system")}</span></div>
+        <h3>ZipRecruiter ${arrow}</h3></a>
+        <p>${t(l,"三年高级软件工程师。我参与统一登录，做了职位与候选人推荐的检索，也主持了公司第一场 Cursor 工作坊。","Three years as a senior software engineer. I helped unify sign-in, built retrieval for job and candidate recommendations, and led the company’s first Cursor workshop.")}</p>
+      </article>
+      <article><a class="home-product" href="${local(l,'outlook.html')}#record">
+        <div class="product-frame rqs-cover"><span>${t(l,"我的估值","My value")}</span><i aria-hidden="true"></i><span>${t(l,"市场价格","Market price")}</span></div>
+        <h3>RQS ${arrow}</h3></a>
+        <p>${t(l,"我给自己用的 Mac 研究系统。它把我对世界的估值和市场价格放在一起，追问差距从哪里来。到目前为止，它还没有证明自己能胜过市场。我把结果也写了出来。","The Mac research system I built for myself. It puts my estimate of value beside the market’s price and asks where the gap comes from. So far it has not shown it can beat the market. I publish that, too.")}</p>
+      </article>
+      <article><a class="home-product" href="${local(l,'work.html')}#taoyuan-mandarin">
+        <div class="product-frame taoyuan-cover"><span lang="zh-CN">世外桃源</span><small>${t(l,"研发中","In development")}</small></div>
+        <h3>Taoyuan Mandarin ${arrow}</h3></a>
+        <p>${t(l,"写给英语母语者的中文课。先讲清汉字、拼音和声调怎样配合，再开始练习。我想做一门能从零一直学下去的课，现在正在做第一个单元。","A Mandarin course for English speakers. It explains how characters, sounds and tones fit together before it asks you to practise. I want one path that starts from nothing and keeps going. I’m building the first unit now.")}</p>
       </article>
     </div>
+    <p class="earlier-apps">${t(l,"小一些的项目","Smaller projects")} · ${[["prism-duo","Prism Duo"],["lens-duo","Lens Duo"],["life-garden","Life Garden"],["pulse","Pulse"],["enterprise-os","Enterprise OS"]].map(([id,name])=>`<a href="${local(l,'work.html')}#${id}">${name}</a>`).join(" · ")}</p>
   </section>
   <section class="home-library wrap" aria-label="${t(l,"文章与诗画","Writing and art")}">
     <div><p class="eyebrow">${t(l,"文章","Writing")}</p>
