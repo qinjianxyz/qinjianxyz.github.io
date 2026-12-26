@@ -349,7 +349,7 @@ for (const prefix of ['', 'zh/']) {
   }
   const workPage = prefix + 'work.html';
   const workHTML = (await document(workPage)).html;
-  const projectIds = ["autonomous-vehicle","ziprecruiter","rqs","taoyuan-mandarin","prism-duo","lens-duo","life-garden","pulse","enterprise-os"];
+  const projectIds = ["ziprecruiter","rqs","autonomous-vehicle","taoyuan-mandarin","prism-duo","lens-duo","life-garden","pulse","enterprise-os"];
   const searchHTML = (await document(prefix + 'search.html')).html;
   let previous = -1;
   for (const id of projectIds) {

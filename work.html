@@ -22,42 +22,9 @@
       <p>As an investor, I study what limits people’s choices. <span>As an engineer, I try to give them one more.</span></p>
     </header>
     <nav class="project-nav wrap" aria-label="Jump to project">
-      <a href="#autonomous-vehicle">Track car</a><a href="#ziprecruiter">ZipRecruiter</a><a href="#rqs">RQS</a><a href="#taoyuan-mandarin">Taoyuan Mandarin</a><a href="#archive">Smaller projects</a>
+      <a href="#ziprecruiter">ZipRecruiter</a><a href="#rqs">RQS</a><a href="#autonomous-vehicle">Track car</a><a href="#taoyuan-mandarin">Taoyuan Mandarin</a><a href="#archive">Smaller projects</a>
       <a href="#contact">Work with me</a>
     </nav>
-    <article id="autonomous-vehicle" class="vehicle-case wrap">
-    <div class="vehicle-copy">
-      <p class="eyebrow">UC San Diego · Hardware & software</p>
-      <h2>A self-driving car at 1:8 scale</h2>
-      <p>If the car drifts wide on a bend, do I adjust the camera, check the model or change the steering? I worked on all three.</p>
-    </div>
-    <div class="project-views">
-    <div class="view-options" aria-label="Vehicle photos" hidden>
-      <button type="button" id="show-car-side" aria-controls="car-side">Side view</button><button type="button" id="show-car-hardware" aria-controls="car-hardware">Hardware detail</button>
-    </div>
-    <div class="project-view" id="car-side"><figure class="vehicle-photo">
-    <a class="image-button" href="/media/education/autonomous-car.jpg" data-image="/media/education/autonomous-car.jpg" data-caption="The camera sits above the front wheels, with the computer at the back."
-      data-gallery="car" aria-label="View full image · The project vehicle with a camera, compute board, wiring, and control hardware mounted on its chassis">
-    <img src="/media/education/autonomous-car.jpg" alt="The project vehicle with a camera, compute board, wiring, and control hardware mounted on its chassis" width="1400" height="1050"
-      fetchpriority="high" data-fallback="/media/education/autonomous-car-640.jpg">
-    <span class="part-pin" aria-hidden="true"><span data-pin="01"></span></span><span class="part-pin" aria-hidden="true"><span data-pin="02"></span></span><span class="part-pin" aria-hidden="true"><span data-pin="03"></span></span><span class="enlarge-label">View full image <span aria-hidden="true">↗</span></span></a>
-    <figcaption>The camera sits above the front wheels, with the computer at the back.</figcaption>
-  </figure></div><div class="project-view" id="car-hardware"><figure class="vehicle-photo">
-    <a class="image-button" href="/media/projects/car.jpeg" data-image="/media/projects/car.jpeg" data-caption="A second setup, with the camera on a yellow mount above the front axle."
-      data-gallery="car" aria-label="View full image · A second track setup with a yellow camera mount, exposed wiring, a Jetson board and the front wheels raised off the table.">
-    <img src="/media/projects/car.jpeg" alt="A second track setup with a yellow camera mount, exposed wiring, a Jetson board and the front wheels raised off the table." width="1000" height="977"
-      loading="lazy" >
-    <span class="part-pin" aria-hidden="true"><span data-pin="01"></span></span><span class="part-pin" aria-hidden="true"><span data-pin="02"></span></span><span class="part-pin" aria-hidden="true"><span data-pin="03"></span></span><span class="enlarge-label">View full image <span aria-hidden="true">↗</span></span></a>
-    <figcaption>A second setup, with the camera on a yellow mount above the front axle.</figcaption>
-  </figure></div>
-  </div>
-    <ol class="car-parts">
-      <li><span aria-hidden="true">01</span><div>
-        <h3>Camera</h3><p>I connected the front camera to the onboard computer. Tilt the mount even slightly and the same bend looks different.</p></div></li><li><span aria-hidden="true">02</span><div>
-        <h3>Onboard vision</h3><p>I ran a lane-following model on an NVIDIA Jetson Nano. I also built a separate object detector with ROS 2, YOLOv5 and OpenCV.</p></div></li><li><span aria-hidden="true">03</span><div>
-        <h3>Steering & throttle</h3><p>I connected the software to the car’s steering and throttle. Each correction changes the view the model gets in the next frame.</p></div></li>
-    </ol>
-  </article>
     <section class="career" id="ziprecruiter">
     <div class="wrap">
       <header><div><p class="eyebrow">Senior Software Engineer</p><h2>ZipRecruiter</h2></div>
@@ -85,6 +52,39 @@
         <a class="text-link" href="/outlook.html#record">What the tests show so far <span aria-hidden="true">↗</span></a></div></div>
     <div class="product-frame rqs-cover"><span>My value</span><i aria-hidden="true"></i><span>Market price</span></div>
   </section>
+    <article id="autonomous-vehicle" class="vehicle-case wrap">
+    <div class="vehicle-copy">
+      <p class="eyebrow">UC San Diego · Hardware & software</p>
+      <h2>A self-driving car at 1:8 scale</h2>
+      <p>If the car drifts wide on a bend, do I adjust the camera, check the model or change the steering? I worked on all three.</p>
+    </div>
+    <div class="project-views">
+    <div class="view-options" aria-label="Vehicle photos" hidden>
+      <button type="button" id="show-car-side" aria-controls="car-side">Side view</button><button type="button" id="show-car-hardware" aria-controls="car-hardware">Hardware detail</button>
+    </div>
+    <div class="project-view" id="car-side"><figure class="vehicle-photo">
+    <a class="image-button" href="/media/education/autonomous-car.jpg" data-image="/media/education/autonomous-car.jpg" data-caption="The camera sits above the front wheels, with the computer at the back."
+      data-gallery="car" aria-label="View full image · The project vehicle with a camera, compute board, wiring, and control hardware mounted on its chassis">
+    <img src="/media/education/autonomous-car.jpg" alt="The project vehicle with a camera, compute board, wiring, and control hardware mounted on its chassis" width="1400" height="1050"
+      loading="lazy" data-fallback="/media/education/autonomous-car-640.jpg">
+    <span class="part-pin" aria-hidden="true"><span data-pin="01"></span></span><span class="part-pin" aria-hidden="true"><span data-pin="02"></span></span><span class="part-pin" aria-hidden="true"><span data-pin="03"></span></span><span class="enlarge-label">View full image <span aria-hidden="true">↗</span></span></a>
+    <figcaption>The camera sits above the front wheels, with the computer at the back.</figcaption>
+  </figure></div><div class="project-view" id="car-hardware"><figure class="vehicle-photo">
+    <a class="image-button" href="/media/projects/car.jpeg" data-image="/media/projects/car.jpeg" data-caption="A second setup, with the camera on a yellow mount above the front axle."
+      data-gallery="car" aria-label="View full image · A second track setup with a yellow camera mount, exposed wiring, a Jetson board and the front wheels raised off the table.">
+    <img src="/media/projects/car.jpeg" alt="A second track setup with a yellow camera mount, exposed wiring, a Jetson board and the front wheels raised off the table." width="1000" height="977"
+      loading="lazy" >
+    <span class="part-pin" aria-hidden="true"><span data-pin="01"></span></span><span class="part-pin" aria-hidden="true"><span data-pin="02"></span></span><span class="part-pin" aria-hidden="true"><span data-pin="03"></span></span><span class="enlarge-label">View full image <span aria-hidden="true">↗</span></span></a>
+    <figcaption>A second setup, with the camera on a yellow mount above the front axle.</figcaption>
+  </figure></div>
+  </div>
+    <ol class="car-parts">
+      <li><span aria-hidden="true">01</span><div>
+        <h3>Camera</h3><p>I connected the front camera to the onboard computer. Tilt the mount even slightly and the same bend looks different.</p></div></li><li><span aria-hidden="true">02</span><div>
+        <h3>Onboard vision</h3><p>I ran a lane-following model on an NVIDIA Jetson Nano. I also built a separate object detector with ROS 2, YOLOv5 and OpenCV.</p></div></li><li><span aria-hidden="true">03</span><div>
+        <h3>Steering & throttle</h3><p>I connected the software to the car’s steering and throttle. Each correction changes the view the model gets in the next frame.</p></div></li>
+    </ol>
+  </article>
     <section class="wrap taoyuan" id="taoyuan-mandarin">
     <div><p class="eyebrow">Mandarin course for iPhone · In development</p>
       <h2>Taoyuan Mandarin</h2>

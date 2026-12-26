@@ -31,7 +31,7 @@ export function siteIndex(l, { articles, projects, artworks, fireInterview, pers
       entries: [
         ["work.html#rqs", "RQS", t(l, "我自己使用的 Mac 研究系统", "The Mac research system I use to invest"), ["research system Mac valuation 研究系统 估值 投资"]],
         ["work.html#taoyuan-mandarin", "Taoyuan Mandarin", t(l, "写给英语母语者的中文课 · 研发中", "A Mandarin course for English speakers · In development"), ["世外桃源 中文 汉语 学习 learn Chinese Mandarin iPhone"]],
-        ...["autonomous-vehicle","ziprecruiter","prism-duo","lens-duo","life-garden","pulse","enterprise-os"].map(id => {
+        ...["ziprecruiter","autonomous-vehicle","prism-duo","lens-duo","life-garden","pulse","enterprise-os"].map(id => {
           if (id === "ziprecruiter") return ["work.html#ziprecruiter", "ZipRecruiter", t(l, "高级软件工程师 · 登录、推荐与 AI 开发", "Senior Software Engineer · Sign-in, recommendations & AI"),
             ["职业经历 高级软件工程师 认证 推荐 检索 求职 authentication recommendation retrieval Cursor React Next.js gRPC Go senior software engineer"]];
           const p = projects.find(project => project.id === id);

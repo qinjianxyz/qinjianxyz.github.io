@@ -37,7 +37,7 @@ function vehicle(l, car) {
       <p>${car.summary[l]}</p>
     </div>
     ${views(t("小车照片","Vehicle photos"),[
-      { id:"car-side", name:t("车身侧面","Side view"), html:camera(car.image,1400,1050,{priority:true,fallback:"/media/education/autonomous-car-640.jpg"}) },
+      { id:"car-side", name:t("车身侧面","Side view"), html:camera(car.image,1400,1050,{fallback:"/media/education/autonomous-car-640.jpg"}) },
       { id:"car-hardware", name:t("装配细节","Hardware detail"), html:camera(car.secondImage,1000,977,{}) },
     ])}
     <ol class="car-parts">
@@ -343,7 +343,7 @@ export function projectWork(l, projects, local) {
   const t=(zh,en)=>pick(l,zh,en);
   const get=id=>projects.find(p=>p.id===id);
   const car=get("autonomous-vehicle");
-  const menu=[[car.id,t("自动驾驶小车","Track car")],["ziprecruiter","ZipRecruiter"],["rqs","RQS"],["taoyuan-mandarin","Taoyuan Mandarin"],["archive",t("小一些的项目","Smaller projects")]];
+  const menu=[["ziprecruiter","ZipRecruiter"],["rqs","RQS"],[car.id,t("自动驾驶小车","Track car")],["taoyuan-mandarin","Taoyuan Mandarin"],["archive",t("小一些的项目","Smaller projects")]];
   return `<header class="work-mast wrap">
       <div><p class="eyebrow">${t("硬件与软件","Engineering projects")}</p>
         <h1>${t("我做的项目","What I <em>build</em>")}<span>${t("。",".")}</span></h1></div>
@@ -353,9 +353,9 @@ export function projectWork(l, projects, local) {
       ${menu.map(([id,name])=>`<a href="#${id}">${name}</a>`).join("")}
       <a href="#contact">${t("和我合作","Work with me")}</a>
     </nav>
-    ${vehicle(l,car)}
     ${career(l)}
     ${rqs(l,local)}
+    ${vehicle(l,car)}
     ${taoyuan(l)}
     ${explorations(l,{prism:get("prism-duo"),lens:get("lens-duo"),garden:get("life-garden"),pulse:get("pulse"),os:get("enterprise-os")},local)}`;
 }
