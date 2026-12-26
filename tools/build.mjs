@@ -303,11 +303,6 @@ function home(l) {
       <a class="text-link" href="${local(l, "work.html")}">${t(l, "全部项目", "All projects")} ${arrow}</a>
     </header>
     <div class="app-projects">
-      <article><a class="home-product" href="${local(l,'work.html')}#autonomous-vehicle">
-        <div class="product-frame photo-cover"><img src="/media/education/autonomous-car.jpg" data-fallback="/media/education/autonomous-car-640.jpg" width="1400" height="1050" alt="${t(l,"装有摄像头和车载电脑的 1∶8 小车","A 1:8 scale car carrying a camera and an onboard computer")}" loading="lazy"></div>
-        <h3>${t(l,"自动驾驶小车","A self-driving car")} ${arrow}</h3></a>
-        <p>${t(l,"在 UC San Diego，我把摄像头、车载视觉模型和转向接到一起，让一辆 1∶8 小车自己沿车道行驶。","At UC San Diego I connected a camera, an onboard vision model and the steering so a 1:8 scale car could follow a lane by itself.")}</p>
-      </article>
       <article><a class="home-product" href="${local(l,'work.html')}#ziprecruiter">
         <div class="product-frame career-cover"><strong>30+</strong><span>${t(l,"个登录入口，接到同一套系统","sign-in paths, one system")}</span></div>
         <h3>ZipRecruiter ${arrow}</h3></a>
@@ -317,6 +312,11 @@ function home(l) {
         <div class="product-frame rqs-cover"><span>${t(l,"我的估值","My value")}</span><i aria-hidden="true"></i><span>${t(l,"市场价格","Market price")}</span></div>
         <h3>RQS ${arrow}</h3></a>
         <p>${t(l,"我给自己用的 Mac 研究系统。它把我对世界的估值和市场价格放在一起，追问差距从哪里来。到目前为止，它还没有证明自己能胜过市场。我把结果也写了出来。","The Mac research system I built for myself. It puts my estimate of value beside the market’s price and asks where the gap comes from. So far it has not shown it can beat the market. I publish that, too.")}</p>
+      </article>
+      <article><a class="home-product" href="${local(l,'work.html')}#autonomous-vehicle">
+        <div class="product-frame photo-cover"><img src="/media/education/autonomous-car.jpg" data-fallback="/media/education/autonomous-car-640.jpg" width="1400" height="1050" alt="${t(l,"装有摄像头和车载电脑的 1∶8 小车","A 1:8 scale car carrying a camera and an onboard computer")}" loading="lazy"></div>
+        <h3>${t(l,"自动驾驶小车","A self-driving car")} ${arrow}</h3></a>
+        <p>${t(l,"在 UC San Diego，我把摄像头、车载视觉模型和转向接到一起，让一辆 1∶8 小车自己沿车道行驶。","At UC San Diego I connected a camera, an onboard vision model and the steering so a 1:8 scale car could follow a lane by itself.")}</p>
       </article>
       <article><a class="home-product" href="${local(l,'work.html')}#taoyuan-mandarin">
         <div class="product-frame taoyuan-cover"><span lang="zh-CN">世外桃源</span><small>${t(l,"研发中","In development")}</small></div>

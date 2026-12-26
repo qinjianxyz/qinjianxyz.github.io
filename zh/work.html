@@ -22,42 +22,9 @@
       <p>做投资时，我研究什么限制了人的选择。 <span>做工程时，我想给人多一种选择。</span></p>
     </header>
     <nav class="project-nav wrap" aria-label="跳到项目">
-      <a href="#autonomous-vehicle">自动驾驶小车</a><a href="#ziprecruiter">ZipRecruiter</a><a href="#rqs">RQS</a><a href="#taoyuan-mandarin">Taoyuan Mandarin</a><a href="#archive">小一些的项目</a>
+      <a href="#ziprecruiter">ZipRecruiter</a><a href="#rqs">RQS</a><a href="#autonomous-vehicle">自动驾驶小车</a><a href="#taoyuan-mandarin">Taoyuan Mandarin</a><a href="#archive">小一些的项目</a>
       <a href="#contact">和我合作</a>
     </nav>
-    <article id="autonomous-vehicle" class="vehicle-case wrap">
-    <div class="vehicle-copy">
-      <p class="eyebrow">UC San Diego · 软硬件协同</p>
-      <h2>1∶8 自动驾驶小车</h2>
-      <p>小车入弯时如果跑偏了，该调摄像头、查模型，还是改转向？在这个项目里，我把三者接在了一起。</p>
-    </div>
-    <div class="project-views">
-    <div class="view-options" aria-label="小车照片" hidden>
-      <button type="button" id="show-car-side" aria-controls="car-side">车身侧面</button><button type="button" id="show-car-hardware" aria-controls="car-hardware">装配细节</button>
-    </div>
-    <div class="project-view" id="car-side"><figure class="vehicle-photo">
-    <a class="image-button" href="/media/education/autonomous-car.jpg" data-image="/media/education/autonomous-car.jpg" data-caption="实车侧面。摄像头在右，车载计算板在左。"
-      data-gallery="car" aria-label="查看大图 · 项目小车，车架上装有摄像头、计算板、连线和控制硬件">
-    <img src="/media/education/autonomous-car.jpg" alt="项目小车，车架上装有摄像头、计算板、连线和控制硬件" width="1400" height="1050"
-      fetchpriority="high" data-fallback="/media/education/autonomous-car-640.jpg">
-    <span class="part-pin" aria-hidden="true"><span data-pin="01"></span></span><span class="part-pin" aria-hidden="true"><span data-pin="02"></span></span><span class="part-pin" aria-hidden="true"><span data-pin="03"></span></span><span class="enlarge-label">查看大图 <span aria-hidden="true">↗</span></span></a>
-    <figcaption>实车侧面。摄像头在右，车载计算板在左。</figcaption>
-  </figure></div><div class="project-view" id="car-hardware"><figure class="vehicle-photo">
-    <a class="image-button" href="/media/projects/car.jpeg" data-image="/media/projects/car.jpeg" data-caption="另一套装配。黄色支架把镜头固定在前轴上方。"
-      data-gallery="car" aria-label="查看大图 · 另一种实车配置，能看到黄色摄像头支架、连线、车载计算板和架空的前轮。">
-    <img src="/media/projects/car.jpeg" alt="另一种实车配置，能看到黄色摄像头支架、连线、车载计算板和架空的前轮。" width="1000" height="977"
-      loading="lazy" >
-    <span class="part-pin" aria-hidden="true"><span data-pin="01"></span></span><span class="part-pin" aria-hidden="true"><span data-pin="02"></span></span><span class="part-pin" aria-hidden="true"><span data-pin="03"></span></span><span class="enlarge-label">查看大图 <span aria-hidden="true">↗</span></span></a>
-    <figcaption>另一套装配。黄色支架把镜头固定在前轴上方。</figcaption>
-  </figure></div>
-  </div>
-    <ol class="car-parts">
-      <li><span aria-hidden="true">01</span><div>
-        <h3>摄像头</h3><p>我把前置摄像头接到车载计算机上。支架稍微倾斜，同一个弯道在画面里的位置就会变。</p></div></li><li><span aria-hidden="true">02</span><div>
-        <h3>车载视觉</h3><p>我在 NVIDIA Jetson Nano 上跑车道跟随模型，另用 ROS 2、YOLOv5 和 OpenCV 搭了目标检测流程。</p></div></li><li><span aria-hidden="true">03</span><div>
-        <h3>转向和油门</h3><p>我把软件接到小车的转向和油门上。车轮一转，模型在下一帧看到的路就变了。</p></div></li>
-    </ol>
-  </article>
     <section class="career" id="ziprecruiter">
     <div class="wrap">
       <header><div><p class="eyebrow">高级软件工程师</p><h2>ZipRecruiter</h2></div>
@@ -85,6 +52,39 @@
         <a class="text-link" href="/zh/outlook.html#record">到目前为止的检验结果 <span aria-hidden="true">↗</span></a></div></div>
     <div class="product-frame rqs-cover"><span>我的估值</span><i aria-hidden="true"></i><span>市场价格</span></div>
   </section>
+    <article id="autonomous-vehicle" class="vehicle-case wrap">
+    <div class="vehicle-copy">
+      <p class="eyebrow">UC San Diego · 软硬件协同</p>
+      <h2>1∶8 自动驾驶小车</h2>
+      <p>小车入弯时如果跑偏了，该调摄像头、查模型，还是改转向？在这个项目里，我把三者接在了一起。</p>
+    </div>
+    <div class="project-views">
+    <div class="view-options" aria-label="小车照片" hidden>
+      <button type="button" id="show-car-side" aria-controls="car-side">车身侧面</button><button type="button" id="show-car-hardware" aria-controls="car-hardware">装配细节</button>
+    </div>
+    <div class="project-view" id="car-side"><figure class="vehicle-photo">
+    <a class="image-button" href="/media/education/autonomous-car.jpg" data-image="/media/education/autonomous-car.jpg" data-caption="实车侧面。摄像头在右，车载计算板在左。"
+      data-gallery="car" aria-label="查看大图 · 项目小车，车架上装有摄像头、计算板、连线和控制硬件">
+    <img src="/media/education/autonomous-car.jpg" alt="项目小车，车架上装有摄像头、计算板、连线和控制硬件" width="1400" height="1050"
+      loading="lazy" data-fallback="/media/education/autonomous-car-640.jpg">
+    <span class="part-pin" aria-hidden="true"><span data-pin="01"></span></span><span class="part-pin" aria-hidden="true"><span data-pin="02"></span></span><span class="part-pin" aria-hidden="true"><span data-pin="03"></span></span><span class="enlarge-label">查看大图 <span aria-hidden="true">↗</span></span></a>
+    <figcaption>实车侧面。摄像头在右，车载计算板在左。</figcaption>
+  </figure></div><div class="project-view" id="car-hardware"><figure class="vehicle-photo">
+    <a class="image-button" href="/media/projects/car.jpeg" data-image="/media/projects/car.jpeg" data-caption="另一套装配。黄色支架把镜头固定在前轴上方。"
+      data-gallery="car" aria-label="查看大图 · 另一种实车配置，能看到黄色摄像头支架、连线、车载计算板和架空的前轮。">
+    <img src="/media/projects/car.jpeg" alt="另一种实车配置，能看到黄色摄像头支架、连线、车载计算板和架空的前轮。" width="1000" height="977"
+      loading="lazy" >
+    <span class="part-pin" aria-hidden="true"><span data-pin="01"></span></span><span class="part-pin" aria-hidden="true"><span data-pin="02"></span></span><span class="part-pin" aria-hidden="true"><span data-pin="03"></span></span><span class="enlarge-label">查看大图 <span aria-hidden="true">↗</span></span></a>
+    <figcaption>另一套装配。黄色支架把镜头固定在前轴上方。</figcaption>
+  </figure></div>
+  </div>
+    <ol class="car-parts">
+      <li><span aria-hidden="true">01</span><div>
+        <h3>摄像头</h3><p>我把前置摄像头接到车载计算机上。支架稍微倾斜，同一个弯道在画面里的位置就会变。</p></div></li><li><span aria-hidden="true">02</span><div>
+        <h3>车载视觉</h3><p>我在 NVIDIA Jetson Nano 上跑车道跟随模型，另用 ROS 2、YOLOv5 和 OpenCV 搭了目标检测流程。</p></div></li><li><span aria-hidden="true">03</span><div>
+        <h3>转向和油门</h3><p>我把软件接到小车的转向和油门上。车轮一转，模型在下一帧看到的路就变了。</p></div></li>
+    </ol>
+  </article>
     <section class="wrap taoyuan" id="taoyuan-mandarin">
     <div><p class="eyebrow">iPhone 中文课 · 研发中</p>
       <h2>Taoyuan Mandarin</h2>
