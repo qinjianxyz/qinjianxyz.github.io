@@ -263,8 +263,8 @@ function appIntro(l) {
   const labLink = `<a href="${esc(lens.links.site[l])}lab/">${t(l, "AI 实验室", "AI Lab")}</a>`;
   const taoyuan = `<a href="${project('taoyuan-mandarin')}">Taoyuan Mandarin</a>`;
   const now = t(l,
-    `现在，我的工程时间放在两件事上。一件是 RQS，另一件是 ${taoyuan}，写给英语母语者的中文课。我从小说中文，却常发现，很多道理从来没人对初学者讲清楚。`,
-    `My engineering time now goes to two things. One is RQS. The other is ${taoyuan}, a Mandarin course for English speakers. I grew up speaking Mandarin, and much of what I take for granted is rarely explained to a beginner.`
+    `现在，我的工程时间放在两件事上。一件是 RQS，另一件是 ${taoyuan}，写给英语母语者的中文课。中文是我的母语，很多我觉得理所当然的地方，很少有人对初学者讲清楚。`,
+    `My engineering time now goes to two things. One is RQS. The other is ${taoyuan}, a Mandarin course for English speakers. Mandarin is my first language, and much of what I take for granted is rarely explained to a beginner.`
   );
   const earlier = t(l,
     `之前我做了 ${prismLink}，让 iPhone 上的 AI 写出能反复使用的小工具，还做了 ${lensLink}，让照片和视频留在自己的设备上编辑。${labLink}里保留着当时的本地 AI 实验。`,
@@ -298,29 +298,33 @@ function home(l) {
   </section>
   ${outlookHome(l, local)}
   <section class="home-work wrap" id="selected-work" aria-labelledby="projects">
-    <header class="section-heading"><div><p class="eyebrow">${t(l,"工程实践","Engineering")}</p>
+    <header class="section-heading"><div><p class="eyebrow">${t(l,"我最看重的四件事","The work I’m proudest of")}</p>
       <h2 id="projects">${t(l,"我做的项目","Selected projects")}</h2></div>
       <a class="text-link" href="${local(l, "work.html")}">${t(l, "全部项目", "All projects")} ${arrow}</a>
     </header>
-    <a class="home-vehicle" href="${local(l,'work.html')}#autonomous-vehicle">
-      <img src="/media/education/autonomous-car-640.jpg" data-fallback="/media/education/autonomous-car.jpg" width="640" height="480" alt="" loading="lazy">
-      <div><p class="eyebrow">${t(l,"UC San Diego · 软硬件协同","UC San Diego · Hardware & software")}</p>
-      <h3>${t(l,"让一辆小车看见车道、转动前轮","How I got a small car to follow a lane")}</h3></div>
-      <span aria-hidden="true">↗</span>
-    </a>
     <div class="app-projects">
-      <article><a class="home-product" href="${local(l,'work.html')}#taoyuan-mandarin">
-        <div class="product-frame taoyuan-cover"><span lang="zh-CN">世外桃源</span><small>${t(l,"研发中","In development")}</small></div>
-        <h3>Taoyuan Mandarin ${arrow}</h3></a>
-        <p>${t(l,"写给英语母语者的中文课。先讲清汉字、拼音和声调怎样配合，再开始练习。我想做一门能从零一直学下去的课，现在正在做第一个单元。","A Mandarin course for English speakers. It explains how characters, sounds and tones fit together before it asks you to practise. I want one path that starts from nothing and keeps going. I’m building the first unit now.")}</p>
+      <article><a class="home-product" href="${local(l,'work.html')}#autonomous-vehicle">
+        <div class="product-frame photo-cover"><img src="/media/education/autonomous-car.jpg" data-fallback="/media/education/autonomous-car-640.jpg" width="1400" height="1050" alt="${t(l,"装有摄像头和车载电脑的 1∶8 小车","A 1:8 scale car carrying a camera and an onboard computer")}" loading="lazy"></div>
+        <h3>${t(l,"自动驾驶小车","A self-driving car")} ${arrow}</h3></a>
+        <p>${t(l,"在 UC San Diego，我把摄像头、车载视觉模型和转向接到一起，让一辆 1∶8 小车自己沿车道行驶。","At UC San Diego I connected a camera, an onboard vision model and the steering so a 1:8 scale car could follow a lane by itself.")}</p>
+      </article>
+      <article><a class="home-product" href="${local(l,'work.html')}#ziprecruiter">
+        <div class="product-frame career-cover"><strong>30+</strong><span>${t(l,"个登录入口，接到同一套系统","sign-in paths, one system")}</span></div>
+        <h3>ZipRecruiter ${arrow}</h3></a>
+        <p>${t(l,"三年高级软件工程师。我参与统一登录，做了职位与候选人推荐的检索，也主持了公司第一场 Cursor 工作坊。","Three years as a senior software engineer. I helped unify sign-in, built retrieval for job and candidate recommendations, and led the company’s first Cursor workshop.")}</p>
       </article>
       <article><a class="home-product" href="${local(l,'outlook.html')}#record">
         <div class="product-frame rqs-cover"><span>${t(l,"我的估值","My value")}</span><i aria-hidden="true"></i><span>${t(l,"市场价格","Market price")}</span></div>
         <h3>RQS ${arrow}</h3></a>
         <p>${t(l,"我给自己用的 Mac 研究系统。它把我对世界的估值和市场价格放在一起，追问差距从哪里来。到目前为止，它还没有证明自己能胜过市场。我把结果也写了出来。","The Mac research system I built for myself. It puts my estimate of value beside the market’s price and asks where the gap comes from. So far it has not shown it can beat the market. I publish that, too.")}</p>
       </article>
+      <article><a class="home-product" href="${local(l,'work.html')}#taoyuan-mandarin">
+        <div class="product-frame taoyuan-cover"><span lang="zh-CN">世外桃源</span><small>${t(l,"研发中","In development")}</small></div>
+        <h3>Taoyuan Mandarin ${arrow}</h3></a>
+        <p>${t(l,"写给英语母语者的中文课。先讲清汉字、拼音和声调怎样配合，再开始练习。我想做一门能从零一直学下去的课，现在正在做第一个单元。","A Mandarin course for English speakers. It explains how characters, sounds and tones fit together before it asks you to practise. I want one path that starts from nothing and keeps going. I’m building the first unit now.")}</p>
+      </article>
     </div>
-    <p class="earlier-apps">${t(l,"早先的作品","Earlier apps")} · <a href="${local(l,'work.html')}#prism-duo">Prism Duo</a> · <a href="${local(l,'work.html')}#lens-duo">Lens Duo</a></p>
+    <p class="earlier-apps">${t(l,"小一些的项目","Smaller projects")} · ${[["prism-duo","Prism Duo"],["lens-duo","Lens Duo"],["life-garden","Life Garden"],["pulse","Pulse"],["enterprise-os","Enterprise OS"]].map(([id,name])=>`<a href="${local(l,'work.html')}#${id}">${name}</a>`).join(" · ")}</p>
   </section>
   <section class="home-library wrap" aria-label="${t(l,"文章与诗画","Writing and art")}">
     <div><p class="eyebrow">${t(l,"文章","Writing")}</p>

@@ -1,3 +1,13 @@
+// Smaller projects stay folded until someone asks for one, including by link.
+(() => {
+  const unfold = () => {
+    const target = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    const fold = target && target.closest(".small-project");
+    if (fold && !fold.open) { fold.open = true; requestAnimationFrame(() => target.scrollIntoView()); }
+  };
+  addEventListener("hashchange", unfold);
+  unfold();
+})();
 // Leave every figure readable in document order if the script is unavailable.
 for (const group of document.querySelectorAll(".project-views")) {
   const list = group.querySelector(".view-options");

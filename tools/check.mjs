@@ -349,7 +349,7 @@ for (const prefix of ['', 'zh/']) {
   }
   const workPage = prefix + 'work.html';
   const workHTML = (await document(workPage)).html;
-  const projectIds = ["autonomous-vehicle","ziprecruiter","taoyuan-mandarin","prism-duo","lens-duo","life-garden","pulse","enterprise-os"];
+  const projectIds = ["autonomous-vehicle","ziprecruiter","rqs","taoyuan-mandarin","prism-duo","lens-duo","life-garden","pulse","enterprise-os"];
   const searchHTML = (await document(prefix + 'search.html')).html;
   let previous = -1;
   for (const id of projectIds) {
@@ -429,7 +429,7 @@ for (const prefix of ['', 'zh/']) {
   for (const file of ['lens-duo-original.webp', 'lens-duo-result.webp', 'lens-duo-bloom-credit.txt']) {
     if (!study?.inner.includes('/media/projects/' + file)) fail(workPage, 'missing AI study source ' + file);
   }
-  if (!linksIn(workHTML).includes('#lens-duo') || !lens.includes('/media/projects/lens-duo.webp')) fail(workPage, 'missing Lens Duo navigation or screen');
+  if (!lens.includes('/media/projects/lens-duo.webp')) fail(workPage, 'missing Lens Duo navigation or screen');
   const pair = requireOne(workPage, classContents(lens, 'lens-photos'), 'Lens Duo photo comparison');
   for (const asset of ['chelsea-a.png', 'chelsea-b.png', 'lens-duo-credit.txt']) {
     if (!pair?.inner.includes('/media/projects/' + asset)) fail(workPage, 'missing Lens Duo example ' + asset);

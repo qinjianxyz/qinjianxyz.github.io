@@ -299,26 +299,43 @@ function taoyuan(l) {
   </section>`;
 }
 
-function explorations(l, {garden, pulse, os}, local) {
+function rqs(l, local) {
   const t=(zh,en)=>pick(l,zh,en);
+  const page=local(l,"outlook.html");
+  return `<section class="wrap taoyuan" id="rqs">
+    <div><p class="eyebrow">${t("Mac 研究系统 · 自己使用","Mac research system · For my own use")}</p>
+      <h2>RQS</h2>
+      <p class="app-lead">${t("我用它管理自己的投资。它把我对世界的估值和市场价格放在一起，追问差距从哪里来。","I use it to invest my own capital. It puts my estimate of value beside the market’s price and asks where the gap comes from.")}</p>
+      <p>${t("数据、模型和 Mac 应用都由我和 AI 编程助手一起搭建。系统记录每条数据是什么时候知道的，不许事后补写。检验失败的规则也留着，不会悄悄删掉。","I built the data, the models and the Mac app with AI coding agents. The system records when each fact became known and won’t let me backdate it. Rules that fail a test stay on the record.")}</p>
+      <div class="product-links"><a class="text-link" href="${page}#method">${t("我怎样找错误的价格","How I look for a wrong price")} ${arrow}</a>
+        <a class="text-link" href="${page}#record">${t("到目前为止的检验结果","What the tests show so far")} ${arrow}</a></div></div>
+    <div class="product-frame rqs-cover"><span>${t("我的估值","My value")}</span><i aria-hidden="true"></i><span>${t("市场价格","Market price")}</span></div>
+  </section>`;
+}
+
+function explorations(l, {prism, lens, garden, pulse, os}, local) {
+  const t=(zh,en)=>pick(l,zh,en);
+  const fold=(name,line,body)=>`<details class="small-project"><summary><h3>${name}</h3><span>${line}</span></summary>${body}</details>`;
   return `<section class="further-work wrap" id="archive">
-    <h2>${t("其他探索","More projects")}</h2>
-    <article class="visual-story" id="life-garden">
+    <h2>${t("小一些的项目","Smaller projects")}</h2>
+    ${fold("Prism Duo",t("让 iPhone 上的 AI 写出能反复使用的小工具","The AI on an iPhone writes small tools you can reuse"),application(l,prism))}
+    ${fold("Lens Duo",t("在自己的设备上编辑照片和视频","Edit photos and videos on your own device"),application(l,lens))}
+    ${fold("Life Garden",t("把日记和习惯变成一座花园","A garden that grows from a journal and habits"),`<article class="visual-story" id="life-garden">
       <div><p class="eyebrow">Life Garden</p><h3>${garden.title[l]}</h3><p>${garden.summary[l]}</p><p>${garden.decision[l]}</p></div>
       <figure>${picture(l,garden.image,1206,2622)}<figcaption>${garden.image.caption[l]}</figcaption></figure>
-    </article>
-    <article class="visual-story" id="pulse">
+    </article>`)}
+    ${fold("Pulse",t("一张原材料贸易地图","A map of trade in raw materials"),`<article class="visual-story" id="pulse">
       <div><p class="eyebrow">${pulse.eyebrow[l]}</p><h3>${pulse.title[l]}</h3><p>${pulse.summary[l]}</p><p>${pulse.contribution[l]}</p>
         <a class="text-link" href="${local(l,"outlook.html")}#energy">${t("读我的能源判断","Read my energy thesis")} ${arrow}</a></div>
       <figure>
         <div class="pulse-pair">${[pulse.image, pulse.secondImage].map(image => picture(l, image, 750, 1334, {group:"pulse"})).join("")}</div>
         <figcaption>${t("铁矿石贸易关系（CEPII BACI，2024）和两种炼钢工艺（美国能源部，2015）。","Iron ore trade (CEPII BACI, 2024) and two ways to make steel (US Department of Energy, 2015).")}</figcaption>
       </figure>
-    </article>
-    <article class="handoff" id="enterprise-os"><div><p class="eyebrow">Enterprise OS</p><h3>${os.title[l]}</h3></div>
+    </article>`)}
+    ${fold("Enterprise OS",t("让 AI 助手之间顺利交接","Clean handoffs between AI agents"),`<article class="handoff" id="enterprise-os"><div><p class="eyebrow">Enterprise OS</p><h3>${os.title[l]}</h3></div>
       <div><p>${os.summary[l]} ${os.decision[l]}</p>
         <a class="text-link" href="${local(l,"about.html")}#personal-ai">${t("我想让个人 AI 助手怎样协作","How I’d like personal agents to work together")} ${arrow}</a></div>
-    </article>
+    </article>`)}
   </section>`;
 }
 
@@ -326,7 +343,7 @@ export function projectWork(l, projects, local) {
   const t=(zh,en)=>pick(l,zh,en);
   const get=id=>projects.find(p=>p.id===id);
   const car=get("autonomous-vehicle");
-  const menu=[[car.id,t("自动驾驶小车","Track car")],["ziprecruiter","ZipRecruiter"],["taoyuan-mandarin","Taoyuan Mandarin"],["prism-duo","Prism Duo"],["lens-duo","Lens Duo"],["archive",t("其他探索","More projects")]];
+  const menu=[[car.id,t("自动驾驶小车","Track car")],["ziprecruiter","ZipRecruiter"],["rqs","RQS"],["taoyuan-mandarin","Taoyuan Mandarin"],["archive",t("小一些的项目","Smaller projects")]];
   return `<header class="work-mast wrap">
       <div><p class="eyebrow">${t("硬件与软件","Engineering projects")}</p>
         <h1>${t("我做的项目","What I <em>build</em>")}<span>${t("。",".")}</span></h1></div>
@@ -338,7 +355,7 @@ export function projectWork(l, projects, local) {
     </nav>
     ${vehicle(l,car)}
     ${career(l)}
+    ${rqs(l,local)}
     ${taoyuan(l)}
-    <div class="app-studies wrap">${application(l,get("prism-duo"))}${application(l,get("lens-duo"))}</div>
-    ${explorations(l,{garden:get("life-garden"),pulse:get("pulse"),os:get("enterprise-os")},local)}`;
+    ${explorations(l,{prism:get("prism-duo"),lens:get("lens-duo"),garden:get("life-garden"),pulse:get("pulse"),os:get("enterprise-os")},local)}`;
 }
