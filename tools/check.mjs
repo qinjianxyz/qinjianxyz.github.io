@@ -343,13 +343,13 @@ for (const prefix of ['', 'zh/']) {
   for (const [file, lensLink] of [[homeFile, productSite], [prefix + 'about.html', `/${prefix}work.html#lens-duo`]]) {
     const intro = requireOne(file, classContents((await document(file)).html, 'app-projects'), 'app introduction');
     const links = linksIn(intro?.inner ?? '');
-    if (!intro?.inner.includes('Lens Duo') || /Lens Duo\s+v?\d+\.\d+|I wanted the same side-by-side/i.test(intro.inner) || !intro.inner.includes(prefix ? '本地' : (file === homeFile ? 'local AI' : 'own device'))) fail(file, 'check Lens Duo positioning and remove release numbers');
-    if (file === homeFile && (!intro.inner.includes('/media/projects/lens-duo-bloom.webp') || !intro.inner.includes(prefix ? '本地 AI 实验 · 研发中' : 'Local AI study · In development'))) fail(file,'the experimental Lens Duo cover needs its disclosure');
-    if ((file === homeFile && !links.includes(productSite + '#vision')) || !links.includes(lensLink) || !links.includes(productSite + 'lab/') || !links.includes(`/${prefix}work.html#prism-duo`)) fail(file, 'both app links must use the current language');
+    if (!links.includes(`/${prefix}work.html#taoyuan-mandarin`)) fail(file, 'lead with the current course');
+    if (file !== homeFile && (!links.includes(lensLink) || !links.includes(productSite + 'lab/') || !links.includes(`/${prefix}work.html#prism-duo`))) fail(file, 'earlier apps must stay linked in the current language');
+    if (file === homeFile && !links.includes(`/${prefix}outlook.html#record`)) fail(file, 'the homepage must link to the RQS record');
   }
   const workPage = prefix + 'work.html';
   const workHTML = (await document(workPage)).html;
-  const projectIds = ["autonomous-vehicle","ziprecruiter","prism-duo","lens-duo","life-garden","pulse","enterprise-os"];
+  const projectIds = ["autonomous-vehicle","ziprecruiter","taoyuan-mandarin","prism-duo","lens-duo","life-garden","pulse","enterprise-os"];
   const searchHTML = (await document(prefix + 'search.html')).html;
   let previous = -1;
   for (const id of projectIds) {
@@ -409,7 +409,6 @@ for (const prefix of ['', 'zh/']) {
     fail(workPage,'missing localized simulator preview or version');
   if (!linksIn(prism).includes(samplePath) || !prism.includes('id="prism-weekly"') ||
       !['613','703'].every(n=>prism.includes('<dd>'+n+'</dd>'))) fail(workPage, 'missing Prism Duo reuse example');
-  if (!linksIn(home.html).includes('/'+prefix+'work.html#prism-weekly')) fail(homeFile, 'missing reusable project link');
   for (const file of [homeFile,prefix+'about.html',workPage,prefix+'search.html']) {
     if (/debug software offline|fix a bug away from|离线也能调试|没有网络时也能用.*调试程序/.test((await document(file)).html))
       fail(file,'obsolete Prism Duo introduction');

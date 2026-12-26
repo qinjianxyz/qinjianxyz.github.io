@@ -163,6 +163,62 @@ const labels = {
   },
 };
 
+const method = {
+  en: {
+    title: "How I look for a wrong price",
+    steps: [
+      ["What do people want?", "Most people want enough money to live as they choose, and laws that protect that choice. I start with what a family, a company or a government is trying to do."],
+      ["What is it worth?", "I follow who pays, who keeps the cash and for how long. That gives me a range of values. I don’t trust a single number."],
+      ["What does the price assume?", "I work out what has to happen for today’s price to make sense, then compare it with my range over the same period."],
+      ["Why would the price be wrong?", "A rule, a debt or a short deadline can push people to buy or sell at a bad price. If I can’t name the reason, I assume the market is right."],
+    ],
+    rule: "A gap counts only when it is wider than my own uncertainty plus costs and tax. Most of the time, it isn’t.",
+    record: "What the tests show so far", date: "As of 26 December 2026",
+    intro: "RQS has not shown that it can beat the market.",
+    results: [
+      ["Choosing sectors by past performance", "Beat an equal split by 0.31% a year. The likely range runs from −0.47% to 1.10%, so I can’t tell it from luck."],
+      ["Calling the market’s direction each week", "Did worse than using the historical average."],
+      ["Forecasting energy inventories", "Did worse than repeating last week’s number. I stopped using it."],
+    ],
+    note: "This is my own research. It is not investment advice.",
+  },
+  zh: {
+    title: "我怎样找错误的价格",
+    steps: [
+      ["人们想要什么？", "多数人想有足够的钱，按自己的意愿生活，也需要法律保护这份选择。我先看一个家庭、一家公司或一个政府想做成什么。"],
+      ["它值多少？", "我追踪谁付钱、谁留下现金、能持续多久，得出一个估值范围。我不相信单独一个数字。"],
+      ["价格假设了什么？", "我倒推今天的价格要成立，未来必须发生什么，再和我的估值范围放在同一段时间里比较。"],
+      ["价格为什么会错？", "一条规定、一笔债务或一个太近的期限，都可能逼着人们在不好的价格买卖。说不出原因，我就当市场是对的。"],
+    ],
+    rule: "差距要大过我自己的误差，再加上成本和税，才算机会。多数时候并没有。",
+    record: "到目前为止的检验结果", date: "截至 2026 年 12 月 26 日",
+    intro: "RQS 还没有证明自己能胜过市场。",
+    results: [
+      ["按过去的表现选行业", "每年比平均分配多 0.31%。可能的范围是 −0.47% 到 1.10%，分不清是不是运气。"],
+      ["每周判断市场涨跌", "不如直接用历史平均。"],
+      ["预测能源库存", "不如照搬上周的数字，已经停用。"],
+    ],
+    note: "这是我自己的研究，不是投资建议。",
+  },
+};
+function methodSection(lang) {
+  const m = method[lang];
+  return `<section class="rqs-method wrap" id="method" aria-labelledby="method-title">
+      <h2 id="method-title">${m.title}</h2>
+      <ol>${m.steps.map(([q,a]) => `<li><h3>${q}</h3><p>${a}</p></li>`).join("")}</ol>
+      <p class="method-rule">${m.rule}</p>
+    </section>`;
+}
+function recordSection(lang) {
+  const m = method[lang];
+  return `<section class="rqs-record wrap" id="record" aria-labelledby="record-title">
+      <header><h2 id="record-title">${m.record}</h2><p><time datetime="2026-12-26">${m.date}</time></p></header>
+      <div><p class="record-lead">${m.intro}</p>
+        <dl>${m.results.map(([q,a]) => `<div><dt>${q}</dt><dd>${a}</dd></div>`).join("")}</dl>
+        <p class="record-note">${m.note}</p></div>
+    </section>`;
+}
+
 export const outlookCopy = lang => labels[lang];
 
 // Small line drawings identify a topic in the index and again inside the archive.
@@ -204,6 +260,7 @@ export function outlookArchive(lang, local) {
     <div><p class="eyebrow">${c.series}</p><h1>${c.title}</h1></div>
     <p class="outlook-deck">${c.homeIntro} ${c.horizon}</p>
     </header>
+    ${methodSection(lang)}
     <section class="outlook-archive wrap" aria-label="${c.archive}">
       <div class="research-tools"><time datetime="2026-11-27">${zh?"研究截至 ":"Research as of "}${c.asof}</time>
         <button type="button" data-expand hidden>${zh?"展开全部":"Expand all"}</button>
@@ -231,5 +288,6 @@ export function outlookArchive(lang, local) {
             </div>
           </div></details></article>`;
       }).join("")}${housingSample(lang, local)}
-    </section>`;
+    </section>
+    ${recordSection(lang)}`;
 }

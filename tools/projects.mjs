@@ -288,6 +288,17 @@ function application(l, p) {
     </details></article>`;
 }
 
+function taoyuan(l) {
+  const t=(zh,en)=>pick(l,zh,en);
+  return `<section class="wrap taoyuan" id="taoyuan-mandarin">
+    <div><p class="eyebrow">${t("iPhone 中文课 · 研发中","Mandarin course for iPhone · In development")}</p>
+      <h2>Taoyuan Mandarin</h2>
+      <p class="app-lead">${t("如果你从没见过汉字，只听“人”怎么读，帮助不大。这门课先讲中文怎样运作，再开始练习。","If you have never seen a Chinese character, hearing how one sounds won’t get you far. This course explains how the language works before it asks you to practise.")}</p>
+      <p>${t("我想把听、说、读、写放进同一条路线，从第一个声调，一直走到成语和文言文。目前正在做第一个单元，还没有上架。","I want listening, speaking, reading and writing on one path, from the first tone to idioms and Classical Chinese. I’m building the first unit now. It isn’t on the App Store yet.")}</p></div>
+    <div class="product-frame taoyuan-cover"><span lang="zh-CN">世外桃源</span><small>${t("世外桃源，出自陶渊明笔下与世隔绝的村庄。","Shìwài Táoyuán, the hidden village in Tao Yuanming’s story.")}</small></div>
+  </section>`;
+}
+
 function explorations(l, {garden, pulse, os}, local) {
   const t=(zh,en)=>pick(l,zh,en);
   return `<section class="further-work wrap" id="archive">
@@ -315,7 +326,7 @@ export function projectWork(l, projects, local) {
   const t=(zh,en)=>pick(l,zh,en);
   const get=id=>projects.find(p=>p.id===id);
   const car=get("autonomous-vehicle");
-  const menu=[[car.id,t("自动驾驶小车","Track car")],["ziprecruiter","ZipRecruiter"],["prism-duo","Prism Duo"],["lens-duo","Lens Duo"],["archive",t("其他探索","More projects")]];
+  const menu=[[car.id,t("自动驾驶小车","Track car")],["ziprecruiter","ZipRecruiter"],["taoyuan-mandarin","Taoyuan Mandarin"],["prism-duo","Prism Duo"],["lens-duo","Lens Duo"],["archive",t("其他探索","More projects")]];
   return `<header class="work-mast wrap">
       <div><p class="eyebrow">${t("硬件与软件","Engineering projects")}</p>
         <h1>${t("我做的项目","What I <em>build</em>")}<span>${t("。",".")}</span></h1></div>
@@ -327,6 +338,7 @@ export function projectWork(l, projects, local) {
     </nav>
     ${vehicle(l,car)}
     ${career(l)}
+    ${taoyuan(l)}
     <div class="app-studies wrap">${application(l,get("prism-duo"))}${application(l,get("lens-duo"))}</div>
     ${explorations(l,{garden:get("life-garden"),pulse:get("pulse"),os:get("enterprise-os")},local)}`;
 }
